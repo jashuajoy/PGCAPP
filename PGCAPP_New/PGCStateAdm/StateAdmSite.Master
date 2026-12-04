@@ -1,0 +1,160 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="StateAdmSite.master.cs" Inherits="PGCAPP_New.PGCStateAdm.StateAdmSite" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/CustomStylesheet.css" rel="stylesheet" />
+    <script src="../Scripts/jquery-3.6.0.min.js"></script>
+    <script src="../Scripts/popper.min.js"></script>
+    <script src="../Scripts/bootstrap.min.js"></script>
+
+
+</head>
+<body>
+    <form id="form1" runat="server" method="post">
+        
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #762b00">
+          <a class="navbar-brand" href="../Login.aspx">
+             <img src="../Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size:30px">Public Grievance System </b>
+              <asp:HiddenField ID="hidCSRF" runat="server" />
+          </a>
+        </nav>
+        <%--<div style="background: #762b00" class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="../Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size: 30px; color: white">Public Grievance System </b>
+                <br />
+            </a>
+        </div>--%>
+
+        <header>
+            <div style="background: #531f00" class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-6 col-sm-6 col-md-6 text-left">
+                        <p>
+                            <asp:Label ID="Label1" class="footerlinks" runat="server" Text=""></asp:Label>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                           <asp:Label ID="Label2" class="footerlinks" runat="server" Text=""></asp:Label> 
+                        </p>
+                    </div>
+
+                    <div class="col-xl-6 col-sm-6 col-md-6 text-right">
+                        <p>
+                            <asp:Label ID="Label3" class="footerlinks" runat="server" Text=""></asp:Label>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div>
+            <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #762b00">
+                <a class="navbar-brand" href="#">
+                    <%--  <img src="Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size:30px">Public Grievance System </b>--%>
+                </a>
+               
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="StateAdmMainpage.aspx">Home <span class="sr-only">(current)</span></a>
+                        </li>
+                       
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Administrator
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddTaluks_details.aspx" runat="server">Add Taluks</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddHobli_details.aspx" runat="server">Add Hobli</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddHobliVillages_details.aspx" runat="server">Add Hobli Villages</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddPanchayat_details.aspx" runat="server">Add Panchayat</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddPanchayatVillages_details.aspx" runat="server">Add Panchayat Villages</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddLogins_details.aspx" runat="server">Add Logins</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/FreezeLogin.aspx" runat="server">Freeze Logins</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/Password_Reset.aspx" runat="server">Reset Password</a>
+                            </div>
+                        </li>
+                         <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Administrator-State
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink2">
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddStates_details.aspx" runat="server">Add States</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddDistricts_details.aspx" runat="server">Add Districts</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddCategory_details.aspx" runat="server">Add Category</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddPriority_details.aspx" runat="server">Add Priorty</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddSection_details.aspx" runat="server">Add Sections</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddDepartment_details.aspx" runat="server">Add Departments</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddOffice_details.aspx" runat="server">Add Offices</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddRole_details.aspx" runat="server">Add Roles</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/AddYear_details.aspx" runat="server">Add Year</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/Password_Reset.aspx" runat="server">Reset Password</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/UnlockUsers.aspx" runat="server">Unlock User</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/ShowErrors.aspx" runat="server">Error Details</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/UserActivityLog_Report.aspx" runat="server">Log Report</a>
+                                <a class="dropdown-item" href="~/PGCStateAdm/MyAccess.aspx" runat="server">My Access</a>
+                            </div>
+                        </li>
+                         <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Reports
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
+                                <a class="dropdown-item" href="~/PGCReports/AbsReport.aspx" runat="server">Abstract Reports</a>
+                                <a class="dropdown-item" href="~/PGCReports/Telephone_Details.aspx" runat="server">Telephone List</a>
+                                <a class="dropdown-item" href="~/PGCReports/From_to_Date_Applications.aspx" runat="server">Application Between Dates</a>
+                                <a class="dropdown-item" href="~/PGCReports/DeptWise_Rep.aspx" runat="server">Department Wise Reports</a>
+                                <a class="dropdown-item" href="~/PGCReports/OfficeWise_Rep.aspx" runat="server">Office Wise Reports</a>
+                                <a class="dropdown-item" href="~/PGCReports/CategoryWise_Rep.aspx" runat="server">Category Wise Reports</a>
+                                <a class="dropdown-item" href="~/PGCReports/Pendency_AllDept_Rep.aspx" runat="server">All Dept Reports</a>
+                                <a class="dropdown-item" href="~/PGCReports/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
+                            </div>
+                        </li>
+                         <li class="nav-item">
+                            <a class="nav-link" href="~/PGCStateAdm/Password_Change.aspx" runat="server">Change Password</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/Logout.aspx" runat="server">Logout</a>
+                        </li>
+                    </ul>
+                   
+                    <ul class="navbar-nav">
+                        <%--<li class="nav-item active">
+                                <asp:LinkButton ID="LinkButton1" class="nav-link" runat="server">Contact Us</asp:LinkButton>  &nbsp;
+                        </li>
+                         <li class="nav-item active">
+                            <asp:LinkButton ID="LinkButton2" class="nav-link" runat="server">Logout</asp:LinkButton> &nbsp;
+                        </li>--%>
+                    </ul>
+
+                </div>
+            </nav>
+        </div>
+
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <footer>    
+           
+          <div id="footer2" class="container-fluid">
+                <div class="row">
+                    <div class="col-xl-12 col-sm-12 col-md-12 text-center">
+                       <p style="color:whitesmoke">
+                           &copy All rights Reserved. 
+                           <a class="footerlinks" href="#" target="_blank"><%--Testing Application--%></a>
+                       </p>
+                    </div> 
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>
+

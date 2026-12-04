@@ -1,0 +1,905 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0445CB7C-9E35-47E5-99DE-2D03E8F0E787}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PGCAPP_New</RootNamespace>
+    <AssemblyName>PGCAPP_New</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TypeScriptToolsVersion>3.1</TypeScriptToolsVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit">
+      <HintPath>C:\Users\Administrator\Documents\ASP.NET AJAX Control Toolkit\Bin\AjaxControlToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\Microsoft.ReportViewer.WebForms\10.0.0.0__b03f5f7f11d50a3a\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="NReco.PdfGenerator, Version=1.2.1.0, Culture=neutral, PublicKeyToken=231663d50a41b451, processorArchitecture=MSIL">
+      <HintPath>..\packages\NReco.PdfGenerator.1.2.1\lib\net45\NReco.PdfGenerator.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="captcha.aspx" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="css\CustomStylesheet.css" />
+    <Content Include="ErrorPage.aspx" />
+    <Content Include="esign2.aspx" />
+    <Content Include="filenotfound1.htm" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="frmReturn.aspx" />
+    <Content Include="Imgs\65X65\thumb1.jpg" />
+    <Content Include="Imgs\65X65\thumb2.jpg" />
+    <Content Include="Imgs\65X65\thumb3.jpg" />
+    <Content Include="Imgs\b2.png" />
+    <Content Include="Imgs\Banners\1.jpg" />
+    <Content Include="Imgs\Banners\10.jpg" />
+    <Content Include="Imgs\Banners\11.jpg" />
+    <Content Include="Imgs\Banners\12.jpg" />
+    <Content Include="Imgs\Banners\2.jpg" />
+    <Content Include="Imgs\Banners\4.jpg" />
+    <Content Include="Imgs\Banners\5.jpg" />
+    <Content Include="Imgs\Banners\7.jpg" />
+    <Content Include="Imgs\Banners\8.jpg" />
+    <Content Include="Imgs\Banners\9.jpg" />
+    <Content Include="Imgs\Blog\img1.jpg" />
+    <Content Include="Imgs\Blog\img2.jpg" />
+    <Content Include="Imgs\Blog\img3.jpg" />
+    <Content Include="Imgs\Blog\img4.jpg" />
+    <Content Include="Imgs\Blog\no-thumb.jpg" />
+    <Content Include="Imgs\Blog\quote-thumb.jpg" />
+    <Content Include="Imgs\Blog\small1.jpg" />
+    <Content Include="Imgs\Clients\client1.png" />
+    <Content Include="Imgs\Clients\client2.png" />
+    <Content Include="Imgs\Clients\client3.png" />
+    <Content Include="Imgs\Clients\client4.png" />
+    <Content Include="Imgs\Clients\client5.png" />
+    <Content Include="Imgs\Clients\client6.png" />
+    <Content Include="Imgs\Alert.png" />
+    <Content Include="Imgs\pdfimg.png" />
+    <Content Include="Imgs\goklogo-new.png" />
+    <Content Include="Imgs\InitialImage.png" />
+    <Content Include="Imgs\loginicon2.jpg" />
+    <Content Include="Imgs\logout.jpeg" />
+    <Content Include="Imgs\refresh.jpg" />
+    <Content Include="Imgs\waiting.gif" />
+    <Content Include="javascripts\AES.js" />
+    <Content Include="javascripts\BioScript.js" />
+    <Content Include="javascripts\buttoncss.css" />
+    <Content Include="javascripts\JSAPI.js" />
+    <Content Include="javascripts\KeyFunctions.js" />
+    <Content Include="javascripts\loginbackgroundcss.css" />
+    <Content Include="javascripts\md5.js" />
+    <Content Include="javascripts\mytabcontainercss.css" />
+    <Content Include="javascripts\SetValues.js" />
+    <Content Include="javascripts\SHA.js" />
+    <Content Include="Login.aspx" />
+    <Content Include="Logout.aspx" />
+    <Content Include="nofile.htm" />
+    <Content Include="PGCDistrictAdm\AdmMainpage.aspx" />
+    <Content Include="PGCOfficers\ImgLetter.aspx" />
+    <Content Include="PGCOfficers\OfficerMainPage.aspx" />
+    <Content Include="PGCOfficers\PGCAction_Details.aspx" />
+    <Content Include="PGCOfficers\PGCRemainder_details.aspx" />
+    <Content Include="PGCOfficers\RemainderImgLetter.aspx" />
+    <Content Include="PGCReports\AbsReport.aspx" />
+    <Content Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx" />
+    <Content Include="PGCReports\CategoryWise_Rep.aspx" />
+    <Content Include="PGCReports\CategoryWise_SMS_Details.aspx" />
+    <Content Include="PGCReports\DeptWise_Rep.aspx" />
+    <Content Include="PGCReports\From_to_Date_Applications.aspx" />
+    <Content Include="PGCReports\Notices.aspx" />
+    <Content Include="PGCReports\OfficeWise_Rep.aspx" />
+    <Content Include="PGCReports\Overdue_Rep.aspx" />
+    <Content Include="PGCReports\Pendency_AllDept_Rep.aspx" />
+    <Content Include="PGCReports\Print.aspx" />
+    <Content Include="PGCReports\Telephone_Details.aspx" />
+    <Content Include="PGCStateAdm\AddCategory_details.aspx" />
+    <Content Include="PGCStateAdm\AddDepartment_details.aspx" />
+    <Content Include="PGCStateAdm\AddDistricts_details.aspx" />
+    <Content Include="PGCStateAdm\AddHobliVillages_details.aspx" />
+    <Content Include="PGCStateAdm\AddHobli_details.aspx" />
+    <Content Include="PGCStateAdm\AddLogins_details.aspx" />
+    <Content Include="PGCStateAdm\AddOffice_details.aspx" />
+    <Content Include="PGCStateAdm\AddPanchayatVillages_details.aspx" />
+    <Content Include="PGCStateAdm\AddPanchayat_details.aspx" />
+    <Content Include="PGCStateAdm\AddPriority_details.aspx" />
+    <Content Include="PGCStateAdm\AddRole_details.aspx" />
+    <Content Include="PGCStateAdm\AddSection_details.aspx" />
+    <Content Include="PGCStateAdm\AddStates_details.aspx" />
+    <Content Include="PGCStateAdm\AddTaluks_details.aspx" />
+    <Content Include="PGCStateAdm\AddYear_details.aspx" />
+    <Content Include="PGCStateAdm\FreezeLogin.aspx" />
+    <Content Include="PGCStateAdm\MyAccess.aspx" />
+    <Content Include="PGCStateAdm\Password_Change.aspx" />
+    <Content Include="PGCStateAdm\Password_Reset.aspx" />
+    <Content Include="PGCStateAdm\ShowErrors.aspx" />
+    <Content Include="PGCStateAdm\StateAdmMainpage.aspx" />
+    <Content Include="PGCStateAdm\UnlockUsers.aspx" />
+    <Content Include="PGCStateAdm\UserActivityLog_Report.aspx" />
+    <Content Include="PGC\CloseWrongPublicPGC_Details.aspx" />
+    <Content Include="PGC\Pendency_SMS_Details.aspx" />
+    <Content Include="PGC\PGCMainpage.aspx" />
+    <Content Include="PGC\PGC_Details.aspx" />
+    <Content Include="PGC\PGC_Remainders.aspx" />
+    <Content Include="PGC\PGC_Returned_details.aspx" />
+    <Content Include="PGC\PublicPGC_Details.aspx" />
+    <Content Include="PGC\SendSMS.aspx" />
+    <Content Include="PGC\ShowPGCRemainder_details.aspx" />
+    <Content Include="PGC\UpdateOfficer_details.aspx" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\esm\popper-utils.js" />
+    <Content Include="Scripts\esm\popper-utils.min.js" />
+    <Content Include="Scripts\esm\popper.js" />
+    <Content Include="Scripts\esm\popper.min.js" />
+    <Content Include="MainSite.Master" />
+    <Content Include="PGC\PGCSite.Master" />
+    <Content Include="PGCOfficers\OfficerSite.Master" />
+    <Content Include="PGCDistrictAdm\DistrictAdmSite.Master" />
+    <Content Include="PGCStateAdm\StateAdmSite.Master" />
+    <Content Include="TrackGrievance.aspx" />
+    <Content Include="ViewGrievance.aspx" />
+    <Content Include="App_Code\AbsReport_DataSet.xsc">
+      <DependentUpon>AbsReport_DataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="WebForm1.aspx" />
+    <None Include="App_Code\AbsReport_DataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>AbsReport_DataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="App_Code\AbsReport_DataSet.xss">
+      <DependentUpon>AbsReport_DataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="App_Code\Telephone_DataSet.xsc">
+      <DependentUpon>Telephone_DataSet.xsd</DependentUpon>
+    </Content>
+    <None Include="App_Code\Telephone_DataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Telephone_DataSet.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="App_Code\Telephone_DataSet.xss">
+      <DependentUpon>Telephone_DataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="App_Data\Data\Empty.pdf" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-3.6.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.6.0.js" />
+    <Content Include="Scripts\jquery-3.6.0.min.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.js" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.js" />
+    <Content Include="Scripts\popper-utils.js" />
+    <Content Include="Scripts\popper-utils.min.js" />
+    <Content Include="Scripts\popper.js" />
+    <Content Include="Scripts\popper.min.js" />
+    <Content Include="Scripts\src\index.js" />
+    <Content Include="Scripts\src\methods\defaults.js" />
+    <Content Include="Scripts\src\methods\destroy.js" />
+    <Content Include="Scripts\src\methods\disableEventListeners.js" />
+    <Content Include="Scripts\src\methods\enableEventListeners.js" />
+    <Content Include="Scripts\src\methods\placements.js" />
+    <Content Include="Scripts\src\methods\update.js" />
+    <Content Include="Scripts\src\modifiers\applyStyle.js" />
+    <Content Include="Scripts\src\modifiers\arrow.js" />
+    <Content Include="Scripts\src\modifiers\computeStyle.js" />
+    <Content Include="Scripts\src\modifiers\flip.js" />
+    <Content Include="Scripts\src\modifiers\hide.js" />
+    <Content Include="Scripts\src\modifiers\index.js" />
+    <Content Include="Scripts\src\modifiers\inner.js" />
+    <Content Include="Scripts\src\modifiers\keepTogether.js" />
+    <Content Include="Scripts\src\modifiers\offset.js" />
+    <Content Include="Scripts\src\modifiers\preventOverflow.js" />
+    <Content Include="Scripts\src\modifiers\shift.js" />
+    <Content Include="Scripts\src\utils\clockwise.js" />
+    <Content Include="Scripts\src\utils\computeAutoPlacement.js" />
+    <Content Include="Scripts\src\utils\debounce.js" />
+    <Content Include="Scripts\src\utils\find.js" />
+    <Content Include="Scripts\src\utils\findCommonOffsetParent.js" />
+    <Content Include="Scripts\src\utils\findIndex.js" />
+    <Content Include="Scripts\src\utils\getBordersSize.js" />
+    <Content Include="Scripts\src\utils\getBoundaries.js" />
+    <Content Include="Scripts\src\utils\getBoundingClientRect.js" />
+    <Content Include="Scripts\src\utils\getClientRect.js" />
+    <Content Include="Scripts\src\utils\getFixedPositionOffsetParent.js" />
+    <Content Include="Scripts\src\utils\getOffsetParent.js" />
+    <Content Include="Scripts\src\utils\getOffsetRect.js" />
+    <Content Include="Scripts\src\utils\getOffsetRectRelativeToArbitraryNode.js" />
+    <Content Include="Scripts\src\utils\getOppositePlacement.js" />
+    <Content Include="Scripts\src\utils\getOppositeVariation.js" />
+    <Content Include="Scripts\src\utils\getOuterSizes.js" />
+    <Content Include="Scripts\src\utils\getParentNode.js" />
+    <Content Include="Scripts\src\utils\getPopperOffsets.js" />
+    <Content Include="Scripts\src\utils\getReferenceNode.js" />
+    <Content Include="Scripts\src\utils\getReferenceOffsets.js" />
+    <Content Include="Scripts\src\utils\getRoot.js" />
+    <Content Include="Scripts\src\utils\getRoundedOffsets.js" />
+    <Content Include="Scripts\src\utils\getScroll.js" />
+    <Content Include="Scripts\src\utils\getScrollParent.js" />
+    <Content Include="Scripts\src\utils\getStyleComputedProperty.js" />
+    <Content Include="Scripts\src\utils\getSupportedPropertyName.js" />
+    <Content Include="Scripts\src\utils\getViewportOffsetRectRelativeToArtbitraryNode.js" />
+    <Content Include="Scripts\src\utils\getWindow.js" />
+    <Content Include="Scripts\src\utils\getWindowSizes.js" />
+    <Content Include="Scripts\src\utils\includeScroll.js" />
+    <Content Include="Scripts\src\utils\index.js" />
+    <Content Include="Scripts\src\utils\isBrowser.js" />
+    <Content Include="Scripts\src\utils\isFixed.js" />
+    <Content Include="Scripts\src\utils\isFunction.js" />
+    <Content Include="Scripts\src\utils\isIE.js" />
+    <Content Include="Scripts\src\utils\isModifierEnabled.js" />
+    <Content Include="Scripts\src\utils\isModifierRequired.js" />
+    <Content Include="Scripts\src\utils\isNumeric.js" />
+    <Content Include="Scripts\src\utils\isOffsetContainer.js" />
+    <Content Include="Scripts\src\utils\removeEventListeners.js" />
+    <Content Include="Scripts\src\utils\runModifiers.js" />
+    <Content Include="Scripts\src\utils\setAttributes.js" />
+    <Content Include="Scripts\src\utils\setStyles.js" />
+    <Content Include="Scripts\src\utils\setupEventListeners.js" />
+    <Content Include="Scripts\umd\popper-utils.js" />
+    <Content Include="Scripts\umd\popper-utils.min.js" />
+    <Content Include="Scripts\umd\popper.js" />
+    <Content Include="Scripts\umd\popper.min.js" />
+    <Content Include="SendGrievance.aspx" />
+    <Content Include="SessionExpires.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Code\AESUtils.cs" />
+    <Compile Include="esign2.aspx.cs">
+      <DependentUpon>esign2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="esign2.aspx.designer.cs">
+      <DependentUpon>esign2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmReturn.aspx.cs">
+      <DependentUpon>frmReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmReturn.aspx.designer.cs">
+      <DependentUpon>frmReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebForm1.aspx.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebForm1.aspx.designer.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+    </Compile>
+    <Content Include="App_Code\AbsReport_DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AbsReport_DataSet.xsd</DependentUpon>
+    </Content>
+    <Content Include="App_Code\Telephone_DataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Telephone_DataSet.xsd</DependentUpon>
+    </Content>
+    <Compile Include="captcha.aspx.cs">
+      <DependentUpon>captcha.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="captcha.aspx.designer.cs">
+      <DependentUpon>captcha.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\CheckSpecialChars.cs" />
+    <Compile Include="App_Code\CryptorEngine.cs" />
+    <Compile Include="ErrorPage.aspx.cs">
+      <DependentUpon>ErrorPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ErrorPage.aspx.designer.cs">
+      <DependentUpon>ErrorPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MainSite.Master.cs">
+      <DependentUpon>MainSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MainSite.Master.designer.cs">
+      <DependentUpon>MainSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\MyErrors.cs" />
+    <Compile Include="App_Code\MyFileUpload.cs" />
+    <Compile Include="PGCDistrictAdm\AdmMainpage.aspx.cs">
+      <DependentUpon>AdmMainpage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCDistrictAdm\AdmMainpage.aspx.designer.cs">
+      <DependentUpon>AdmMainpage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCDistrictAdm\DistrictAdmSite.Master.cs">
+      <DependentUpon>DistrictAdmSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCDistrictAdm\DistrictAdmSite.Master.designer.cs">
+      <DependentUpon>DistrictAdmSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\PGCGen.cs" />
+    <Compile Include="PGCOfficers\ImgLetter.aspx.cs">
+      <DependentUpon>ImgLetter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\ImgLetter.aspx.designer.cs">
+      <DependentUpon>ImgLetter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCOfficers\OfficerMainPage.aspx.cs">
+      <DependentUpon>OfficerMainPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\OfficerMainPage.aspx.designer.cs">
+      <DependentUpon>OfficerMainPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCOfficers\OfficerSite.Master.cs">
+      <DependentUpon>OfficerSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\OfficerSite.Master.designer.cs">
+      <DependentUpon>OfficerSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="PGCOfficers\PGCAction_Details.aspx.cs">
+      <DependentUpon>PGCAction_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\PGCAction_Details.aspx.designer.cs">
+      <DependentUpon>PGCAction_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCOfficers\PGCRemainder_details.aspx.cs">
+      <DependentUpon>PGCRemainder_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\PGCRemainder_details.aspx.designer.cs">
+      <DependentUpon>PGCRemainder_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCOfficers\RemainderImgLetter.aspx.cs">
+      <DependentUpon>RemainderImgLetter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCOfficers\RemainderImgLetter.aspx.designer.cs">
+      <DependentUpon>RemainderImgLetter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\AbsReport.aspx.cs">
+      <DependentUpon>AbsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\AbsReport.aspx.designer.cs">
+      <DependentUpon>AbsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx.cs">
+      <DependentUpon>Abs_Pendency_AllDept_Rep_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx.designer.cs">
+      <DependentUpon>Abs_Pendency_AllDept_Rep_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\CategoryWise_Rep.aspx.cs">
+      <DependentUpon>CategoryWise_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\CategoryWise_Rep.aspx.designer.cs">
+      <DependentUpon>CategoryWise_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\CategoryWise_SMS_Details.aspx.cs">
+      <DependentUpon>CategoryWise_SMS_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\CategoryWise_SMS_Details.aspx.designer.cs">
+      <DependentUpon>CategoryWise_SMS_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\DeptWise_Rep.aspx.cs">
+      <DependentUpon>DeptWise_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\DeptWise_Rep.aspx.designer.cs">
+      <DependentUpon>DeptWise_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\From_to_Date_Applications.aspx.cs">
+      <DependentUpon>From_to_Date_Applications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\From_to_Date_Applications.aspx.designer.cs">
+      <DependentUpon>From_to_Date_Applications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Notices.aspx.cs">
+      <DependentUpon>Notices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Notices.aspx.designer.cs">
+      <DependentUpon>Notices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\OfficeWise_Rep.aspx.cs">
+      <DependentUpon>OfficeWise_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\OfficeWise_Rep.aspx.designer.cs">
+      <DependentUpon>OfficeWise_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Overdue_Rep.aspx.cs">
+      <DependentUpon>Overdue_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Overdue_Rep.aspx.designer.cs">
+      <DependentUpon>Overdue_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Pendency_AllDept_Rep.aspx.cs">
+      <DependentUpon>Pendency_AllDept_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Pendency_AllDept_Rep.aspx.designer.cs">
+      <DependentUpon>Pendency_AllDept_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Print.aspx.cs">
+      <DependentUpon>Print.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Print.aspx.designer.cs">
+      <DependentUpon>Print.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\Telephone_Details.aspx.cs">
+      <DependentUpon>Telephone_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\Telephone_Details.aspx.designer.cs">
+      <DependentUpon>Telephone_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddCategory_details.aspx.cs">
+      <DependentUpon>AddCategory_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddCategory_details.aspx.designer.cs">
+      <DependentUpon>AddCategory_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddDepartment_details.aspx.cs">
+      <DependentUpon>AddDepartment_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddDepartment_details.aspx.designer.cs">
+      <DependentUpon>AddDepartment_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddDistricts_details.aspx.cs">
+      <DependentUpon>AddDistricts_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddDistricts_details.aspx.designer.cs">
+      <DependentUpon>AddDistricts_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddHobliVillages_details.aspx.cs">
+      <DependentUpon>AddHobliVillages_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddHobliVillages_details.aspx.designer.cs">
+      <DependentUpon>AddHobliVillages_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddHobli_details.aspx.cs">
+      <DependentUpon>AddHobli_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddHobli_details.aspx.designer.cs">
+      <DependentUpon>AddHobli_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddLogins_details.aspx.cs">
+      <DependentUpon>AddLogins_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddLogins_details.aspx.designer.cs">
+      <DependentUpon>AddLogins_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddOffice_details.aspx.cs">
+      <DependentUpon>AddOffice_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddOffice_details.aspx.designer.cs">
+      <DependentUpon>AddOffice_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPanchayatVillages_details.aspx.cs">
+      <DependentUpon>AddPanchayatVillages_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPanchayatVillages_details.aspx.designer.cs">
+      <DependentUpon>AddPanchayatVillages_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPanchayat_details.aspx.cs">
+      <DependentUpon>AddPanchayat_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPanchayat_details.aspx.designer.cs">
+      <DependentUpon>AddPanchayat_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPriority_details.aspx.cs">
+      <DependentUpon>AddPriority_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddPriority_details.aspx.designer.cs">
+      <DependentUpon>AddPriority_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddRole_details.aspx.cs">
+      <DependentUpon>AddRole_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddRole_details.aspx.designer.cs">
+      <DependentUpon>AddRole_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddSection_details.aspx.cs">
+      <DependentUpon>AddSection_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddSection_details.aspx.designer.cs">
+      <DependentUpon>AddSection_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddStates_details.aspx.cs">
+      <DependentUpon>AddStates_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddStates_details.aspx.designer.cs">
+      <DependentUpon>AddStates_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddTaluks_details.aspx.cs">
+      <DependentUpon>AddTaluks_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddTaluks_details.aspx.designer.cs">
+      <DependentUpon>AddTaluks_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddYear_details.aspx.cs">
+      <DependentUpon>AddYear_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\AddYear_details.aspx.designer.cs">
+      <DependentUpon>AddYear_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\FreezeLogin.aspx.cs">
+      <DependentUpon>FreezeLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\FreezeLogin.aspx.designer.cs">
+      <DependentUpon>FreezeLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\MyAccess.aspx.cs">
+      <DependentUpon>MyAccess.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\MyAccess.aspx.designer.cs">
+      <DependentUpon>MyAccess.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\Password_Change.aspx.cs">
+      <DependentUpon>Password_Change.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\Password_Change.aspx.designer.cs">
+      <DependentUpon>Password_Change.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\Password_Reset.aspx.cs">
+      <DependentUpon>Password_Reset.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\Password_Reset.aspx.designer.cs">
+      <DependentUpon>Password_Reset.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\ShowErrors.aspx.cs">
+      <DependentUpon>ShowErrors.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\ShowErrors.aspx.designer.cs">
+      <DependentUpon>ShowErrors.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\StateAdmMainpage.aspx.cs">
+      <DependentUpon>StateAdmMainpage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\StateAdmMainpage.aspx.designer.cs">
+      <DependentUpon>StateAdmMainpage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\StateAdmSite.Master.cs">
+      <DependentUpon>StateAdmSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\StateAdmSite.Master.designer.cs">
+      <DependentUpon>StateAdmSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\UnlockUsers.aspx.cs">
+      <DependentUpon>UnlockUsers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\UnlockUsers.aspx.designer.cs">
+      <DependentUpon>UnlockUsers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCStateAdm\UserActivityLog_Report.aspx.cs">
+      <DependentUpon>UserActivityLog_Report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCStateAdm\UserActivityLog_Report.aspx.designer.cs">
+      <DependentUpon>UserActivityLog_Report.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\CloseWrongPublicPGC_Details.aspx.cs">
+      <DependentUpon>CloseWrongPublicPGC_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\CloseWrongPublicPGC_Details.aspx.designer.cs">
+      <DependentUpon>CloseWrongPublicPGC_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\Pendency_SMS_Details.aspx.cs">
+      <DependentUpon>Pendency_SMS_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\Pendency_SMS_Details.aspx.designer.cs">
+      <DependentUpon>Pendency_SMS_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PGCMainpage.aspx.cs">
+      <DependentUpon>PGCMainpage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PGCMainpage.aspx.designer.cs">
+      <DependentUpon>PGCMainpage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PGCSite.Master.cs">
+      <DependentUpon>PGCSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PGCSite.Master.designer.cs">
+      <DependentUpon>PGCSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PGC_Details.aspx.cs">
+      <DependentUpon>PGC_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PGC_Details.aspx.designer.cs">
+      <DependentUpon>PGC_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PGC_Remainders.aspx.cs">
+      <DependentUpon>PGC_Remainders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PGC_Remainders.aspx.designer.cs">
+      <DependentUpon>PGC_Remainders.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PGC_Returned_details.aspx.cs">
+      <DependentUpon>PGC_Returned_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PGC_Returned_details.aspx.designer.cs">
+      <DependentUpon>PGC_Returned_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\PublicPGC_Details.aspx.cs">
+      <DependentUpon>PublicPGC_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\PublicPGC_Details.aspx.designer.cs">
+      <DependentUpon>PublicPGC_Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\PrintHelper.cs" />
+    <Compile Include="PGC\SendSMS.aspx.cs">
+      <DependentUpon>SendSMS.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\SendSMS.aspx.designer.cs">
+      <DependentUpon>SendSMS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\ShowPGCRemainder_details.aspx.cs">
+      <DependentUpon>ShowPGCRemainder_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\ShowPGCRemainder_details.aspx.designer.cs">
+      <DependentUpon>ShowPGCRemainder_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGC\UpdateOfficer_details.aspx.cs">
+      <DependentUpon>UpdateOfficer_details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGC\UpdateOfficer_details.aspx.designer.cs">
+      <DependentUpon>UpdateOfficer_details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SendGrievance.aspx.cs">
+      <DependentUpon>SendGrievance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SendGrievance.aspx.designer.cs">
+      <DependentUpon>SendGrievance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SessionExpires.aspx.cs">
+      <DependentUpon>SessionExpires.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SessionExpires.aspx.designer.cs">
+      <DependentUpon>SessionExpires.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\SMSHttpPostClient.cs" />
+    <Compile Include="TrackGrievance.aspx.cs">
+      <DependentUpon>TrackGrievance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TrackGrievance.aspx.designer.cs">
+      <DependentUpon>TrackGrievance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewGrievance.aspx.cs">
+      <DependentUpon>ViewGrievance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewGrievance.aspx.designer.cs">
+      <DependentUpon>ViewGrievance.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\esm\popper-utils.js.map" />
+    <Content Include="Scripts\esm\popper-utils.min.js.map" />
+    <Content Include="Scripts\esm\popper.js.map" />
+    <Content Include="Scripts\esm\popper.min.js.map" />
+    <Content Include="Scripts\index.js.flow" />
+    <Content Include="Scripts\jquery-3.6.0.min.map" />
+    <Content Include="Scripts\jquery-3.6.0.slim.min.map" />
+    <Content Include="Scripts\popper-utils.js.map" />
+    <Content Include="Scripts\popper-utils.min.js.map" />
+    <Content Include="Scripts\popper.js.map" />
+    <Content Include="Scripts\popper.min.js.map" />
+    <Content Include="Scripts\README.md" />
+    <Content Include="Scripts\umd\popper-utils.js.map" />
+    <Content Include="Scripts\umd\popper-utils.min.js.map" />
+    <Content Include="Scripts\umd\popper.js.flow" />
+    <Content Include="Scripts\umd\popper.js.map" />
+    <Content Include="Scripts\umd\popper.min.js.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Scripts\index.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PGCReports\AbsReport.rdlc" />
+    <EmbeddedResource Include="PGCReports\Telephone_Details.rdlc" />
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>3863</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:3863/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
