@@ -187,7 +187,8 @@ namespace PGCAPP_New
         protected void cmd_login_Click(object sender, EventArgs e)
         {
             int nDays;
-            string IsPasswordReset="";
+            string IsPasswordReset = "";
+            object thrs = Session["thr"];
             try
             {
                 if (txt_Uname.Text.Length < 0 || txt_Uname.Text.Length > 50)
@@ -204,7 +205,7 @@ namespace PGCAPP_New
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Invalid Username/Password ....')", true);
                     return;
                 }
-                else if (!(Regex.IsMatch(txt_Uname.Text, "^[a-zA-Z0-9_]+$") && Regex.IsMatch(Session["thr"].ToString(), "^[0-9]+")))
+                else if (!(Regex.IsMatch(txt_Uname.Text, "^[a-zA-Z0-9_]+$") && Regex.IsMatch(thrs?.ToString(), "^[0-9]+")))
                 {
                     Session["thr"] = rand.Next().ToString();  // to new generate random number        
                     hr.Value = Session["thr"].ToString();

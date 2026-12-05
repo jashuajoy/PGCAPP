@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace PGCAPP_New {
-    
-    
-    public partial class SendGrievance {
-        
+namespace PGCAPP_New
+{
+
+
+    public partial class SendGrievance
+    {
+
         /// <summary>
         /// ScriptManager1 control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager ScriptManager1;
-        
+
         /// <summary>
         /// updProgress control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdateProgress updProgress;
-        
+
         /// <summary>
         /// UpdatePanel1 control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel UpdatePanel1;
-        
+
         /// <summary>
         /// Panel1 control.
         /// </summary>
@@ -47,7 +49,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel Panel1;
-        
+
         /// <summary>
         /// hidCSRF control.
         /// </summary>
@@ -56,7 +58,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidCSRF;
-        
+
         /// <summary>
         /// Label13 control.
         /// </summary>
@@ -65,7 +67,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label13;
-        
+
         /// <summary>
         /// RequiredFieldValidator1 control.
         /// </summary>
@@ -74,7 +76,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator1;
-        
+
         /// <summary>
         /// RegularExpressionValidator1 control.
         /// </summary>
@@ -83,7 +85,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator1;
-        
+
         /// <summary>
         /// RegularExpressionValidator1_ValidatorCalloutExtender control.
         /// </summary>
@@ -92,7 +94,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RegularExpressionValidator1_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// RequiredFieldValidator1_ValidatorCalloutExtender control.
         /// </summary>
@@ -101,7 +103,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator1_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// txt_OTPMobile control.
         /// </summary>
@@ -110,7 +112,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_OTPMobile;
-        
+
         /// <summary>
         /// cmd_GetOTP control.
         /// </summary>
@@ -119,7 +121,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button cmd_GetOTP;
-        
+
         /// <summary>
         /// Label14 control.
         /// </summary>
@@ -128,7 +130,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label14;
-        
+
         /// <summary>
         /// Label4 control.
         /// </summary>
@@ -137,7 +139,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label4;
-        
+
         /// <summary>
         /// txt_OTPValidate control.
         /// </summary>
@@ -146,7 +148,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_OTPValidate;
-        
+
         /// <summary>
         /// RequiredFieldValidator2 control.
         /// </summary>
@@ -155,7 +157,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator2;
-        
+
         /// <summary>
         /// RequiredFieldValidator2_ValidatorCalloutExtender control.
         /// </summary>
@@ -164,7 +166,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator2_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// img_captcha control.
         /// </summary>
@@ -173,7 +175,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image img_captcha;
-        
+
         /// <summary>
         /// ImageButton1 control.
         /// </summary>
@@ -182,7 +184,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ImageButton ImageButton1;
-        
+
         /// <summary>
         /// Label1 control.
         /// </summary>
@@ -191,7 +193,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label1;
-        
+
         /// <summary>
         /// txt_OTPCaptcha control.
         /// </summary>
@@ -200,7 +202,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_OTPCaptcha;
-        
+
         /// <summary>
         /// RequiredFieldValidator3 control.
         /// </summary>
@@ -209,7 +211,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator3;
-        
+
         /// <summary>
         /// RequiredFieldValidator3_ValidatorCalloutExtender control.
         /// </summary>
@@ -218,7 +220,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator3_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// cmd_VerifyOTP control.
         /// </summary>
@@ -227,7 +229,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button cmd_VerifyOTP;
-        
+
         /// <summary>
         /// Panel2 control.
         /// </summary>
@@ -236,7 +238,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel Panel2;
-        
+
         /// <summary>
         /// Label2 control.
         /// </summary>
@@ -245,7 +247,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label2;
-        
+
         /// <summary>
         /// DDL_State control.
         /// </summary>
@@ -254,7 +256,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_State;
-        
+
         /// <summary>
         /// SqlDataSource1 control.
         /// </summary>
@@ -263,7 +265,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource1;
-        
+
         /// <summary>
         /// RequiredFieldValidator4 control.
         /// </summary>
@@ -272,7 +274,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator4;
-        
+
         /// <summary>
         /// RequiredFieldValidator4_ValidatorCalloutExtender control.
         /// </summary>
@@ -281,7 +283,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator4_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label3 control.
         /// </summary>
@@ -290,7 +292,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label3;
-        
+
         /// <summary>
         /// DDL_District control.
         /// </summary>
@@ -299,7 +301,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_District;
-        
+
         /// <summary>
         /// SqlDataSource2 control.
         /// </summary>
@@ -308,7 +310,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource2;
-        
+
         /// <summary>
         /// RequiredFieldValidator5 control.
         /// </summary>
@@ -317,7 +319,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator5;
-        
+
         /// <summary>
         /// RequiredFieldValidator5_ValidatorCalloutExtender control.
         /// </summary>
@@ -326,7 +328,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator5_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label5 control.
         /// </summary>
@@ -335,7 +337,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label5;
-        
+
         /// <summary>
         /// DDL_Taluk control.
         /// </summary>
@@ -344,7 +346,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_Taluk;
-        
+
         /// <summary>
         /// SqlDataSource3 control.
         /// </summary>
@@ -353,7 +355,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource3;
-        
+
         /// <summary>
         /// RequiredFieldValidator6 control.
         /// </summary>
@@ -362,7 +364,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator6;
-        
+
         /// <summary>
         /// RequiredFieldValidator6_ValidatorCalloutExtender control.
         /// </summary>
@@ -371,7 +373,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator6_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label6 control.
         /// </summary>
@@ -380,16 +382,16 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label6;
-        
+
         /// <summary>
-        /// DDL_Hobli control.
+        /// DDL_Panchayat control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList DDL_Hobli;
-        
+        protected global::System.Web.UI.WebControls.DropDownList DDL_Panchayat;
+
         /// <summary>
         /// SqlDataSource4 control.
         /// </summary>
@@ -398,25 +400,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource4;
-        
-        /// <summary>
-        /// RequiredFieldValidator7 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator7;
-        
-        /// <summary>
-        /// RequiredFieldValidator7_ValidatorCalloutExtender control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator7_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label7 control.
         /// </summary>
@@ -425,7 +409,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label7;
-        
+
         /// <summary>
         /// DDL_Village control.
         /// </summary>
@@ -434,7 +418,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_Village;
-        
+
         /// <summary>
         /// SqlDataSource5 control.
         /// </summary>
@@ -443,7 +427,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource5;
-        
+
         /// <summary>
         /// RequiredFieldValidator8 control.
         /// </summary>
@@ -452,7 +436,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator8;
-        
+
         /// <summary>
         /// RequiredFieldValidator8_ValidatorCalloutExtender control.
         /// </summary>
@@ -461,7 +445,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator8_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label8 control.
         /// </summary>
@@ -470,7 +454,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label8;
-        
+
         /// <summary>
         /// txt_GreMobile control.
         /// </summary>
@@ -479,7 +463,34 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_GreMobile;
-        
+
+        /// <summary>
+        /// Label15 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label Label15;
+
+        /// <summary>
+        /// DDL_Scheme control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList DDL_Scheme;
+
+        /// <summary>
+        /// SqlDataSource6 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource6;
+
         /// <summary>
         /// Label9 control.
         /// </summary>
@@ -488,7 +499,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label9;
-        
+
         /// <summary>
         /// txt_GreDate control.
         /// </summary>
@@ -497,7 +508,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_GreDate;
-        
+
         /// <summary>
         /// Label10 control.
         /// </summary>
@@ -506,7 +517,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label10;
-        
+
         /// <summary>
         /// RequiredFieldValidator9 control.
         /// </summary>
@@ -515,7 +526,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator9;
-        
+
         /// <summary>
         /// RequiredFieldValidator9_ValidatorCalloutExtender control.
         /// </summary>
@@ -524,7 +535,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator9_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// RegularExpressionValidator2 control.
         /// </summary>
@@ -533,7 +544,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator2;
-        
+
         /// <summary>
         /// RegularExpressionValidator2_ValidatorCalloutExtender control.
         /// </summary>
@@ -542,7 +553,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RegularExpressionValidator2_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// txt_Gname control.
         /// </summary>
@@ -551,7 +562,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_Gname;
-        
+
         /// <summary>
         /// Label11 control.
         /// </summary>
@@ -560,7 +571,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label11;
-        
+
         /// <summary>
         /// RequiredFieldValidator10 control.
         /// </summary>
@@ -569,7 +580,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator10;
-        
+
         /// <summary>
         /// RequiredFieldValidator10_ValidatorCalloutExtender control.
         /// </summary>
@@ -578,7 +589,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator10_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// RegularExpressionValidator3 control.
         /// </summary>
@@ -587,7 +598,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RegularExpressionValidator RegularExpressionValidator3;
-        
+
         /// <summary>
         /// RegularExpressionValidator3_ValidatorCalloutExtender control.
         /// </summary>
@@ -596,7 +607,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RegularExpressionValidator3_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// txt_Subject control.
         /// </summary>
@@ -605,7 +616,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txt_Subject;
-        
+
         /// <summary>
         /// Label12 control.
         /// </summary>
@@ -614,7 +625,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label12;
-        
+
         /// <summary>
         /// FileUpload1 control.
         /// </summary>
@@ -623,7 +634,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload FileUpload1;
-        
+
         /// <summary>
         /// RequiredFieldValidator11 control.
         /// </summary>
@@ -632,7 +643,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator11;
-        
+
         /// <summary>
         /// RequiredFieldValidator11_ValidatorCalloutExtender control.
         /// </summary>
@@ -641,7 +652,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator11_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Cmd_Save control.
         /// </summary>
@@ -650,7 +661,7 @@ namespace PGCAPP_New {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button Cmd_Save;
-        
+
         /// <summary>
         /// Cmd_Close control.
         /// </summary>

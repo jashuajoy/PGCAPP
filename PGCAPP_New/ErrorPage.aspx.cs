@@ -11,8 +11,10 @@ namespace PGCAPP_New
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            Label1.Text = "PGC Application  is Experincing Technical Difficulties Contact Administrator."; 
-            Label2.Text=  "Error No.:" + Session["ErrNo"].ToString();
+            Label1.Text = "PGC Application  is Experincing Technical Difficulties Contact Administrator.";
+            Object errno = Session["ErrNo"];
+
+            Label2.Text=  "Error No.:" + errno?.ToString();
             Session.Contents.RemoveAll();
             Session.Abandon();
             Session.Clear();

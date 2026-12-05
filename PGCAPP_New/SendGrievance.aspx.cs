@@ -53,7 +53,7 @@ namespace PGCAPP_New
             DDL_State.Enabled = true;
             DDL_District.Enabled = true;
             DDL_Taluk.Enabled = true;
-            DDL_Hobli.Enabled = true;
+            DDL_Panchayat.Enabled = true;
             DDL_Village.Enabled = true;
             txt_GreMobile.Enabled = false;
             txt_GreDate.Enabled = false;
@@ -68,7 +68,7 @@ namespace PGCAPP_New
             DDL_State.Enabled = false;
             DDL_District.Enabled = false;
             DDL_Taluk.Enabled = false;
-            DDL_Hobli.Enabled = false;
+            DDL_Panchayat.Enabled = false;
             DDL_Village.Enabled = false;
             txt_GreMobile.Enabled = false;
             txt_GreDate.Enabled = false;
@@ -83,7 +83,7 @@ namespace PGCAPP_New
             //DDL_State.SelectedValue = 0;
             //DDL_District.SelectedValue = 0;
             //DDL_Taluk.SelectedValue = 0;
-            //DDL_Hobli.SelectedValue = 0;
+            //DDL_Panchayat.SelectedValue = 0;
             //DDL_Village.SelectedValue = 0;
             txt_GreMobile.Text = "";
             txt_GreDate.Text = "";
@@ -289,271 +289,569 @@ namespace PGCAPP_New
             }
         }
 
+
         protected void Cmd_Save_Click(object sender, EventArgs e)
         {
-            if (DDL_State.SelectedValue=="0")
+            if (DDL_State.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select State ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select State ....')", true);
                 return;
             }
             else if (DDL_District.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select District ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select District ....')", true);
                 return;
             }
             else if (DDL_Taluk.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Taluk ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select Taluk ....')", true);
                 return;
             }
-            else if (DDL_Hobli.SelectedValue == "0")
+            else if (DDL_Panchayat.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Hobli ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select Gram Panchayat ....')", true);
                 return;
             }
             else if (DDL_Village.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Village ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select Village ....')", true);
                 return;
             }
-            else if (txt_GreMobile.Text.Length!=10 )
+            else if (DDL_Scheme.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Check Mobile No ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Select Scheme or Don\\'t know / Not sure ....')",
+                    true);
+                return;
+            }
+            else if (txt_GreMobile.Text.Length != 10)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Check Mobile No ....')", true);
                 return;
             }
             else if (!Regex.IsMatch(txt_GreMobile.Text, "^[0-9]+"))
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Mobile No with Digits ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Mobile No with Digits ....')", true);
                 return;
             }
             else if (txt_GreDate.Text.Length != 10)
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Check Date ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Check Date ....')", true);
                 return;
             }
             else if (!Regex.IsMatch(txt_GreDate.Text, "^[0-9]+"))
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Check Date DD/MM/YYYY ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Check Date DD/MM/YYYY ....')", true);
                 return;
             }
             else if (txt_Gname.Text.Length == 0)
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Enter Name ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Enter Name ....')", true);
                 return;
             }
-            //else if (Regex.IsMatch(txt_Gname.Text, "[@='!$%&*_;:<>?{}~|\\`]"))
             else if (CheckSpecialChars.checkChar(txt_Gname.Text))
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Name should not contain Special Characters ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Name should not contain Special Characters ....')",
+                    true);
                 return;
             }
             else if (txt_Subject.Text.Length == 0)
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Enter Subject ....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Enter Subject ....')", true);
                 return;
             }
-            //else if (Regex.IsMatch(txt_Subject.Text, "[@='!$%&*_;:<>?{}~|\\`]"))   
             else if (CheckSpecialChars.checkChar(txt_Subject.Text))
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Subject should not contain Special Characters....')", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(),
+                    "alertmessage",
+                    "javascript:alert('Subject should not contain Special Characters....')",
+                    true);
                 return;
             }
             else
             {
-                //Validates the PDF file 
-                //string theFilename = "_" + DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + "_" + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Second.ToString() + "_" + DateTime.Now.Millisecond.ToString();
-                //string thefileextension = Path.GetExtension(FileUpload1.FileName);
-                //HttpPostedFile f = (HttpPostedFile)FileUpload1.PostedFile;
-                //int filesize = f.ContentLength;
+                // ---------------------------------------------------------
+                // 1. Validate uploaded PDF
+                // ---------------------------------------------------------
+
                 MyFileUpload fupload = new MyFileUpload();
                 fupload.MyFile(FileUpload1);
-                //Response.Write("Hasfile=" + FileUpload1.HasFile + "<br>");
-                //Response.Write("filetype=" + fupload.getFileType().ToLower() + "<br>");
-                //Response.Write("contenttype=" + FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf") + "<br>");
-                if ((FileUpload1.HasFile &&  fupload.getFileType().ToLower() == ".pdf") && (FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf")))
+
+                if ((FileUpload1.HasFile &&
+                     fupload.getFileType().ToLower() == ".pdf") &&
+                    (FileUpload1.PostedFile.ContentType.ToLower()
+                        .Equals("application/pdf")))
                 {
-                    if ((fupload.getFileSize() > 1048576))
+                    // Retain existing 1 MB limit
+                    if (fupload.getFileSize() > 1048576)
                     {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('File size should be less than 1 MB')", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(),
+                            "alertmessage",
+                            "javascript:alert('File size should be less than 1 MB')",
+                            true);
                         return;
                     }
-                    // to check pdf file header to know whether actual file is pdf or not
-                    System.IO.BinaryReader r = new System.IO.BinaryReader(FileUpload1.PostedFile.InputStream);
+
+                    // Validate actual PDF header
+                    System.IO.BinaryReader r =
+                        new System.IO.BinaryReader(
+                            FileUpload1.PostedFile.InputStream);
+
                     string fileclass = "";
                     byte buffer;
+
                     try
                     {
-                        buffer = r.ReadByte();  // first byte
+                        buffer = r.ReadByte();
                         fileclass = buffer.ToString();
-                        buffer = r.ReadByte();  // second byte
-                        fileclass += buffer.ToString();   // byte1+byte2 in string form
+
+                        buffer = r.ReadByte();
+                        fileclass += buffer.ToString();
                     }
                     catch (Exception ex)
                     {
                         MyErrors err1 = new MyErrors();
-                        string a = "USER NAME: NA FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
+
+                        string a = "USER NAME: NA FORM NAME: " +
+                            Path.GetFileNameWithoutExtension(Request.Path).ToString() +
+                            " EXCEPTION DESCRIPTION: " + ex.ToString();
+
                         string errno = err1.Err_Insert(a);
                         Session["ErrNo"] = errno;
-                        //ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Some Technical Problem is Occured. Contact Administrator with Error No: " + errno + "')", true);
+
                         Response.Redirect("ErrorPage.aspx");
-                    }
-                    //  r.Close();   
-                    //208207  =  .doc;  7173   =   .gif;  255216   =   .jpg;  6677   =   .bmp; 13780   =   .png;  3780 =.pdf  
-                    if (fileclass != "3780")  // pdf
-                    {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Upload only PDF file.')", true);
                         return;
                     }
+
+                    // 3780 represents PDF header
+                    if (fileclass != "3780")
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(),
+                            "alertmessage",
+                            "javascript:alert('Upload only PDF file.')", true);
+                        return;
+                    }
+
+                    // Reset stream position after reading header
+                    FileUpload1.PostedFile.InputStream.Position = 0;
                 }
                 else
                 {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Scanned file should be pdf format only..')", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(),
+                        "alertmessage",
+                        "javascript:alert('Scanned file should be pdf format only..')",
+                        true);
                     return;
                 }
 
                 try
                 {
-                    // Inserts Public PGC Details in pgc_details
-                    string pgcno,appno;
-                    using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-                    {
-                        SqlCommand cmd = new SqlCommand("OnlineApplication_Insert", con);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value = DDL_State.SelectedValue;
-                        cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value = DDL_District.SelectedValue;
-                        cmd.Parameters.Add("@Tcode", SqlDbType.VarChar, 7).Value = DDL_Taluk.SelectedValue;
-                        cmd.Parameters.Add("@HPcode", SqlDbType.VarChar, 10).Value = DDL_Hobli.SelectedValue;
-                        cmd.Parameters.Add("@Vcode", SqlDbType.VarChar, 13).Value = DDL_Village.SelectedValue;
-                        cmd.Parameters.Add("@PGCName", SqlDbType.NVarChar, 100).Value = txt_Gname.Text;
-                        cmd.Parameters.Add("@PGCDate", SqlDbType.VarChar, 15).Value = txt_GreDate.Text;
-                        cmd.Parameters.Add("@PGCSub", SqlDbType.NVarChar, 2500).Value = txt_Subject.Text;
-                        cmd.Parameters.Add("@AppTele", SqlDbType.VarChar, 15).Value = txt_GreMobile.Text;
-                        cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = "";
-                        cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = "";
-                        cmd.Parameters.Add("@PGstat", SqlDbType.VarChar, 2).Value = "P";
-                        cmd.Parameters.Add("@createdby", SqlDbType.VarChar, 50).Value = "Public";
-                        cmd.Parameters.Add("@Actdet", SqlDbType.NVarChar, 3000).Value = "Received from Public on : " + DateTime.Now.ToShortDateString();
+                    // ---------------------------------------------------------
+                    // 2. Prepare Scheme details
+                    // ---------------------------------------------------------
 
-                        cmd.Parameters.Add("@NewNum", SqlDbType.VarChar, 14).Direction = ParameterDirection.Output;
+                    bool isUnknownScheme =
+                        DDL_Scheme.SelectedValue == "UNKNOWN";
+
+                    object schemeId = DBNull.Value;
+
+                    if (!isUnknownScheme)
+                    {
+                        int parsedSchemeId;
+
+                        if (!int.TryParse(
+                            DDL_Scheme.SelectedValue,
+                            out parsedSchemeId))
+                        {
+                            throw new Exception("Invalid Scheme selection.");
+                        }
+
+                        schemeId = parsedSchemeId;
+                    }
+
+                    // ---------------------------------------------------------
+                    // 3. Insert grievance using routed procedure
+                    // ---------------------------------------------------------
+
+                    string pgcno = "";
+
+                    // Retain original SMS message for now.
+                    // SMS template changes will be handled separately.
+                    string appno = "";
+
+                    using (SqlConnection con = new SqlConnection(
+                        ConfigurationManager.ConnectionStrings["PGCCon"]
+                            .ConnectionString))
+                    {
+                        SqlCommand cmd = new SqlCommand(
+                            "OnlineApplication_Insert_Routed", con);
+
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2)
+                            .Value = DDL_State.SelectedValue;
+
+                        cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4)
+                            .Value = DDL_District.SelectedValue;
+
+                        cmd.Parameters.Add("@Tcode", SqlDbType.VarChar, 7)
+                            .Value = DDL_Taluk.SelectedValue;
+
+                        cmd.Parameters.Add("@PanchayatCode", SqlDbType.VarChar, 10)
+                            .Value = DDL_Panchayat.SelectedValue;
+
+                        cmd.Parameters.Add("@Vcode", SqlDbType.VarChar, 13)
+                            .Value = DDL_Village.SelectedValue;
+
+                        cmd.Parameters.Add("@Scheme_ID", SqlDbType.Int)
+                            .Value = schemeId;
+
+                        cmd.Parameters.Add("@IsUnknownScheme", SqlDbType.Bit)
+                            .Value = isUnknownScheme;
+
+                        cmd.Parameters.Add("@PGCname", SqlDbType.NVarChar, 100)
+                            .Value = txt_Gname.Text.Trim();
+
+                        // Procedure expects dd/MM/yyyy
+                        cmd.Parameters.Add("@PGCDate", SqlDbType.VarChar, 15)
+                            .Value = DateTime.Now.ToString("dd/MM/yyyy");
+
+                        cmd.Parameters.Add("@PGCSub", SqlDbType.NVarChar, 2500)
+                            .Value = txt_Subject.Text.Trim();
+
+                        cmd.Parameters.Add("@AppTele", SqlDbType.VarChar, 15)
+                            .Value = txt_GreMobile.Text;
+
+                        cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300)
+                            .Value = "";
+
+                        cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50)
+                            .Value = "";
+
+                        cmd.Parameters.Add("@PGStat", SqlDbType.VarChar, 2)
+                            .Value = "P";
+
+                        cmd.Parameters.Add("@Createdby", SqlDbType.VarChar, 50)
+                            .Value = "Public";
+
+                        cmd.Parameters.Add("@Actdet", SqlDbType.NVarChar, 3000)
+                            .Value = "Received from Public on : " +
+                                     DateTime.Now.ToShortDateString();
+
+                        SqlParameter outputParameter =
+                            cmd.Parameters.Add("@NewNum", SqlDbType.VarChar, 14);
+
+                        outputParameter.Direction = ParameterDirection.Output;
 
                         con.Open();
                         cmd.ExecuteNonQuery();
-                        pgcno = cmd.Parameters["@NewNum"].Value.ToString();
-                        appno = "Your PGC Application No.: " + cmd.Parameters["@NewNum"].Value.ToString() + " has been sent to PGC Section. District Administration, Bidar";
+
+                        pgcno = Convert.ToString(outputParameter.Value);
                     }
 
-                    string basepath = ConfigurationManager.AppSettings["PGCFilesPath"];
-                    //string fname = pgcno + theFilename + thefileextension;
-                    string fname = pgcno + fupload.getFileName() + fupload.getFileType();
-                    string FilePath = Path.Combine(basepath, fname);
-                    if (!(fname.IndexOfAny(Path.GetInvalidFileNameChars()) > -1) && FilePath.StartsWith(basepath) && !(FilePath.IndexOfAny(Path.GetInvalidPathChars()) > -1))
+                    if (string.IsNullOrEmpty(pgcno))
                     {
-                        FileUpload1.SaveAs(FilePath);
-                        //ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Document Uploaded....')", true);
+                        throw new Exception(
+                            "PGC number was not generated by the routed procedure.");
+                    }
+
+                    // ---------------------------------------------------------
+                    // 4. Retrieve actual assigned office and route
+                    // ---------------------------------------------------------
+
+                    string actualRoute = "";
+                    string assignedOffice = "";
+
+                    using (SqlConnection con = new SqlConnection(
+                        ConfigurationManager.ConnectionStrings["PGCCon"]
+                            .ConnectionString))
+                    {
+                        string query = @"
+                    SELECT TOP 1
+                        r.Actual_Route,
+                        o.Office_Name_Eng
+                    FROM PGC_Routing_Log r
+                    LEFT JOIN office_mast o
+                        ON o.State_Code = r.State_Code
+                        AND o.District_Code = r.District_Code
+                        AND o.Dept_Code = r.Assigned_Dept_Code
+                        AND o.Office_Code = r.Assigned_Office_Code
+                    WHERE r.PGC_No = @PGCNo
+                    ORDER BY r.Routing_Log_ID DESC";
+
+                        using (SqlCommand cmd = new SqlCommand(query, con))
+                        {
+                            cmd.Parameters.Add("@PGCNo", SqlDbType.VarChar, 14)
+                                .Value = pgcno;
+
+                            con.Open();
+
+                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            {
+                                if (reader.Read())
+                                {
+                                    actualRoute =
+                                        Convert.ToString(reader["Actual_Route"]);
+
+                                    assignedOffice =
+                                        reader["Office_Name_Eng"] == DBNull.Value
+                                        ? ""
+                                        : Convert.ToString(reader["Office_Name_Eng"]);
+                                }
+                            }
+                        }
+                    }
+
+                    if (string.IsNullOrEmpty(actualRoute))
+                    {
+                        throw new Exception(
+                            "Routing details not found for PGC No: " + pgcno);
+                    }
+
+                    // ---------------------------------------------------------
+                    // 5. Prepare confirmation and existing SMS message
+                    // ---------------------------------------------------------
+
+                    string confirmationMessage;
+
+                    if (actualRoute == "PDO")
+                    {
+                        confirmationMessage =
+                            "Your PGC Application No.: " + pgcno +
+                            " has been forwarded to " + assignedOffice +
+                            ", Bagalkot District.";
+                    }
+                    else if (actualRoute == "PGC_SECTION")
+                    {
+                        confirmationMessage =
+                            "Your PGC Application No.: " + pgcno +
+                            " has been received by PGC Section, Bagalkot District.";
                     }
                     else
                     {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Problem in Document Filename/Path...')", true);
-                        return;
+                        throw new Exception(
+                            "Unexpected routing result: " + actualRoute);
                     }
-                    //TO UPDATE scanned image path and type.
-                    using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+
+                    // Keep existing SMS text/template unchanged for now.
+                    appno = "Your PGC Application No.: " + pgcno +
+                            " has been sent to PGC Section. District Administration, Bidar";
+
+                    // ---------------------------------------------------------
+                    // 6. Save uploaded PDF
+                    // ---------------------------------------------------------
+
+                    string basePath = ConfigurationManager.AppSettings["PGCFilesPath"];
+
+                    if (string.IsNullOrWhiteSpace(basePath))
                     {
-                        SqlCommand cmd = new SqlCommand("UpdatePGCDetailsScanned_Imagepath", con);
+                        throw new ConfigurationErrorsException(
+                            "PGCFilesPath is not configured in Web.config.");
+                    }
+
+                    if (!Directory.Exists(basePath))
+                    {
+                        Directory.CreateDirectory(basePath);
+                    }
+
+                    string fname =
+                        pgcno + fupload.getFileName() + fupload.getFileType();
+
+                    string fullBasePath = Path.GetFullPath(basePath);
+                    string filePath = Path.GetFullPath(Path.Combine(fullBasePath, fname));
+
+                    string basePathPrefix =
+                        fullBasePath.TrimEnd(Path.DirectorySeparatorChar,
+                                             Path.AltDirectorySeparatorChar)
+                        + Path.DirectorySeparatorChar;
+
+                    if (!string.Equals(Path.GetFileName(fname), fname,
+                                       StringComparison.Ordinal) ||
+                        !filePath.StartsWith(basePathPrefix,
+                                             StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new Exception("Invalid document filename/path.");
+                    }
+
+                    // Save the uploaded PDF exactly once.
+                    FileUpload1.SaveAs(filePath);
+
+                    // ---------------------------------------------------------
+                    // 7. Update scanned image path and type
+                    // ---------------------------------------------------------
+
+                    using (SqlConnection con = new SqlConnection(
+                        ConfigurationManager.ConnectionStrings["PGCCon"]
+                            .ConnectionString))
+                    {
+                        SqlCommand cmd = new SqlCommand(
+                            "UpdatePGCDetailsScanned_Imagepath", con);
+
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@pgcno", SqlDbType.VarChar, 14).Value = pgcno;
-                        cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = pgcno +fupload.getFileName();
-                        cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = fupload.getFileType();
+
+                        cmd.Parameters.Add("@pgcno", SqlDbType.VarChar, 14)
+                            .Value = pgcno;
+
+                        cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300)
+                            .Value = pgcno + fupload.getFileName();
+
+                        cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50)
+                            .Value = fupload.getFileType();
+
                         con.Open();
                         cmd.ExecuteNonQuery();
                     }
 
-                    // Inserts Success attempts into Login_Activity_Details
-                    //using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-                    //{
-                    //    SqlCommand cmd = new SqlCommand("Login_Activity_Details_Insert", con);
-                    //    cmd.CommandType = CommandType.StoredProcedure;
-                    //    cmd.Parameters.Add("@Lid", SqlDbType.VarChar, 50).Value = "public..no-login";
-                    //    cmd.Parameters.Add("@activity_date", SqlDbType.DateTime).Value = DateTime.Now;
-                    //    cmd.Parameters.Add("@activity_code", SqlDbType.SmallInt).Value = 11;
-                    //    cmd.Parameters.Add("@Client_IP", SqlDbType.VarChar, 50).Value = gen.getIP();
-                    //    cmd.Parameters.Add("@Client_MAC", SqlDbType.VarChar, 50).Value = gen.getMac();
-                    //    cmd.Parameters.Add("@Action_On", SqlDbType.VarChar, 200).Value = "Online PGC by public: " + pgcno;
-                    //    con.Open();
-                    //    cmd.ExecuteNonQuery();
-                    //}
+                    // ---------------------------------------------------------
+                    // 8. Insert Login Activity Details
+                    // ---------------------------------------------------------
 
-                    //Login Activity Details History record
-                    string strActionOn = "Online-New PGC : " + pgcno + " Created for Dirstrict: " + DDL_District.SelectedValue + "/" + DDL_District.SelectedItem.Text + " Taluk: " + DDL_Taluk.SelectedValue + "/" + DDL_Taluk.SelectedItem + " Hobli: " + DDL_Hobli.SelectedValue + "/" + DDL_Hobli.SelectedItem.Text + " Village: " + DDL_Village.SelectedValue + "/" + DDL_Village.SelectedItem.Text + " and Applicant Name: " + txt_Gname.Text;
-                    gen.LoginActivityInsert(txt_GreMobile.Text, 11, strActionOn);
+                    string strActionOn =
+                        "Online-New PGC : " + pgcno +
+                        " Created for District: " +
+                        DDL_District.SelectedValue + "/" +
+                        DDL_District.SelectedItem.Text +
+                        " Taluk: " +
+                        DDL_Taluk.SelectedValue + "/" +
+                        DDL_Taluk.SelectedItem.Text +
+                        " Gram Panchayat: " +
+                        DDL_Panchayat.SelectedValue + "/" +
+                        DDL_Panchayat.SelectedItem.Text +
+                        " Village: " +
+                        DDL_Village.SelectedValue + "/" +
+                        DDL_Village.SelectedItem.Text +
+                        " Scheme: " +
+                        DDL_Scheme.SelectedItem.Text +
+                        " and Applicant Name: " + txt_Gname.Text;
 
-                    //Sending SMS Enable Status in WebConfig
-                    if (ConfigurationManager.AppSettings["SendSMSStatus"].ToString() == "YES")
+                    gen.LoginActivityInsert(
+                        txt_GreMobile.Text, 11, strActionOn);
+
+                    // ---------------------------------------------------------
+                    // 9. Existing SMS functionality - unchanged
+                    // ---------------------------------------------------------
+
+                    if (ConfigurationManager.AppSettings["SendSMSStatus"]
+                        .ToString() == "YES")
                     {
-                        //Beginning of Sending Real Time SMS
-                        //Your PGC Application No.: {#var#} has been sent to PGC Section. District Administration, Bidar
-                        //Template ID='1107161726461168476'
-                        //appno = "Your PGC Application No.: " + cmd.Parameters["@NewNum"].Value.ToString() + " has been sent to PGC Section. District Administration, Bidar";
-                        //Your PGC Application No.: {#var#} has been sent to PGC Section. District Administration, Bidar
-                        //string SMSResult = sms.sendOTPMSG("Mobile_1-DCBIDR", "dcbidr@1234", "DCBIDR", txt_OTPMobile.Text, SMSMsg, "e8b550fe-87d0-49d6-8a17-61653ac568f3", "1107161726454598590");
+                        // Existing SMS configuration
+                        string Username =
+                            ConfigurationManager.AppSettings["SMSUsername"].ToString();
 
-                        string Username = System.Configuration.ConfigurationManager.AppSettings["SMSUsername"].ToString();
-                        string Password = System.Configuration.ConfigurationManager.AppSettings["SMSPassword"].ToString();
-                        string Senderid = System.Configuration.ConfigurationManager.AppSettings["SMSSenderID"].ToString();
+                        string Password =
+                            ConfigurationManager.AppSettings["SMSPassword"].ToString();
+
+                        string Senderid =
+                            ConfigurationManager.AppSettings["SMSSenderID"].ToString();
+
                         string MobileNo = txt_GreMobile.Text;
-                        string SMSKey = System.Configuration.ConfigurationManager.AppSettings["SMSServiceKey"].ToString();
-                        string SMSTemplateID = System.Configuration.ConfigurationManager.AppSettings["PublicPGCSMSOTPTemplateID"].ToString();
+
+                        string SMSKey =
+                            ConfigurationManager.AppSettings["SMSServiceKey"].ToString();
+
+                        string SMSTemplateID =
+                            ConfigurationManager.AppSettings[
+                                "PublicPGCSMSOTPTemplateID"].ToString();
+
                         SMSHttpPostClient sms = new SMSHttpPostClient();
 
-                        string SMSResult = sms.sendOTPMSG(Username, Password, Senderid, MobileNo, appno, SMSKey, SMSTemplateID);
-
-                        ////Response.Write("Username=" + Username + "<br>");
-                        ////Response.Write("Password=" + Password + "<br>");
-                        ////Response.Write("Senderid=" + Senderid + "<br>");
-                        ////Response.Write("MobileNo=" + MobileNo + "<br>");
-                        ////Response.Write("msg=" + appno + "<br>");
-                        ////Response.Write("SMSKey=" + SMSKey + "<br>");
-                        ////Response.Write("SMSTemplateID=" + SMSTemplateID + "<br>");
-                        ////Response.Write("SMSREsult=" + SMSResult + "<br>");
+                        string SMSResult = sms.sendOTPMSG(
+                            Username,
+                            Password,
+                            Senderid,
+                            MobileNo,
+                            appno,
+                            SMSKey,
+                            SMSTemplateID);
 
                         if (SMSResult.Substring(0, 3).ToString() == "402")
                         {
-                            // Inserts OTP Details in OTP_Details
-                            using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+                            // Existing OTP_Details insertion
+                            using (SqlConnection con = new SqlConnection(
+                                ConfigurationManager.ConnectionStrings["PGCCon"]
+                                    .ConnectionString))
                             {
-                                SqlCommand cmd = new SqlCommand("OTP_Details_Insert", con);
+                                SqlCommand cmd = new SqlCommand(
+                                    "OTP_Details_Insert", con);
+
                                 cmd.CommandType = CommandType.StoredProcedure;
-                                cmd.Parameters.Add("@Mobileno", SqlDbType.VarChar, 10).Value = MobileNo;
-                                cmd.Parameters.Add("@OTPValue", SqlDbType.VarChar, 250).Value = appno;
+
+                                cmd.Parameters.Add("@Mobileno", SqlDbType.VarChar, 10)
+                                    .Value = MobileNo;
+
+                                cmd.Parameters.Add("@OTPValue", SqlDbType.VarChar, 250)
+                                    .Value = appno;
+
                                 con.Open();
                                 cmd.ExecuteNonQuery();
                             }
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('" + appno + "')", true);
+
+                            ScriptManager.RegisterStartupScript(this, this.GetType(),
+                                "alertmessage",
+                                "javascript:alert('" + confirmationMessage + "')",
+                                true);
                         }
                         else
                         {
-                            appno = appno + " Problem in Sending SMS";
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('" + appno + "')", true);
-                        }
+                            confirmationMessage =
+                                confirmationMessage + " Problem in Sending SMS";
 
-                        //End of Real Time SMS
+                            ScriptManager.RegisterStartupScript(this, this.GetType(),
+                                "alertmessage",
+                                "javascript:alert('" + confirmationMessage + "')",
+                                true);
+                        }
                     }
                     else
                     {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('" + appno + "')", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(),
+                            "alertmessage",
+                            "javascript:alert('" + confirmationMessage + "')",
+                            true);
                     }
-                    
 
-                    
+                    // ---------------------------------------------------------
+                    // 10. Disable grievance form after successful submission
+                    // ---------------------------------------------------------
+
                     Grievance_Disable();
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MyErrors err1 = new MyErrors();
-                    string a = "USER NAME: NA FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
+
+                    string a = "USER NAME: NA FORM NAME: " +
+                        Path.GetFileNameWithoutExtension(Request.Path).ToString() +
+                        " EXCEPTION DESCRIPTION: " + ex.ToString();
+
                     string errno = err1.Err_Insert(a);
                     Session["ErrNo"] = errno;
-                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Some Technical Problem is Occured. Contact Administrator with Error No: " + errno + "')", true);
+
                     Response.Redirect("ErrorPage.aspx");
                 }
             }

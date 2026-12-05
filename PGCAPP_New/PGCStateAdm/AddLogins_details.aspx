@@ -270,7 +270,7 @@
                                             <div class="form-group">
 
                                                 <asp:DropDownList ID="DDL_Department" CssClass="form-control" runat="server" AutoPostBack="True" ValidationGroup="VGroup3" DataSourceID="SqlDataSource4" DataTextField="Dept_name_eng" DataValueField="Dept_code"></asp:DropDownList>
-                                                <asp:SqlDataSource ID="SqlDataSource4" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Dept_Combo_Qry" SelectCommandType="StoredProcedure"></asp:SqlDataSource>
+                                                <asp:SqlDataSource ID="SqlDataSource4" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Dept_Combo_Qry_forAdmin" SelectCommandType="StoredProcedure"></asp:SqlDataSource>
                                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator11" runat="server" ErrorMessage="Select Department" ControlToValidate="DDL_Department" Display="None" ForeColor="Red" SetFocusOnError="True" ValidationGroup="VGroup3"></asp:RequiredFieldValidator>
                                                 <ajaxToolkit:ValidatorCalloutExtender ID="RequiredFieldValidator11_ValidatorCalloutExtender" runat="server" BehaviorID="RequiredFieldValidator11_ValidatorCalloutExtender" TargetControlID="RequiredFieldValidator11">
                                                 </ajaxToolkit:ValidatorCalloutExtender>
