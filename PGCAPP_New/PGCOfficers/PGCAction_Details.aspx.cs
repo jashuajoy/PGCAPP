@@ -38,6 +38,20 @@ namespace PGCAPP_New.PGCOfficers
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Bagalkot PDO-only restriction.
+            // Do not change the existing access rules for other districts.
+            if (Session["Statecode"].ToString() == "15" &&
+                Session["Distcode"].ToString() == "1501")
+            {
+                if (Session["Utype"] == null ||
+                    Session["Utype"].ToString() != "2")
+                {
+                    Session.Clear();
+                    Response.Redirect("~/sessionexpires.aspx");
+                    return;
+                }
+            }
+
             if (Session["loginid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null
                 || !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
             {
@@ -92,6 +106,45 @@ namespace PGCAPP_New.PGCOfficers
             }
         }
 
+        private bool IsApplicationAssignedToCurrentOfficer(string pgcNo)
+        {
+            if (string.IsNullOrWhiteSpace(pgcNo) ||
+                pgcNo.Length != 14 ||
+                !Regex.IsMatch(pgcNo, "^[a-zA-Z0-9]+$"))
+            {
+                return false;
+            }
+
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand(@"
+            SELECT COUNT(1)
+            FROM pgc_details
+            WHERE pgc_no = @Pgcno
+              AND state_code = @Scode
+              AND district_code = @Dcode
+              AND action_dept = @Deptcode
+              AND office_code = @Officecode
+              AND pgc_status = 'P';", con))
+                {
+                    cmd.Parameters.Add("@Pgcno", SqlDbType.VarChar, 14).Value = pgcNo;
+                    cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value =
+                        Session["Statecode"].ToString();
+                    cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value =
+                        Session["Distcode"].ToString();
+                    cmd.Parameters.Add("@Deptcode", SqlDbType.SmallInt).Value =
+                        Convert.ToInt16(Session["Deptcode"]);
+                    cmd.Parameters.Add("@Officecode", SqlDbType.SmallInt).Value =
+                        Convert.ToInt16(Session["Offcode"]);
+
+                    con.Open();
+
+                    return Convert.ToInt32(cmd.ExecuteScalar()) == 1;
+                }
+            }
+        }
+
 
         protected void Cmd_Close_Click(object sender, EventArgs e)
         {
@@ -114,6 +167,14 @@ namespace PGCAPP_New.PGCOfficers
             else if (PGCno.Value=="0" )
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select PGC....')", true);
+                return;
+            }
+            else if (!IsApplicationAssignedToCurrentOfficer(PGCno.Value))
+            {
+                ScriptManager.RegisterStartupScript(
+                    this, this.GetType(), "alertmessage",
+                    "alert('This application is no longer assigned to your office or is not pending.');",
+                    true);
                 return;
             }
             else if (Stat.SelectedValue == "0")
@@ -278,13 +339,49 @@ namespace PGCAPP_New.PGCOfficers
                     DDL_Taluk.DataBind();
                     DDL_Taluk.SelectedValue = Server.HtmlEncode(dt.Tables["PGCDetails_Select"].Rows[0]["Taluk_code"].ToString());
 
-                    DDL_Hobli.DataSourceID = "SqlDataSource4";
-                    DDL_Hobli.DataBind();
-                    DDL_Hobli.SelectedValue = Server.HtmlEncode(dt.Tables["PGCDetails_Select"].Rows[0]["Hob_pan_code"].ToString());
+                    bool isBagalkot = DDL_State.SelectedValue == "15" && DDL_District.SelectedValue == "1501";
 
-                    DDL_Village.DataSourceID = "SqlDataSource5";
-                    DDL_Village.DataBind();
-                    DDL_Village.SelectedValue = Server.HtmlEncode(dt.Tables["PGCDetails_Select"].Rows[0]["Village_code"].ToString());
+                    HobliRow.Visible = !isBagalkot;
+                    PanchayatRow.Visible = isBagalkot;
+
+                    if (isBagalkot)
+                    {
+                        DDL_Panchayat.DataBind();
+
+                        string panchayatCode =
+                            dt.Tables["PGCDetails_Select"].Rows[0]["Panchayat_Code"].ToString();
+
+                        if (DDL_Panchayat.Items.FindByValue(panchayatCode) != null)
+                            DDL_Panchayat.SelectedValue = panchayatCode;
+
+                        DDL_Village.DataSourceID = "SqlDataSource11";
+                        DDL_Village.DataBind();
+                    }
+                    else
+                    {
+                        DDL_Hobli.DataSourceID = "SqlDataSource4";
+                        DDL_Hobli.DataBind();
+
+                        DDL_Hobli.SelectedValue =
+                            dt.Tables["PGCDetails_Select"].Rows[0]["Hob_pan_code"].ToString();
+
+                        DDL_Village.DataSourceID = "SqlDataSource5";
+                        DDL_Village.DataBind();
+                    }
+
+                    string villageCode =
+                        dt.Tables["PGCDetails_Select"].Rows[0]["Village_code"].ToString();
+
+                    if (DDL_Village.Items.FindByValue(villageCode) != null)
+                        DDL_Village.SelectedValue = villageCode;
+
+                    //DDL_Hobli.DataSourceID = "SqlDataSource4";
+                    //DDL_Hobli.DataBind();
+                    //DDL_Hobli.SelectedValue = Server.HtmlEncode(dt.Tables["PGCDetails_Select"].Rows[0]["Hob_pan_code"].ToString());
+
+                    //DDL_Village.DataSourceID = "SqlDataSource5";
+                    //DDL_Village.DataBind();
+                    //DDL_Village.SelectedValue = Server.HtmlEncode(dt.Tables["PGCDetails_Select"].Rows[0]["Village_code"].ToString());
 
                     DDL_Category.DataSourceID = "SqlDataSource7";
                     DDL_Category.DataBind();
@@ -418,6 +515,14 @@ namespace PGCAPP_New.PGCOfficers
             else if (PGCno.Value == "0")
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select PGC ....')", true);
+                return;
+            }
+            else if (!IsApplicationAssignedToCurrentOfficer(PGCno.Value))
+            {
+                ScriptManager.RegisterStartupScript(
+                    this, this.GetType(), "alertmessage",
+                    "alert('This application is no longer assigned to your office or is not pending.');",
+                    true);
                 return;
             }
             else if (Stat.SelectedValue == "0")
