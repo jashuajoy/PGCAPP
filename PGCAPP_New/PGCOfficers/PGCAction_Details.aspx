@@ -37,7 +37,7 @@
                                                             <asp:HiddenField ID="PGCno" runat="server" />
                                                             <asp:Label ID="Label1" runat="server" Text="Select PGC No. to Take Action:"></asp:Label>
                                                             <span style="font-size: 15pt; font-family: Arial; color: red">*</span>
-                                                            <asp:GridView ID="GridView1" runat="server" AllowPaging="True" AutoGenerateColumns="False" AutoGenerateSelectButton="True" CellPadding="4" DataSourceID="SqlDataSource6" ForeColor="#333333" GridLines="None" PageSize="6" CssClass="table table-sm table-responsive-sm" OnSelectedIndexChanged="GridView1_SelectedIndexChanged" OnRowDataBound="GridView1_RowDataBound">
+                                                            <asp:GridView ID="GridView1" runat="server" AllowPaging="True" AutoGenerateColumns="False" AutoGenerateSelectButton="True" CellPadding="4" DataSourceID="SqlDataSource6" ForeColor="#333333" GridLines="None" PageSize="6" CssClass="table table-sm table-responsive-sm" OnSelectedIndexChanged="GridView1_SelectedIndexChanged" OnRowDataBound="GridView1_RowDataBound" EmptyDataText="No pending grievances found." ShowHeaderWhenEmpty="true">
                                                                 <alternatingrowstyle backcolor="White" />
                                                                 <columns>
                                                                     <asp:BoundField DataField="pgc_no" HeaderText="pgc_no" ReadOnly="True" SortExpression="pgc_no" />
@@ -91,7 +91,7 @@
                                                     <div class="row">
                                                         <div class="col-sm-12">
                                                             <asp:Label ID="Label8" runat="server" Text="Earlier Taken Action:"></asp:Label>
-                                                            <asp:GridView ID="GridView2" runat="server" CellPadding="4" ForeColor="#333333" GridLines="None" AutoGenerateColumns="False" CssClass="table table-sm table-responsive-sm" DataSourceID="SqlDataSource8" OnRowDataBound="GridView2_RowDataBound">
+                                                            <asp:GridView ID="GridView2" runat="server" CellPadding="4" ForeColor="#333333" GridLines="None" AutoGenerateColumns="False" CssClass="table table-sm table-responsive-sm" DataSourceID="SqlDataSource8" OnRowDataBound="GridView2_RowDataBound"  EmptyDataText="No pending grievances found." ShowHeaderWhenEmpty="true">
                                                                 <alternatingrowstyle backcolor="White" />
                                                                 <columns>
                                                                     <asp:BoundField DataField="PGC_No" HeaderText="PGC_No" ReadOnly="True" SortExpression="PGC_No" />
@@ -247,7 +247,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="row">
+                                                    <%--<div class="row">
                                                         <div class="col-sm-12">
                                                             <br />
                                                             <br />
@@ -257,7 +257,7 @@
                                                                 <asp:Button ID="Cmd_Forward" CssClass="btn btn-info btn-lg" runat="server" Text="Forward Back to PGC Section" ValidationGroup="VGroup5" OnClick="Cmd_Forward_Click" />
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    </div>--%>
 
                                                 </div>
                                             </div>
@@ -483,7 +483,7 @@
         </contenttemplate>
         <triggers>
             <asp:PostBackTrigger ControlID="Cmd_Save" />
-            <asp:PostBackTrigger ControlID="Cmd_Forward" />
+            <%--<asp:PostBackTrigger ControlID="Cmd_Forward" />--%>
         </triggers>
     </asp:UpdatePanel>
 </asp:Content>

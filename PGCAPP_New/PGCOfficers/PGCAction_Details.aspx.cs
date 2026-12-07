@@ -499,160 +499,163 @@ namespace PGCAPP_New.PGCOfficers
                 }
             }
         }
-        protected void Cmd_Forward_Click(object sender, EventArgs e)
-        {
-            Session.LCID = 2057;
-            if (txt_ActionDetails.Text.Length == 0)
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Enter Action Details ....')", true);
-                return;
-            }
-            else if (CheckSpecialChars.checkChar(txt_ActionDetails.Text))
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Action Details should not contain Special Characters....')", true);
-                return;
-            }
-            else if (PGCno.Value == "0")
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select PGC ....')", true);
-                return;
-            }
-            else if (!IsApplicationAssignedToCurrentOfficer(PGCno.Value))
-            {
-                ScriptManager.RegisterStartupScript(
-                    this, this.GetType(), "alertmessage",
-                    "alert('This application is no longer assigned to your office or is not pending.');",
-                    true);
-                return;
-            }
-            else if (Stat.SelectedValue == "0")
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Status....')", true);
-                return;
-            }
-            else
-            {
-                Session.LCID = 2057;
-                try
-                {
 
-                    using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-                    {
-                        SqlCommand cmd = new SqlCommand("ForwardBack_to_PGCSection_Qry", con);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.Add("@Pgcno", SqlDbType.VarChar, 14).Value = PGCno.Value;
-                        cmd.Parameters.Add("@Actdet", SqlDbType.NVarChar, 3000).Value = Session["Deptname"] + " - " + Session["Officename"] + " on " + DateTime.Now.ToString() + " : " + txt_ActionDetails.Text;
-                        cmd.Parameters.Add("@createdby", SqlDbType.VarChar, 50).Value = Session["loginid"].ToString();
 
-                        MyFileUpload fupload = new MyFileUpload();
-                        fupload.MyFile(FileUpload1);
-                        //Response.Write("file type=" + fupload.getFileType() + "\n");
-                        //Response.Write("file size=" + fupload.getFileSize() + "\n");
-                        //Response.Write("content type status=" + FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf") + "\n");
-                        //Response.Write("content type=" + FileUpload1.PostedFile.ContentType.ToLower() + "\n");
-                        //Response.Write("Is file=" + FileUpload1.HasFile + "\n");
+        //protected void Cmd_Forward_Click(object sender, EventArgs e)
+        //{
+        //    Session.LCID = 2057;
+        //    if (txt_ActionDetails.Text.Length == 0)
+        //    {
+        //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Enter Action Details ....')", true);
+        //        return;
+        //    }
+        //    else if (CheckSpecialChars.checkChar(txt_ActionDetails.Text))
+        //    {
+        //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Action Details should not contain Special Characters....')", true);
+        //        return;
+        //    }
+        //    else if (PGCno.Value == "0")
+        //    {
+        //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select PGC ....')", true);
+        //        return;
+        //    }
+        //    else if (!IsApplicationAssignedToCurrentOfficer(PGCno.Value))
+        //    {
+        //        ScriptManager.RegisterStartupScript(
+        //            this, this.GetType(), "alertmessage",
+        //            "alert('This application is no longer assigned to your office or is not pending.');",
+        //            true);
+        //        return;
+        //    }
+        //    else if (Stat.SelectedValue == "0")
+        //    {
+        //        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Status....')", true);
+        //        return;
+        //    }
+        //    else
+        //    {
+        //        Session.LCID = 2057;
+        //        try
+        //        {
+
+        //            using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+        //            {
+        //                SqlCommand cmd = new SqlCommand("ForwardBack_to_PGCSection_Qry", con);
+        //                cmd.CommandType = CommandType.StoredProcedure;
+        //                cmd.Parameters.Add("@Pgcno", SqlDbType.VarChar, 14).Value = PGCno.Value;
+        //                cmd.Parameters.Add("@Actdet", SqlDbType.NVarChar, 3000).Value = Session["Deptname"] + " - " + Session["Officename"] + " on " + DateTime.Now.ToString() + " : " + txt_ActionDetails.Text;
+        //                cmd.Parameters.Add("@createdby", SqlDbType.VarChar, 50).Value = Session["loginid"].ToString();
+
+        //                MyFileUpload fupload = new MyFileUpload();
+        //                fupload.MyFile(FileUpload1);
+        //                //Response.Write("file type=" + fupload.getFileType() + "\n");
+        //                //Response.Write("file size=" + fupload.getFileSize() + "\n");
+        //                //Response.Write("content type status=" + FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf") + "\n");
+        //                //Response.Write("content type=" + FileUpload1.PostedFile.ContentType.ToLower() + "\n");
+        //                //Response.Write("Is file=" + FileUpload1.HasFile + "\n");
                         
-                        if (FileUpload1.HasFile)
-                        {
+        //                if (FileUpload1.HasFile)
+        //                {
                             
-                            if (fupload.getFileType().ToLower() == ".pdf" && FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf") && fupload.getFileSize() < 1048576)
-                            {
-                                //if ((fupload.getFileSize() > 1048576))
-                                //{
-                                //    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('File size should be less than 1 MB')", true);
-                                //    return;
-                                //}
-                                // to check pdf file header to know whether actual file is pdf or not
-                                System.IO.BinaryReader r = new System.IO.BinaryReader(FileUpload1.PostedFile.InputStream);
-                                string fileclass = "";
-                                byte buffer;
-                                buffer = r.ReadByte();  // first byte
-                                fileclass = buffer.ToString();
-                                buffer = r.ReadByte();  // second byte
-                                fileclass += buffer.ToString();   // byte1+byte2 in string form
-                                //  r.Close();   
-                                //208207  =  .doc;  7173   =   .gif;  255216   =   .jpg;  6677   =   .bmp; 13780   =   .png;  3780 =.pdf  
-                                if (fileclass != "3780")  // pdf
-                                {
-                                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Upload only PDF file.')", true);
-                                    return;
-                                }
-                                else
-                                {
-                                    cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = PGCno.Value + fupload.getFileName(); ;
-                                    cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = fupload.getFileType();
-                                }
-                            }
-                            else
-                            {
-                                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('File should be pdf format with Less than eqaual to 1MB only..')", true);
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = "";
-                            cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = "";
-                        }
-                        con.Open();
-                        cmd.ExecuteNonQuery();
+        //                    if (fupload.getFileType().ToLower() == ".pdf" && FileUpload1.PostedFile.ContentType.ToLower().Equals("application/pdf") && fupload.getFileSize() < 1048576)
+        //                    {
+        //                        //if ((fupload.getFileSize() > 1048576))
+        //                        //{
+        //                        //    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('File size should be less than 1 MB')", true);
+        //                        //    return;
+        //                        //}
+        //                        // to check pdf file header to know whether actual file is pdf or not
+        //                        System.IO.BinaryReader r = new System.IO.BinaryReader(FileUpload1.PostedFile.InputStream);
+        //                        string fileclass = "";
+        //                        byte buffer;
+        //                        buffer = r.ReadByte();  // first byte
+        //                        fileclass = buffer.ToString();
+        //                        buffer = r.ReadByte();  // second byte
+        //                        fileclass += buffer.ToString();   // byte1+byte2 in string form
+        //                        //  r.Close();   
+        //                        //208207  =  .doc;  7173   =   .gif;  255216   =   .jpg;  6677   =   .bmp; 13780   =   .png;  3780 =.pdf  
+        //                        if (fileclass != "3780")  // pdf
+        //                        {
+        //                            ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Upload only PDF file.')", true);
+        //                            return;
+        //                        }
+        //                        else
+        //                        {
+        //                            cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = PGCno.Value + fupload.getFileName(); ;
+        //                            cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = fupload.getFileType();
+        //                        }
+        //                    }
+        //                    else
+        //                    {
+        //                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('File should be pdf format with Less than eqaual to 1MB only..')", true);
+        //                        return;
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    cmd.Parameters.Add("@Scanned_Image_Path", SqlDbType.VarChar, 300).Value = "";
+        //                    cmd.Parameters.Add("@Scanned_Image_Type", SqlDbType.VarChar, 50).Value = "";
+        //                }
+        //                con.Open();
+        //                cmd.ExecuteNonQuery();
 
-                        if (FileUpload1.HasFile)
-                        {
-                            string basepath = ConfigurationManager.AppSettings["ActionFilesPath"];
-                            string fname = PGCno.Value + fupload.getFileName() + fupload.getFileType();
-                            string FilePath = Path.Combine(basepath, fname);
-                            if (!(fname.IndexOfAny(Path.GetInvalidFileNameChars()) > -1) && FilePath.StartsWith(basepath) && !(FilePath.IndexOfAny(Path.GetInvalidPathChars()) > -1))
-                            {
-                                FileUpload1.SaveAs(FilePath);
-                            }
-                            else
-                            {
-                                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Problem in Document Filename/Path...')", true);
-                                return;
-                            }
-                        }
-                    }
+        //                if (FileUpload1.HasFile)
+        //                {
+        //                    string basepath = ConfigurationManager.AppSettings["ActionFilesPath"];
+        //                    string fname = PGCno.Value + fupload.getFileName() + fupload.getFileType();
+        //                    string FilePath = Path.Combine(basepath, fname);
+        //                    if (!(fname.IndexOfAny(Path.GetInvalidFileNameChars()) > -1) && FilePath.StartsWith(basepath) && !(FilePath.IndexOfAny(Path.GetInvalidPathChars()) > -1))
+        //                    {
+        //                        FileUpload1.SaveAs(FilePath);
+        //                    }
+        //                    else
+        //                    {
+        //                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Problem in Document Filename/Path...')", true);
+        //                        return;
+        //                    }
+        //                }
+        //            }
 
-                    // Inserts Success attempts into Login_Activity_Details
-                    //using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-                    //{
-                    //    SqlCommand cmd = new SqlCommand("Login_Activity_Details_Insert", con);
-                    //    cmd.CommandType = CommandType.StoredProcedure;
-                    //    cmd.Parameters.Add("@Lid", SqlDbType.VarChar, 50).Value = Session["loginid"].ToString();
-                    //    cmd.Parameters.Add("@activity_date", SqlDbType.DateTime).Value = DateTime.Now;
-                    //    cmd.Parameters.Add("@activity_code", SqlDbType.SmallInt).Value = 10;
-                    //    cmd.Parameters.Add("@Client_IP", SqlDbType.VarChar, 50).Value = gen.getIP();
-                    //    cmd.Parameters.Add("@Client_MAC", SqlDbType.VarChar, 50).Value = gen.getMac();
-                    //    cmd.Parameters.Add("@Action_On", SqlDbType.VarChar, 200).Value = "PGC Action of  " + PGCno.Value + " Forward back to pgc section";
+        //            // Inserts Success attempts into Login_Activity_Details
+        //            //using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+        //            //{
+        //            //    SqlCommand cmd = new SqlCommand("Login_Activity_Details_Insert", con);
+        //            //    cmd.CommandType = CommandType.StoredProcedure;
+        //            //    cmd.Parameters.Add("@Lid", SqlDbType.VarChar, 50).Value = Session["loginid"].ToString();
+        //            //    cmd.Parameters.Add("@activity_date", SqlDbType.DateTime).Value = DateTime.Now;
+        //            //    cmd.Parameters.Add("@activity_code", SqlDbType.SmallInt).Value = 10;
+        //            //    cmd.Parameters.Add("@Client_IP", SqlDbType.VarChar, 50).Value = gen.getIP();
+        //            //    cmd.Parameters.Add("@Client_MAC", SqlDbType.VarChar, 50).Value = gen.getMac();
+        //            //    cmd.Parameters.Add("@Action_On", SqlDbType.VarChar, 200).Value = "PGC Action of  " + PGCno.Value + " Forward back to pgc section";
 
-                    //    con.Open();
-                    //    cmd.ExecuteNonQuery();
-                    //}
+        //            //    con.Open();
+        //            //    cmd.ExecuteNonQuery();
+        //            //}
 
-                    //Login Activity Details History record                
-                    string strActionOn = "PGC Action of  " + PGCno.Value + " Forward back to pgc section";
-                    gen.LoginActivityInsert(Session["loginid"].ToString(), 10, strActionOn);
+        //            //Login Activity Details History record                
+        //            string strActionOn = "PGC Action of  " + PGCno.Value + " Forward back to pgc section";
+        //            gen.LoginActivityInsert(Session["loginid"].ToString(), 10, strActionOn);
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Your Application is Forwarded to PGC Section. ...')", true);
-                    GridView1.DataSourceID = "SqlDataSource6";
-                    GridView1.DataBind();
-                    PGCno.Value = "0";
-                    txt_Subject.Text = "";
-                    txt_ActionDetails.Text = "";
-                    GridView2.DataSourceID = "SqlDataSource8";
-                    GridView2.DataBind();
+        //            ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Your Application is Forwarded to PGC Section. ...')", true);
+        //            GridView1.DataSourceID = "SqlDataSource6";
+        //            GridView1.DataBind();
+        //            PGCno.Value = "0";
+        //            txt_Subject.Text = "";
+        //            txt_ActionDetails.Text = "";
+        //            GridView2.DataSourceID = "SqlDataSource8";
+        //            GridView2.DataBind();
 
-                }
-                catch (Exception ex)
-                {
-                    MyErrors err1 = new MyErrors();
-                    string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                    string errno = err1.Err_Insert(a);
-                    Session["ErrNo"] = errno;
-                    Response.Redirect("~/ErrorPage.aspx");
-                }
-            }
-        }
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            MyErrors err1 = new MyErrors();
+        //            string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
+        //            string errno = err1.Err_Insert(a);
+        //            Session["ErrNo"] = errno;
+        //            Response.Redirect("~/ErrorPage.aspx");
+        //        }
+        //    }
+        //}
+
     }
 }

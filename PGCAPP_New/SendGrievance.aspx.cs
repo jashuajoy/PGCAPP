@@ -55,6 +55,8 @@ namespace PGCAPP_New
             DDL_Taluk.Enabled = true;
             DDL_Panchayat.Enabled = true;
             DDL_Village.Enabled = true;
+            DDL_Scheme.Enabled = true;
+            DDL_SchemeIssue.Enabled = pnlSchemeIssue.Visible && DDL_SchemeIssue.Items.Count > 1;
             txt_GreMobile.Enabled = false;
             txt_GreDate.Enabled = false;
             txt_Gname.Enabled = true;
@@ -62,6 +64,7 @@ namespace PGCAPP_New
             FileUpload1.Enabled = true;
             Cmd_Save.Enabled = true;
             Cmd_Close.Enabled = true;
+
         }
         void Grievance_Disable()
         {
@@ -70,6 +73,8 @@ namespace PGCAPP_New
             DDL_Taluk.Enabled = false;
             DDL_Panchayat.Enabled = false;
             DDL_Village.Enabled = false;
+            DDL_Scheme.Enabled = false;
+            DDL_SchemeIssue.Enabled = false;
             txt_GreMobile.Enabled = false;
             txt_GreDate.Enabled = false;
             txt_Gname.Enabled = false;
@@ -335,6 +340,16 @@ namespace PGCAPP_New
                     true);
                 return;
             }
+            else if (IsBagalkotDistrict && DDL_Scheme.SelectedValue != "UNKNOWN" && DDL_SchemeIssue.SelectedValue == "0")
+            {
+                ScriptManager.RegisterStartupScript(
+                    this, this.GetType(),
+                    "alertmessage",
+                    "alert('Select Related Issue ....')",
+                    true);
+
+                return;
+            }
             else if (txt_GreMobile.Text.Length != 10)
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(),
@@ -475,10 +490,10 @@ namespace PGCAPP_New
                     // 2. Prepare Scheme details
                     // ---------------------------------------------------------
 
-                    bool isUnknownScheme =
-                        DDL_Scheme.SelectedValue == "UNKNOWN";
+                    bool isUnknownScheme = DDL_Scheme.SelectedValue == "UNKNOWN";
 
                     object schemeId = DBNull.Value;
+                    object schemeIssueId = DBNull.Value;
 
                     if (!isUnknownScheme)
                     {
@@ -492,6 +507,21 @@ namespace PGCAPP_New
                         }
 
                         schemeId = parsedSchemeId;
+                    }
+
+                    // Issue is applicable only to Bagalkot known schemes.
+                    if (IsBagalkotDistrict && !isUnknownScheme)
+                    {
+                        int parsedIssueId;
+
+                        if (!int.TryParse(
+                            DDL_SchemeIssue.SelectedValue,
+                            out parsedIssueId))
+                        {
+                            throw new Exception("Invalid Scheme Issue selection.");
+                        }
+
+                        schemeIssueId = parsedIssueId;
                     }
 
                     // ---------------------------------------------------------
@@ -531,8 +561,12 @@ namespace PGCAPP_New
                         cmd.Parameters.Add("@Scheme_ID", SqlDbType.Int)
                             .Value = schemeId;
 
+                        cmd.Parameters.Add("@Scheme_Issue_ID", SqlDbType.Int)
+                            .Value = schemeIssueId;
+
                         cmd.Parameters.Add("@IsUnknownScheme", SqlDbType.Bit)
                             .Value = isUnknownScheme;
+
 
                         cmd.Parameters.Add("@PGCname", SqlDbType.NVarChar, 100)
                             .Value = txt_Gname.Text.Trim();
@@ -862,6 +896,108 @@ namespace PGCAPP_New
             Response.Redirect("Login.aspx");
         }
 
-       
+
+        private bool IsBagalkotDistrict
+        {
+            get
+            {
+                return DDL_State.SelectedValue == "15"
+                    && DDL_District.SelectedValue == "1501";
+            }
+        }
+
+        private void ClearSchemeIssues()
+        {
+            pnlSchemeIssue.Visible = false;
+
+            DDL_SchemeIssue.Items.Clear();
+
+            DDL_SchemeIssue.Items.Add(
+                new ListItem("-- Select Related Issue --", "0"));
+
+            DDL_SchemeIssue.Enabled = false;
+        }
+
+        protected void LocationSelectionChanged(object sender, EventArgs e)
+        {
+            // Clear previously selected scheme and related issues.
+            DDL_Scheme.ClearSelection();
+            DDL_Scheme.Items.Clear();
+
+            ClearSchemeIssues();
+        }
+
+        protected void DDL_Scheme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            BindSchemeIssues();
+        }
+
+        private void BindSchemeIssues()
+        {
+            ClearSchemeIssues();
+
+            // Issue categories are currently configured only for Bagalkot.
+            if (!IsBagalkotDistrict)
+                return;
+
+            // No issue selection for Don't know / Not sure.
+            int schemeId;
+
+            if (!int.TryParse(DDL_Scheme.SelectedValue, out schemeId))
+                return;
+
+            pnlSchemeIssue.Visible = true;
+
+            string connectionString =
+                ConfigurationManager.ConnectionStrings["PGCCon"]
+                    .ConnectionString;
+
+            string query = @"
+                            SELECT
+                                Scheme_Issue_ID,
+                                Issue_Name
+                            FROM dbo.Scheme_Issue_Mast
+                            WHERE Scheme_ID = @Scheme_ID
+                              AND Is_Active = 1
+                            ORDER BY Display_Order, Issue_Name";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add("@Scheme_ID", SqlDbType.Int)
+                    .Value = schemeId;
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                {
+                    DataTable dt = new DataTable();
+
+                    adapter.Fill(dt);
+
+                    DDL_SchemeIssue.DataSource = dt;
+                    DDL_SchemeIssue.DataTextField = "Issue_Name";
+                    DDL_SchemeIssue.DataValueField = "Scheme_Issue_ID";
+                    DDL_SchemeIssue.DataBind();
+                }
+            }
+
+            DDL_SchemeIssue.Items.Insert(
+                0,
+                new ListItem("-- Select Related Issue --", "0"));
+
+            DDL_SchemeIssue.Enabled =
+                DDL_SchemeIssue.Items.Count > 1;
+        }
+
+        protected void DDL_Scheme_DataBound(object sender, EventArgs e)
+        {
+            DDL_Scheme.Items.Insert(
+                0,
+                new ListItem("Don't know / Not sure", "UNKNOWN"));
+
+            DDL_Scheme.Items.Insert(
+                0,
+                new ListItem("-- Select Scheme --", "0"));
+        }
+
     }
 }

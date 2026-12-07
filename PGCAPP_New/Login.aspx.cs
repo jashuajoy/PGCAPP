@@ -533,6 +533,42 @@ namespace PGCAPP_New
                     {
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Janaspandana User  Found ..')", true);
                     }
+                    else if (Session["Utype"].ToString() == "7")  // TP Monitoring Officer
+                    {
+                        if (IsPasswordReset == "Y" ||
+                            nDays >= Convert.ToInt32(ConfigurationManager.AppSettings["ChangePasswordDays"].ToString()))
+                        {
+                            Session["MasterPage"] = "~/PGCOfficers/OfficerSite.Master";
+                            Session["MainPage"] = "";
+                            Response.Redirect("~/PGCStateAdm/Password_Change.aspx", false);
+                            Context.ApplicationInstance.CompleteRequest();
+                        }
+                        else
+                        {
+                            Session["MasterPage"] = "~/PGCOfficers/OfficerSite.Master";
+                            Session["MainPage"] = "~/PGCTP/TPMainPage.aspx";
+                            Response.Redirect("~/PGCTP/TPMainPage.aspx", false);
+                            Context.ApplicationInstance.CompleteRequest();
+                        }
+                    }
+                    else if (Session["Utype"].ToString() == "8")  // ZP Monitoring Officer
+                    {
+                        if (IsPasswordReset == "Y" ||
+                            nDays >= Convert.ToInt32(ConfigurationManager.AppSettings["ChangePasswordDays"].ToString()))
+                        {
+                            Session["MasterPage"] = "~/PGCOfficers/OfficerSite.Master";
+                            Session["MainPage"] = "";
+                            Response.Redirect("~/PGCStateAdm/Password_Change.aspx", false);
+                            Context.ApplicationInstance.CompleteRequest();
+                        }
+                        else
+                        {
+                            Session["MasterPage"] = "~/PGCOfficers/OfficerSite.Master";
+                            Session["MainPage"] = "~/PGCZP/ZPMainPage.aspx";
+                            Response.Redirect("~/PGCZP/ZPMainPage.aspx", false);
+                            Context.ApplicationInstance.CompleteRequest();
+                        }
+                    }
                     else  // No User Matched
                     {
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('No User Matched ..')", true);

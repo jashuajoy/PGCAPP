@@ -492,6 +492,33 @@ namespace PGCAPP_New
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource6;
 
         /// <summary>
+        /// pnlSchemeIssue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlSchemeIssue;
+
+        /// <summary>
+        /// Label16 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label Label16;
+
+        /// <summary>
+        /// DDL_SchemeIssue control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList DDL_SchemeIssue;
+
+        /// <summary>
         /// Label9 control.
         /// </summary>
         /// <remarks>

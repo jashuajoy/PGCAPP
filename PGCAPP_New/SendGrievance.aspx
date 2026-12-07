@@ -139,7 +139,7 @@
                                        <div class="col-6">
                                            <asp:Label ID="Label2" runat="server" Text="State/ ರಾಜ್ಯ:"></asp:Label>
                                           <div class="form-group">    
-                                             <asp:DropDownList ID="DDL_State"  CssClass ="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource1" DataTextField="State_name_Eng" DataValueField="State_code" ValidationGroup="VGroup3"></asp:DropDownList>
+                                             <asp:DropDownList ID="DDL_State"  CssClass ="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource1" DataTextField="State_name_Eng" DataValueField="State_code" OnSelectedIndexChanged="LocationSelectionChanged" ValidationGroup="VGroup3"></asp:DropDownList>
                                               <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure"></asp:SqlDataSource>
                                               <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ControlToValidate="DDL_State" Display="None" ErrorMessage="Select State" ForeColor="Red" InitialValue="0" SetFocusOnError="True" ValidationGroup="VGroup3"></asp:RequiredFieldValidator>
                                               <ajaxToolkit:ValidatorCalloutExtender ID="RequiredFieldValidator4_ValidatorCalloutExtender" runat="server" BehaviorID="RequiredFieldValidator4_ValidatorCalloutExtender" TargetControlID="RequiredFieldValidator4">
@@ -149,7 +149,7 @@
                                         <div class="col-6">
                                           <asp:Label ID="Label3" runat="server" Text="District/ ಜಿಲ್ಲೆ:"></asp:Label> 
                                           <div class="form-group">    
-                                             <asp:DropDownList ID="DDL_District"  CssClass ="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource2" DataTextField="district_name_Eng" DataValueField="district_code" ValidationGroup="VGroup3"></asp:DropDownList>
+                                             <asp:DropDownList ID="DDL_District"  CssClass ="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource2" DataTextField="district_name_Eng" DataValueField="district_code" OnSelectedIndexChanged="LocationSelectionChanged" ValidationGroup="VGroup3"></asp:DropDownList>
                                               <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
                                                   <SelectParameters>
                                                       <asp:ControlParameter ControlID="DDL_State" DefaultValue="0" Name="Scode" PropertyName="SelectedValue" Type="String" />
@@ -263,10 +263,10 @@
                                                     DataSourceID="SqlDataSource6"
                                                     DataTextField="Scheme_Name"
                                                     DataValueField="Scheme_ID"
-                                                    AppendDataBoundItems="True"
+                                                    AutoPostBack="True"
+                                                    OnSelectedIndexChanged="DDL_Scheme_SelectedIndexChanged"
+                                                    OnDataBound="DDL_Scheme_DataBound"
                                                     ValidationGroup="VGroup3">
-                                                    <asp:ListItem Value="0">-- Select Scheme --</asp:ListItem>
-                                                    <asp:ListItem Value="UNKNOWN">Don't know / Not sure</asp:ListItem>
                                                 </asp:DropDownList>
                                                 <asp:SqlDataSource ID="SqlDataSource6"
                                                     runat="server"
@@ -288,6 +288,28 @@
                                                     </SelectParameters>
                                                 </asp:SqlDataSource>
                                             </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <asp:Panel ID="pnlSchemeIssue" runat="server" Visible="false">
+                                                <div class="row">
+                                                    <div class="col-6">
+                                                        <asp:Label ID="Label16" runat="server"
+                                                            Text="Related Issue / ಸಂಬಂಧಿತ ಸಮಸ್ಯೆ:">
+                                                        </asp:Label>
+
+                                                        <div class="form-group">
+                                                            <asp:DropDownList ID="DDL_SchemeIssue"
+                                                                runat="server"
+                                                                CssClass="form-control"
+                                                                Enabled="false">
+                                                                <asp:ListItem Value="0">
+                                                                    -- Select Related Issue --
+                                                                </asp:ListItem>
+                                                            </asp:DropDownList>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </asp:Panel>
                                         </div>
                                     </div>
 
