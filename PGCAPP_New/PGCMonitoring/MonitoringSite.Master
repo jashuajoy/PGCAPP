@@ -1,0 +1,129 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="MonitoringSite.Master.cs"
+    Inherits="PGCAPP_New.PGCMonitoring.MonitoringSite" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="PageTitle" runat="server">
+            Public Grievance Monitoring
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <link href="<%= ResolveUrl("~/PGCMonitoring/MonitoringSite.css") %>"
+          rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="monitor-layout">
+
+            <!-- Header -->
+            <header class="monitor-header">
+
+                <div class="monitor-brand">
+
+                    <img src="<%= ResolveUrl("~/Imgs/goklogo-new.png") %>"
+                         alt="Government of Karnataka"
+                         class="monitor-logo" />
+
+                    <div class="monitor-brand-text">
+                        <div class="monitor-government">
+                            Government of Karnataka
+                        </div>
+
+                        <div class="monitor-title">
+                            Public Grievance Monitoring System
+                        </div>
+
+                        <div class="monitor-district">
+                            Bagalkot District
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="monitor-user">
+
+                    <div class="monitor-user-name">
+                        <asp:Literal ID="litLoginId"
+                                     runat="server"
+                                     Mode="Encode" />
+                    </div>
+
+                    <div class="monitor-user-role">
+                        <asp:Literal ID="litRole"
+                                     runat="server"
+                                     Mode="Encode" />
+                    </div>
+
+                    <div class="monitor-user-office">
+                        <asp:Literal ID="litOffice"
+                                     runat="server"
+                                     Mode="Encode" />
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Navigation -->
+            <nav class="monitor-navigation">
+
+                <div class="monitor-nav-links">
+
+                    <asp:HyperLink ID="lnkDashboard"
+                                   runat="server"
+                                   CssClass="monitor-nav-link">
+                    </asp:HyperLink>
+
+                    <asp:HyperLink ID="lnkChangePassword"
+                                   runat="server"
+                                   NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
+                                   CssClass="monitor-nav-link">
+                        Change Password
+                    </asp:HyperLink>
+
+                </div>
+
+                <a href="<%= ResolveUrl("~/Logout.aspx") %>"
+                   class="monitor-logout">
+                    Logout
+                </a>
+
+            </nav>
+
+            <!-- Main Content -->
+            <main class="monitor-main">
+
+                <asp:ContentPlaceHolder ID="MainContent"
+                                        runat="server">
+                </asp:ContentPlaceHolder>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="monitor-footer">
+                <div>
+                    &copy; Government of Karnataka.
+                    All rights reserved.
+                </div>
+
+                <div>
+                    Public Grievance Monitoring System
+                </div>
+            </footer>
+
+        </div>
+
+    </form>
+</body>
+</html>

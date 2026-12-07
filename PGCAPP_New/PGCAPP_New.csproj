@@ -157,6 +157,8 @@
     <Content Include="Logout.aspx" />
     <Content Include="nofile.htm" />
     <Content Include="PGCDistrictAdm\AdmMainpage.aspx" />
+    <Content Include="PGCMonitoring\GrievanceDetails.aspx" />
+    <Content Include="PGCMonitoring\MonitoringSite.css" />
     <Content Include="PGCOfficers\ImgLetter.aspx" />
     <Content Include="PGCOfficers\OfficerMainPage.aspx" />
     <Content Include="PGCOfficers\PGCAction_Details.aspx" />
@@ -197,6 +199,7 @@
     <Content Include="PGCStateAdm\StateAdmMainpage.aspx" />
     <Content Include="PGCStateAdm\UnlockUsers.aspx" />
     <Content Include="PGCStateAdm\UserActivityLog_Report.aspx" />
+    <Content Include="PGCTP\TPMainPage.aspx" />
     <Content Include="PGC\CloseWrongPublicPGC_Details.aspx" />
     <Content Include="PGC\Pendency_SMS_Details.aspx" />
     <Content Include="PGC\PGCMainpage.aspx" />
@@ -246,6 +249,7 @@
       <DependentUpon>Telephone_DataSet.xsd</DependentUpon>
     </Content>
     <Content Include="App_Data\Data\Empty.pdf" />
+    <Content Include="PGCMonitoring\MonitoringSite.Master" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.6.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.6.0.js" />
@@ -344,6 +348,27 @@
     </Compile>
     <Compile Include="frmReturn.aspx.designer.cs">
       <DependentUpon>frmReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCMonitoring\GrievanceDetails.aspx.cs">
+      <DependentUpon>GrievanceDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCMonitoring\GrievanceDetails.aspx.designer.cs">
+      <DependentUpon>GrievanceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCMonitoring\MonitoringSite.Master.cs">
+      <DependentUpon>MonitoringSite.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCMonitoring\MonitoringSite.Master.designer.cs">
+      <DependentUpon>MonitoringSite.Master</DependentUpon>
+    </Compile>
+    <Compile Include="PGCTP\TPMainPage.aspx.cs">
+      <DependentUpon>TPMainPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCTP\TPMainPage.aspx.designer.cs">
+      <DependentUpon>TPMainPage.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebForm1.aspx.cs">
       <DependentUpon>WebForm1.aspx</DependentUpon>
