@@ -200,6 +200,7 @@
     <Content Include="PGCStateAdm\UnlockUsers.aspx" />
     <Content Include="PGCStateAdm\UserActivityLog_Report.aspx" />
     <Content Include="PGCTP\TPMainPage.aspx" />
+    <Content Include="PGCZP\ZPMainPage.aspx" />
     <Content Include="PGC\CloseWrongPublicPGC_Details.aspx" />
     <Content Include="PGC\Pendency_SMS_Details.aspx" />
     <Content Include="PGC\PGCMainpage.aspx" />
@@ -369,6 +370,13 @@
     </Compile>
     <Compile Include="PGCTP\TPMainPage.aspx.designer.cs">
       <DependentUpon>TPMainPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCZP\ZPMainPage.aspx.cs">
+      <DependentUpon>ZPMainPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCZP\ZPMainPage.aspx.designer.cs">
+      <DependentUpon>ZPMainPage.aspx</DependentUpon>
     </Compile>
     <Compile Include="WebForm1.aspx.cs">
       <DependentUpon>WebForm1.aspx</DependentUpon>
