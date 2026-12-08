@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="OfficerSite.Master.cs" Inherits="PGCAPP_New.PGCOfficers.OfficerSite" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="OfficerSite.master.cs" Inherits="PGCAPP_New.PGCOfficers.OfficerSite" %>
 
 <!DOCTYPE html>
 <html lang="en">
