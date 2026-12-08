@@ -202,6 +202,19 @@ namespace PGCAPP_New.PGCReports
             cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = year;
         }
 
+        private void AddOfficeScopeParameters(SqlCommand cmd)
+        {
+            if (Session["Deptcode"] == null || Session["Offcode"] == null)
+                throw new InvalidOperationException(
+                    "The logged-in user's department or office information is missing.");
+
+            cmd.Parameters.Add("@Deptcode", SqlDbType.SmallInt).Value =
+                Convert.ToInt16(Session["Deptcode"]);
+
+            cmd.Parameters.Add("@Offcode", SqlDbType.SmallInt).Value =
+                Convert.ToInt16(Session["Offcode"]);
+        }
+
         private DataTable GetAbstractReportData()
         {
             // Retain the existing preparation procedure and its execution order.
@@ -211,6 +224,7 @@ namespace PGCAPP_New.PGCReports
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 AddReportParameters(cmd);
+                AddOfficeScopeParameters(cmd);
 
                 con.Open();
                 cmd.ExecuteNonQuery();
