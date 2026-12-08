@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="TP Monitoring Dashboard"
+﻿<%@ Page Title="TP Monitoring Dashboard"
     Language="C#"
     MasterPageFile="~/PGCMonitoring/MonitoringSite.Master"
     AutoEventWireup="true"
@@ -44,12 +43,10 @@
         }
 
         .dashboard-card {
-            background: #fff;
-            border: 1px solid #e5e9ef;
-            border-radius: 10px;
-            padding: 20px;
-            height: 100%;
-            box-shadow: 0 2px 8px rgba(0,0,0,.035);
+            background:#fff; border:1px solid #e5e9ef;
+            border-radius:10px; padding:20px;
+            box-shadow:0 2px 8px rgba(0,0,0,.035);
+            min-width:0;
         }
 
         .dashboard-card .card-label {
@@ -224,6 +221,18 @@
             margin-top: 15px;
         }
 
+        .summary-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:16px; width:100%;
+        }
+
+        @media (min-width:992px) {
+            .summary-grid {
+                grid-template-columns:repeat(4,minmax(0,1fr));
+            }
+        }
+
         @media (max-width: 767px) {
             .tp-dashboard {
                 padding: 12px 0;
@@ -233,7 +242,7 @@
                 padding: 15px;
             }
 
-            .dashboard-card .card-value {
+            .card-value {
                 font-size: 25px;
             }
 
@@ -284,262 +293,348 @@
         </asp:Panel>
 
         <!-- Summary cards -->
-        <div class="row g-3">
+        <div class="summary-grid">
 
-            <div class="col-6 col-lg-3">
-                <div class="dashboard-card card-total">
-                    <div class="card-label">Total Grievances</div>
-                    <div class="card-value">
-                        <asp:Literal ID="litTotalGrievances" runat="server" />
-                    </div>
-                    <div class="card-description">
-                        Total grievances in this taluka
-                    </div>
+            <div class="dashboard-card card-total">
+                <div class="card-label">Total Grievances</div>
+                <div class="card-value">
+                    <asp:Literal ID="litTotalGrievances" runat="server" />
+                </div>
+                <div class="card-description">
+                    Total grievances in this taluka
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
-                <div class="dashboard-card card-pending">
-                    <div class="card-label">Pending</div>
-                    <div class="card-value">
-                        <asp:Literal ID="litPendingGrievances" runat="server" />
-                    </div>
-                    <div class="card-description">
-                        Awaiting resolution
-                    </div>
+            <div class="dashboard-card card-pending">
+                <div class="card-label">Pending</div>
+                <div class="card-value">
+                    <asp:Literal ID="litPendingGrievances" runat="server" />
+                </div>
+                <div class="card-description">
+                    Awaiting resolution
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
-                <div class="dashboard-card card-overdue">
-                    <div class="card-label">Overdue</div>
-                    <div class="card-value">
-                        <asp:Literal ID="litOverdueGrievances" runat="server" />
-                    </div>
-                    <div class="card-description">
-                        Pending beyond the due date
-                    </div>
+            <div class="dashboard-card card-overdue">
+                <div class="card-label">Overdue</div>
+                <div class="card-value">
+                    <asp:Literal ID="litOverdueGrievances" runat="server" />
+                </div>
+                <div class="card-description">
+                    Pending beyond the due date
                 </div>
             </div>
 
-            <div class="col-6 col-lg-3">
-                <div class="dashboard-card card-closed">
-                    <div class="card-label">Closed</div>
-                    <div class="card-value">
-                        <asp:Literal ID="litClosedGrievances" runat="server" />
-                    </div>
-                    <div class="card-description">
-                        Grievances resolved and closed
-                    </div>
+            <div class="dashboard-card card-closed">
+                <div class="card-label">Closed</div>
+                <div class="card-value">
+                    <asp:Literal ID="litClosedGrievances" runat="server" />
+                </div>
+                <div class="card-description">
+                    Grievances resolved and closed
                 </div>
             </div>
 
         </div>
 
-        <!-- GP-wise pendency -->
         <div class="dashboard-section">
 
-            <div class="section-heading">
-                Gram Panchayat-wise Pendency
-            </div>
+            <!-- Tab headers -->
+            <ul class="nav nav-tabs" role="tablist">
 
-            <div class="section-description">
-                Grievance distribution across all Gram Panchayats
-                in your taluka, including GPs with no grievances.
-            </div>
+                <li class="nav-item" role="presentation">
+                    <asp:LinkButton ID="lnkGpPendency"
+                        runat="server"
+                        CssClass="nav-link"
+                        CausesValidation="false"
+                        OnClick="lnkGpPendency_Click">
+                        Gram Panchayat-wise Pendency
+                    </asp:LinkButton>
+                </li>
 
-            <div class="table-responsive">
+                <li class="nav-item" role="presentation">
+                    <asp:LinkButton ID="lnkGrievanceRegister"
+                        runat="server"
+                        CssClass="nav-link"
+                        CausesValidation="false"
+                        OnClick="lnkGrievanceRegister_Click">
+                        Grievance Register
+                    </asp:LinkButton>
+                </li>
 
-                <asp:GridView ID="gvGpPendency"
+            </ul>
+
+            <!-- Tab content -->
+            <div class="tab-content pt-4">
+
+                <asp:Panel ID="pnlGpPendency"
                     runat="server"
-                    AutoGenerateColumns="false"
-                    CssClass="dashboard-grid"
-                    GridLines="None"
-                    EmptyDataText="No Gram Panchayat records found."
-                    UseAccessibleHeader="true">
+                    CssClass="tab-pane">
 
-                    <Columns>
+                    <!-- GP-wise Pendency -->
+                    <div class="tab-pane fade show active"
+                        id="gp-pendency"
+                        role="tabpanel"
+                        aria-labelledby="gp-pendency-tab"
+                        tabindex="0">
 
-                        <asp:BoundField
-                            DataField="Panchayat_Name_eng"
-                            HeaderText="Gram Panchayat" />
+                        <div class="section-heading">
+                            Gram Panchayat-wise Pendency
+                        </div>
 
-                        <asp:BoundField
-                            DataField="TotalGrievances"
-                            HeaderText="Total"
-                            ItemStyle-HorizontalAlign="Center" />
+                        <div class="section-description">
+                            Grievance distribution across all Gram Panchayats
+                            in your taluka, including GPs with no grievances.
+                        </div>
 
-                        <asp:BoundField
-                            DataField="PendingGrievances"
-                            HeaderText="Pending"
-                            ItemStyle-HorizontalAlign="Center" />
+                        <div class="table-responsive">
 
-                        <asp:BoundField
-                            DataField="OverdueGrievances"
-                            HeaderText="Overdue"
-                            ItemStyle-HorizontalAlign="Center" />
+                            <asp:GridView ID="gvGpPendency"
+                                runat="server"
+                                AutoGenerateColumns="false"
+                                CssClass="dashboard-grid"
+                                GridLines="None"
+                                EmptyDataText="No Gram Panchayat records found."
+                                UseAccessibleHeader="true">
 
-                        <asp:BoundField
-                            DataField="ClosedGrievances"
-                            HeaderText="Closed"
-                            ItemStyle-HorizontalAlign="Center" />
+                                <Columns>
 
-                        <asp:BoundField
-                            DataField="OldestPendingDate"
-                            HeaderText="Oldest Pending Date"
-                            DataFormatString="{0:dd-MMM-yyyy}"
-                            HtmlEncode="false" />
+                                    <asp:BoundField
+                                        DataField="Panchayat_Name_eng"
+                                        HeaderText="Gram Panchayat" />
 
-                    </Columns>
+                                    <asp:BoundField
+                                        DataField="TotalGrievances"
+                                        HeaderText="Total"
+                                        ItemStyle-HorizontalAlign="Center" />
 
-                </asp:GridView>
+                                    <asp:BoundField
+                                        DataField="PendingGrievances"
+                                        HeaderText="Pending"
+                                        ItemStyle-HorizontalAlign="Center" />
+
+                                    <asp:BoundField
+                                        DataField="OverdueGrievances"
+                                        HeaderText="Overdue"
+                                        ItemStyle-HorizontalAlign="Center" />
+
+                                    <asp:BoundField
+                                        DataField="ClosedGrievances"
+                                        HeaderText="Closed"
+                                        ItemStyle-HorizontalAlign="Center" />
+
+                                    <asp:BoundField
+                                        DataField="OldestPendingDate"
+                                        HeaderText="Oldest Pending Date"
+                                        DataFormatString="{0:dd-MMM-yyyy}"
+                                        HtmlEncode="false" />
+
+                                </Columns>
+
+                            </asp:GridView>
+
+                        </div>
+
+                    </div>
+
+                </asp:Panel>
+
+                <asp:Panel ID="pnlGrievanceRegister"
+                    runat="server"
+                    CssClass="tab-pane">
+
+                    <div class="section-heading">
+                        Grievance Register
+                    </div>
+
+                    <div class="section-description">
+                        Search and view grievances submitted within your taluka.
+                        Details are available in read-only mode.
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filter-row">
+
+                        <div class="filter-search">
+                            <asp:TextBox ID="txtSearch"
+                                runat="server"
+                                CssClass="filter-control"
+                                placeholder="Search grievance number, applicant or subject" />
+                        </div>
+
+                        <div>
+                            <asp:DropDownList ID="ddlScheme"
+                                runat="server"
+                                CssClass="filter-control"
+                                AutoPostBack="true"
+                                OnSelectedIndexChanged="FilterChanged" />
+                        </div>
+
+                        <div>
+                            <asp:DropDownList ID="ddlStatus"
+                                runat="server"
+                                CssClass="filter-control"
+                                AutoPostBack="true"
+                                OnSelectedIndexChanged="FilterChanged">
+
+                                <asp:ListItem Text="All Statuses" Value="ALL" />
+                                <asp:ListItem Text="Pending" Value="P" />
+                                <asp:ListItem Text="Closed" Value="C" />
+
+                            </asp:DropDownList>
+                        </div>
+
+                        <div>
+                            <asp:Button ID="btnSearch"
+                                runat="server"
+                                Text="Search"
+                                CssClass="btn-dashboard btn-search"
+                                OnClick="btnSearch_Click" />
+                        </div>
+
+                        <div>
+                            <asp:Button ID="btnReset"
+                                runat="server"
+                                Text="Reset"
+                                CssClass="btn-dashboard btn-reset"
+                                OnClick="btnReset_Click"
+                                CausesValidation="false" />
+                        </div>
+
+                    </div>
+
+                    <!-- Grievance Grid -->
+                    <div class="table-responsive">
+
+                            <asp:GridView ID="gvGrievances"
+                                runat="server"
+                                AutoGenerateColumns="false"
+                                CssClass="dashboard-grid"
+                                GridLines="None"
+                                AllowPaging="true"
+                                PageSize="10"
+                                EmptyDataText="No grievances found."
+                                OnPageIndexChanging="gvGrievances_PageIndexChanging"
+                                OnRowCommand="gvGrievances_RowCommand"
+                                OnRowDataBound="gvGrievances_RowDataBound"
+                                UseAccessibleHeader="true">
+
+                                <Columns>
+
+                                    <asp:BoundField
+                                        DataField="PGC_No"
+                                        HeaderText="Grievance No." />
+
+                                    <asp:BoundField
+                                        DataField="PGC_Date"
+                                        HeaderText="Date"
+                                        DataFormatString="{0:dd-MMM-yyyy}"
+                                        HtmlEncode="false" />
+
+                                    <asp:BoundField
+                                        DataField="PGC_Name"
+                                        HeaderText="Applicant" />
+
+                                    <asp:BoundField
+                                        DataField="Panchayat_Name_eng"
+                                        HeaderText="Gram Panchayat" />
+
+                                    <asp:BoundField
+                                        DataField="Village_Name_eng"
+                                        HeaderText="Village" />
+
+                                    <asp:BoundField
+                                        DataField="Scheme_Name"
+                                        HeaderText="Scheme" />
+
+                                    <asp:BoundField
+                                        DataField="Issue_Name"
+                                        HeaderText="Issue" />
+
+                                    <asp:BoundField
+                                        DataField="Priority_Name"
+                                        HeaderText="Priority" />
+
+                                    <asp:BoundField
+                                        DataField="PGC_status"
+                                        HeaderText="Status" />
+
+                                    <asp:TemplateField HeaderText="Action">
+                                        <ItemTemplate>
+
+                                            <asp:LinkButton ID="lnkView"
+                                                runat="server"
+                                                Text="View"
+                                                CssClass="btn-view"
+                                                CommandName="ViewGrievance"
+                                                CommandArgument='<%# Eval("PGC_No") %>'
+                                                CausesValidation="false" />
+
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+
+                                </Columns>
+
+                                <PagerStyle CssClass="pagination" />
+
+                            </asp:GridView>
+
+                        </div>
+
+                </asp:Panel>
 
             </div>
 
         </div>
 
-        <!-- Grievance register -->
-        <div class="dashboard-section">
+        <!-- Combined monitoring section with Bootstrap tabs -->
+<%--        <div class="dashboard-section">
 
-            <div class="section-heading">
-                Grievance Register
-            </div>
+            <!-- Tab navigation -->
+            <ul class="nav nav-tabs"
+                id="tpMonitoringTabs"
+                role="tablist">
 
-            <div class="section-description">
-                Search and view grievances submitted within your taluka.
-                Details are available in read-only mode.
-            </div>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active"
+                        id="gp-pendency-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#gp-pendency"
+                        type="button"
+                        role="tab"
+                        aria-controls="gp-pendency"
+                        aria-selected="true">
 
-            <!-- Filters -->
-            <div class="filter-row">
+                        Gram Panchayat-wise Pendency
+                    </button>
+                </li>
 
-                <div class="filter-search">
-                    <asp:TextBox ID="txtSearch"
-                        runat="server"
-                        CssClass="filter-control"
-                        placeholder="Search grievance number, applicant or subject" />
-                </div>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link"
+                        id="grievance-register-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#grievance-register"
+                        type="button"
+                        role="tab"
+                        aria-controls="grievance-register"
+                        aria-selected="false">
 
-                <div>
-                    <asp:DropDownList ID="ddlScheme"
-                        runat="server"
-                        CssClass="filter-control"
-                        AutoPostBack="true"
-                        OnSelectedIndexChanged="FilterChanged" />
-                </div>
+                        Grievance Register
+                    </button>
+                </li>
 
-                <div>
-                    <asp:DropDownList ID="ddlStatus"
-                        runat="server"
-                        CssClass="filter-control"
-                        AutoPostBack="true"
-                        OnSelectedIndexChanged="FilterChanged">
+            </ul>
 
-                        <asp:ListItem Text="All Statuses" Value="ALL" />
-                        <asp:ListItem Text="Pending" Value="P" />
-                        <asp:ListItem Text="Closed" Value="C" />
+            <!-- Tab contents -->
+            <div class="tab-content pt-4" id="tpMonitoringTabContent">
 
-                    </asp:DropDownList>
-                </div>
+                <!-- GP-wise Pendency -->
 
-                <div>
-                    <asp:Button ID="btnSearch"
-                        runat="server"
-                        Text="Search"
-                        CssClass="btn-dashboard btn-search"
-                        OnClick="btnSearch_Click" />
-                </div>
-
-                <div>
-                    <asp:Button ID="btnReset"
-                        runat="server"
-                        Text="Reset"
-                        CssClass="btn-dashboard btn-reset"
-                        OnClick="btnReset_Click"
-                        CausesValidation="false" />
-                </div>
 
             </div>
 
-            <!-- Grievance grid -->
-            <div class="table-responsive">
+        </div>--%>
 
-                <asp:GridView ID="gvGrievances"
-                    runat="server"
-                    AutoGenerateColumns="false"
-                    CssClass="dashboard-grid"
-                    GridLines="None"
-                    AllowPaging="true"
-                    PageSize="10"
-                    EmptyDataText="No grievances found."
-                    OnPageIndexChanging="gvGrievances_PageIndexChanging"
-                    OnRowCommand="gvGrievances_RowCommand"
-                    OnRowDataBound="gvGrievances_RowDataBound"
-                    UseAccessibleHeader="true">
-
-                    <Columns>
-
-                        <asp:BoundField
-                            DataField="PGC_No"
-                            HeaderText="Grievance No." />
-
-                        <asp:BoundField
-                            DataField="PGC_Date"
-                            HeaderText="Date"
-                            DataFormatString="{0:dd-MMM-yyyy}"
-                            HtmlEncode="false" />
-
-                        <asp:BoundField
-                            DataField="PGC_Name"
-                            HeaderText="Applicant" />
-
-                        <asp:BoundField
-                            DataField="Panchayat_Name_eng"
-                            HeaderText="Gram Panchayat" />
-
-                        <asp:BoundField
-                            DataField="Village_Name_eng"
-                            HeaderText="Village" />
-
-                        <asp:BoundField
-                            DataField="Scheme_Name"
-                            HeaderText="Scheme" />
-
-                        <asp:BoundField
-                            DataField="Issue_Name"
-                            HeaderText="Issue" />
-
-                        <asp:BoundField
-                            DataField="Priority_Name"
-                            HeaderText="Priority" />
-
-                        <asp:BoundField
-                            DataField="PGC_status"
-                            HeaderText="Status" />
-
-                        <asp:TemplateField HeaderText="Action">
-                            <ItemTemplate>
-
-                                <asp:LinkButton ID="lnkView"
-                                    runat="server"
-                                    Text="View"
-                                    CssClass="btn-view"
-                                    CommandName="ViewGrievance"
-                                    CommandArgument='<%# Eval("PGC_No") %>'
-                                    CausesValidation="false" />
-
-                            </ItemTemplate>
-                        </asp:TemplateField>
-
-                    </Columns>
-
-                    <PagerStyle CssClass="pagination" />
-
-                </asp:GridView>
-
-            </div>
-
-        </div>
 
     </div>
 

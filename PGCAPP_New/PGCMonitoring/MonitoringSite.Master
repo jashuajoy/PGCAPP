@@ -13,9 +13,14 @@
             Public Grievance Monitoring
         </asp:ContentPlaceHolder>
     </title>
+    
+    
 
     <link href="<%= ResolveUrl("~/PGCMonitoring/MonitoringSite.css") %>"
           rel="stylesheet" />
+
+    <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>"
+        rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
@@ -125,5 +130,7 @@
         </div>
 
     </form>
+
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
 </body>
 </html>

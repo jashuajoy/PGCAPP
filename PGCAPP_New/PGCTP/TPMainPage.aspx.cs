@@ -65,6 +65,20 @@ namespace PGCAPP_New.PGCTP
             }
         }
 
+        private string ActiveTab
+        {
+            get
+            {
+                return ViewState["ActiveTab"] == null
+                    ? "gp"
+                    : ViewState["ActiveTab"].ToString();
+            }
+            set
+            {
+                ViewState["ActiveTab"] = value;
+            }
+        }
+
         #region Page Events
 
         protected void Page_Init(object sender, EventArgs e)
@@ -84,8 +98,37 @@ namespace PGCAPP_New.PGCTP
             {
                 lblTalukName.Text = GetTalukName(CurrentTalukCode);
 
-                LoadDashboard();
+                // Default tab
+                ActiveTab = "gp";
+
+                try
+                {
+                    pnlError.Visible = false;
+
+                    // Summary cards are common to both tabs.
+                    LoadSummary();
+
+                    // Load only the default active tab.
+                    LoadGpPendency();
+
+                    lblLastRefreshed.Text =
+                        DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt");
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Trace.TraceError(
+                        "Error loading TP dashboard: " + ex);
+
+                    ShowError(
+                        "Unable to load the dashboard. Please try again. " +
+                        "If the problem persists, contact the administrator.");
+                }
             }
+        }
+
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            ApplyActiveTab();
         }
 
         #endregion
@@ -385,18 +428,24 @@ namespace PGCAPP_New.PGCTP
 
         protected void FilterChanged(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
+
             gvGrievances.PageIndex = 0;
             BindGrievanceGrid();
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
+
             gvGrievances.PageIndex = 0;
             BindGrievanceGrid();
         }
 
         protected void btnReset_Click(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
+
             txtSearch.Text = string.Empty;
 
             if (ddlScheme.Items.Count > 0)
@@ -413,6 +462,8 @@ namespace PGCAPP_New.PGCTP
             object sender,
             GridViewPageEventArgs e)
         {
+            ActiveTab = "grievances";
+
             gvGrievances.PageIndex = e.NewPageIndex;
 
             BindGrievanceGrid();
@@ -652,6 +703,72 @@ namespace PGCAPP_New.PGCTP
         {
             pnlError.Visible = true;
             lblError.Text = message;
+        }
+
+        protected void lnkGpPendency_Click(object sender, EventArgs e)
+        {
+            ActiveTab = "gp";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadGpPendency();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error loading GP pendency: " + ex);
+
+                ShowError("Unable to load GP-wise pendency.");
+            }
+        }
+
+        protected void lnkGrievanceRegister_Click(
+            object sender,
+            EventArgs e)
+        {
+            ActiveTab = "grievances";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadGrievanceRegister();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error loading grievance register: " + ex);
+
+                ShowError("Unable to load the grievance register.");
+            }
+        }
+
+        private void LoadGrievanceRegister()
+        {
+            DataTable grievances = GetGrievanceList();
+
+            PopulateSchemeFilter(grievances);
+
+            gvGrievances.PageIndex = 0;
+
+            BindFilteredGrievances(grievances);
+        }
+        
+        private void ApplyActiveTab()
+        {
+            bool isGpTab = ActiveTab == "gp";
+
+            lnkGpPendency.CssClass =
+                isGpTab ? "nav-link active" : "nav-link";
+
+            lnkGrievanceRegister.CssClass =
+                !isGpTab ? "nav-link active" : "nav-link";
+
+            pnlGpPendency.CssClass =
+                isGpTab ? "tab-pane fade show active" : "tab-pane fade";
+
+            pnlGrievanceRegister.CssClass =
+                !isGpTab ? "tab-pane fade show active" : "tab-pane fade";
         }
 
         #endregion
