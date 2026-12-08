@@ -395,7 +395,7 @@
                 transform: none;
             }
         }
-    </style>yle>
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -418,8 +418,6 @@
 
             <main class="login-page-shell">
                 <div class="login-layout">
-
-          </section>
 
                     <section class="login-form-panel">
                         <div class="login-form-heading">
