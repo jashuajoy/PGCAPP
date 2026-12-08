@@ -305,6 +305,7 @@
 
         </ContentTemplate>
         <Triggers>
+            <asp:PostBackTrigger ControlID="ImageButton2" />
             <asp:PostBackTrigger ControlID="Cmd_Submit" />
             <asp:PostBackTrigger ControlID="Link_Print" />
         </Triggers>
