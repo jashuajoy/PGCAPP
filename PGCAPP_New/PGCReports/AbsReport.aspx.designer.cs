@@ -192,14 +192,7 @@ namespace PGCAPP_New.PGCReports {
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource3;
         
-        /// <summary>
-        /// Label1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label1;
+
         
         /// <summary>
         /// Cmd_Show control.
@@ -210,13 +203,62 @@ namespace PGCAPP_New.PGCReports {
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button Cmd_Show;
         
+
         /// <summary>
-        /// ReportViewer1 control.
+        /// lblReportPeriod control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Microsoft.Reporting.WebForms.ReportViewer ReportViewer1;
+        protected global::System.Web.UI.WebControls.Label lblReportPeriod;
+
+        /// <summary>
+        /// pnlError control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlError;
+
+        /// <summary>
+        /// lblError control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblError;
+
+        /// <summary>
+        /// pnlDashboard control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlDashboard;
+
+        /// <summary>
+        /// litTotalReceived control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litTotalReceived;
+
+        /// <summary>
+        /// litTotalDisposed control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litTotalDisposed;
+
+        /// <summary>
+        /// litDisposalRate control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litDisposalRate;
+
+        /// <summary>
+        /// litTotalPending control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litTotalPending;
+
+        /// <summary>
+        /// litOfficeCount control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litOfficeCount;
+
+        /// <summary>
+        /// gvSourceSummary control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.GridView gvSourceSummary;
+
+        /// <summary>
+        /// gvOfficeDetails control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.GridView gvOfficeDetails;
+
+
     }
 }
