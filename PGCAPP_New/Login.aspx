@@ -23,18 +23,17 @@
     </script>
 
     <style type="text/css">
-        /* Login page */
         body {
-            background: #f3f5f9;
-            color: #1f2937;
+            background: #faf7f4;
+            color: #33251f;
             font-family: "Segoe UI", Arial, sans-serif;
         }
 
-        /* The login page uses the existing public-site master page. */
+        /* Retain the existing Government of Karnataka brown theme. */
         .navbar.navbar-dark {
-            background: linear-gradient(110deg, #172b4d 0%, #233f68 100%) !important;
+            background: linear-gradient(110deg, #762b00 0%, #8b3b0c 100%) !important;
             padding: 13px 4%;
-            box-shadow: 0 3px 14px rgba(15, 34, 60, .16);
+            box-shadow: 0 3px 14px rgba(83, 31, 0, .18);
         }
 
         .navbar .navbar-brand {
@@ -63,7 +62,7 @@
         }
 
         header .container-fluid {
-            background: #10233f !important;
+            background: #531f00 !important;
             padding: 8px 4%;
         }
 
@@ -72,7 +71,7 @@
         }
 
         header .footerlinks {
-            color: rgba(255,255,255,.88) !important;
+            color: rgba(255,255,255,.9) !important;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
@@ -81,7 +80,7 @@
         }
 
         header .footerlinks:hover {
-            color: #f6c86a !important;
+            color: #ffd800 !important;
         }
 
         .login-page-shell {
@@ -89,147 +88,28 @@
             overflow: hidden;
             padding: 54px 22px 60px;
             background:
-                radial-gradient(circle at 7% 12%, rgba(48, 91, 146, .08) 0, rgba(48, 91, 146, 0) 28%),
-                radial-gradient(circle at 95% 86%, rgba(31, 75, 130, .07) 0, rgba(31, 75, 130, 0) 25%),
-                #f3f5f9;
+                radial-gradient(circle at 8% 12%, rgba(118, 43, 0, .07) 0, rgba(118, 43, 0, 0) 29%),
+                radial-gradient(circle at 94% 88%, rgba(83, 31, 0, .06) 0, rgba(83, 31, 0, 0) 26%),
+                #faf7f4;
         }
 
         .login-layout {
             position: relative;
             z-index: 1;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(390px, .82fr);
-            max-width: 1040px;
-            min-height: 570px;
+            max-width: 510px;
             margin: 0 auto;
             overflow: hidden;
             background: #fff;
-            border: 1px solid #e4e9f1;
-            border-radius: 20px;
-            box-shadow: 0 22px 60px rgba(26, 45, 75, .12);
-        }
-
-        .login-intro {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            padding: 52px 46px 40px;
-            color: #fff;
-            background: linear-gradient(145deg, #1c3558 0%, #244c78 58%, #173451 100%);
-        }
-
-        .login-intro:before,
-        .login-intro:after {
-            position: absolute;
-            content: "";
-            border: 1px solid rgba(255,255,255,.10);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .login-intro:before {
-            width: 390px;
-            height: 390px;
-            right: -180px;
-            top: -155px;
-        }
-
-        .login-intro:after {
-            width: 310px;
-            height: 310px;
-            right: -115px;
-            bottom: -170px;
-        }
-
-        .login-intro-content,
-        .login-intro-footer {
-            position: relative;
-            z-index: 1;
-        }
-
-        .login-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 30px;
-            color: #dce8f7;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .login-kicker:before {
-            display: inline-block;
-            width: 25px;
-            height: 2px;
-            background: #f0c46a;
-            content: "";
-        }
-
-        .login-intro h1 {
-            max-width: 410px;
-            margin: 0 0 18px;
-            color: #fff;
-            font-size: 36px;
-            font-weight: 700;
-            line-height: 1.2;
-            letter-spacing: -.7px;
-        }
-
-        .login-intro-lead {
-            max-width: 405px;
-            margin: 0;
-            color: rgba(255,255,255,.78);
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .login-benefits {
-            display: grid;
-            gap: 18px;
-            margin-top: 42px;
-        }
-
-        .login-benefit {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            color: rgba(255,255,255,.91);
-            font-size: 13px;
-            line-height: 1.55;
-        }
-
-        .login-benefit-mark {
-            display: inline-flex;
-            flex: 0 0 26px;
-            align-items: center;
-            justify-content: center;
-            width: 26px;
-            height: 26px;
-            border: 1px solid rgba(255,255,255,.25);
-            border-radius: 8px;
-            color: #f5d28a;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .login-intro-footer {
-            margin-top: 45px;
-            padding-top: 19px;
-            border-top: 1px solid rgba(255,255,255,.16);
-            color: rgba(255,255,255,.62);
-            font-size: 11px;
-            letter-spacing: .3px;
+            border: 1px solid #eadfd7;
+            border-radius: 18px;
+            box-shadow: 0 20px 52px rgba(83, 31, 0, .12);
         }
 
         .login-form-panel {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 44px 48px;
+            padding: 42px 44px;
             background: #fff;
         }
 
@@ -243,10 +123,10 @@
             gap: 7px;
             margin-bottom: 17px;
             padding: 6px 10px;
-            border: 1px solid #dce9f7;
+            border: 1px solid #ecd8c9;
             border-radius: 30px;
-            background: #f1f6fc;
-            color: #315b87;
+            background: #fbf2eb;
+            color: #762b00;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: .65px;
@@ -262,7 +142,7 @@
 
         .login-form-heading h2 {
             margin: 0 0 8px;
-            color: #1d2d43;
+            color: #531f00;
             font-size: 27px;
             font-weight: 700;
             letter-spacing: -.4px;
@@ -270,7 +150,7 @@
 
         .login-form-heading p {
             margin: 0;
-            color: #7b8797;
+            color: #83736a;
             font-size: 13px;
             line-height: 1.6;
         }
@@ -282,7 +162,7 @@
         .login-label {
             display: block;
             margin-bottom: 8px;
-            color: #34445a;
+            color: #54382a;
             font-size: 12px;
             font-weight: 700;
         }
@@ -291,24 +171,24 @@
             width: 100%;
             height: 46px;
             padding: 10px 13px;
-            border: 1px solid #dce3ec;
+            border: 1px solid #e2d8d1;
             border-radius: 9px;
-            background: #fbfcfe;
-            color: #243449;
+            background: #fdfbf9;
+            color: #33251f;
             font-size: 14px;
             box-shadow: none;
             transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
         }
 
         .login-input.form-control:focus {
-            border-color: #4778ad;
+            border-color: #9a5935;
             background: #fff;
             outline: 0;
-            box-shadow: 0 0 0 3px rgba(57, 111, 168, .13);
+            box-shadow: 0 0 0 3px rgba(118, 43, 0, .12);
         }
 
         .login-input.form-control::placeholder {
-            color: #a3adba;
+            color: #aa9c93;
         }
 
         .captcha-row {
@@ -318,9 +198,9 @@
             min-height: 58px;
             margin-top: 2px;
             padding: 8px 10px;
-            border: 1px solid #e3e8ef;
+            border: 1px solid #e9dfd8;
             border-radius: 10px;
-            background: #f8fafc;
+            background: #fbf8f5;
         }
 
         .captcha-image {
@@ -340,7 +220,7 @@
             width: 38px;
             height: 38px;
             padding: 4px;
-            border: 1px solid #dbe3ec;
+            border: 1px solid #e4d7ce;
             border-radius: 8px;
             background: #fff;
             cursor: pointer;
@@ -348,8 +228,8 @@
         }
 
         .captcha-refresh:hover {
-            border-color: #9eb6d0;
-            background: #eef4fa;
+            border-color: #c79e84;
+            background: #fbf0e8;
         }
 
         .captcha-refresh img {
@@ -379,34 +259,34 @@
         }
 
         .login-submit {
-            border-color: #244d78 !important;
-            background: #244d78 !important;
-            box-shadow: 0 7px 16px rgba(36, 77, 120, .18);
+            border-color: #762b00 !important;
+            background: #762b00 !important;
+            box-shadow: 0 7px 16px rgba(118, 43, 0, .18);
         }
 
         .login-submit:hover,
         .login-submit:focus {
-            border-color: #193b60 !important;
-            background: #193b60 !important;
-            box-shadow: 0 9px 20px rgba(36, 77, 120, .24);
+            border-color: #531f00 !important;
+            background: #531f00 !important;
+            box-shadow: 0 9px 20px rgba(83, 31, 0, .23);
         }
 
         .login-cancel {
-            border: 1px solid #dce3ec !important;
+            border: 1px solid #e3d9d2 !important;
             background: #fff !important;
-            color: #566579 !important;
+            color: #725a4c !important;
         }
 
         .login-cancel:hover,
         .login-cancel:focus {
-            border-color: #c5d1df !important;
-            background: #f5f7fa !important;
-            color: #34445a !important;
+            border-color: #d3b9a8 !important;
+            background: #fbf5f0 !important;
+            color: #531f00 !important;
         }
 
         .login-note {
             margin: 22px 0 0;
-            color: #98a2af;
+            color: #9a8c83;
             font-size: 11px;
             line-height: 1.6;
             text-align: center;
@@ -419,7 +299,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(19, 36, 57, .42);
+            background: rgba(55, 29, 15, .42);
             backdrop-filter: blur(3px);
         }
 
@@ -428,13 +308,13 @@
             align-items: center;
             gap: 13px;
             padding: 17px 22px;
-            border: 1px solid #e4eaf1;
+            border: 1px solid #eadfd7;
             border-radius: 12px;
             background: #fff;
-            color: #34445a;
+            color: #54382a;
             font-size: 13px;
             font-weight: 600;
-            box-shadow: 0 12px 35px rgba(0,0,0,.16);
+            box-shadow: 0 12px 35px rgba(83, 31, 0, .16);
         }
 
         .login-progress-box img {
@@ -444,12 +324,12 @@
 
         footer #footer2 {
             padding: 15px 18px;
-            background: #10233f !important;
+            background: #531f00 !important;
         }
 
         footer #footer2 p {
             margin: 0;
-            color: rgba(255,255,255,.78) !important;
+            color: rgba(255,255,255,.82) !important;
             font-size: 11px;
             line-height: 1.5;
         }
@@ -473,44 +353,11 @@
             }
 
             .login-page-shell {
-                padding: 25px 13px 32px;
-            }
-
-            .login-layout {
-                display: flex;
-                flex-direction: column;
-                min-height: 0;
-                border-radius: 15px;
-            }
-
-            .login-intro {
-                padding: 29px 25px 24px;
-            }
-
-            .login-kicker {
-                margin-bottom: 18px;
-            }
-
-            .login-intro h1 {
-                font-size: 27px;
-            }
-
-            .login-intro-lead {
-                font-size: 13px;
-            }
-
-            .login-benefits {
-                gap: 12px;
-                margin-top: 23px;
-            }
-
-            .login-intro-footer {
-                margin-top: 25px;
-                padding-top: 13px;
+                padding: 28px 14px 35px;
             }
 
             .login-form-panel {
-                padding: 31px 25px 30px;
+                padding: 32px 26px;
             }
 
             .login-form-heading {
@@ -548,7 +395,7 @@
                 transform: none;
             }
         }
-    </style>
+    </style>yle>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -572,37 +419,7 @@
             <main class="login-page-shell">
                 <div class="login-layout">
 
-                    <section class="login-intro">
-                        <div class="login-intro-content">
-                            <div class="login-kicker">Public Grievance Cell</div>
-
-                            <h1>A simpler way to manage public grievances.</h1>
-
-                            <p class="login-intro-lead">
-                                Access the Public Grievance System to manage submissions,
-                                monitor progress and support timely resolution.
-                            </p>
-
-                            <div class="login-benefits">
-                                <div class="login-benefit">
-                                    <span class="login-benefit-mark" aria-hidden="true">&#10003;</span>
-                                    <span>Centralised access to grievance information and records</span>
-                                </div>
-                                <div class="login-benefit">
-                                    <span class="login-benefit-mark" aria-hidden="true">&#10003;</span>
-                                    <span>Track progress and review action taken on grievances</span>
-                                </div>
-                                <div class="login-benefit">
-                                    <span class="login-benefit-mark" aria-hidden="true">&#10003;</span>
-                                    <span>Support accountable and timely grievance redressal</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="login-intro-footer">
-                            Government of Karnataka &nbsp;|&nbsp; Public Grievance System
-                        </div>
-                    </section>
+          </section>
 
                     <section class="login-form-panel">
                         <div class="login-form-heading">
