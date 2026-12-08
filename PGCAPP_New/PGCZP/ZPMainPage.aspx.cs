@@ -207,10 +207,10 @@ namespace PGCAPP_New.PGCZP
 
         private void LoadGpPendency()
         {
-            if (ddlGpTaluk.Items.Count == 0)
-                PopulateGpTalukFilter();
-
             DataTable talukMaster = GetTalukMaster();
+
+            if (ddlGpTaluk.Items.Count == 0)
+                PopulateGpTalukFilter(talukMaster);
 
             DataTable gpPendency =
                 ExecuteDistrictProcedure("ZP_Monitoring_GP_Pendency");
@@ -220,10 +220,8 @@ namespace PGCAPP_New.PGCZP
             BindFilteredGpPendency(gpPendency);
         }
 
-        private void PopulateGpTalukFilter()
+        private void PopulateGpTalukFilter(DataTable taluks)
         {
-            DataTable taluks = GetTalukMaster();
-
             ddlGpTaluk.Items.Clear();
             ddlGpTaluk.Items.Add(new ListItem("All Talukas", "ALL"));
 
