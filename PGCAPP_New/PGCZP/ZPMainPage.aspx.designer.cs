@@ -188,5 +188,11 @@ namespace PGCAPP_New.PGCZP
         /// </summary>
         protected global::System.Web.UI.WebControls.Panel pnlGrievanceRegister;
 
+
+        /// <summary>
+        /// ddlGpTaluk control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGpTaluk;
+
     }
 }
