@@ -14,6 +14,16 @@
     <script src="../Scripts/bootstrap.bundle.min.js"></script>
 
 
+
+    <style>
+        /* Open navigation dropdowns on hover for desktop; retain click behavior on touch devices. */
+        @media (min-width: 992px) {
+            .navbar .nav-item.dropdown:hover > .dropdown-menu,
+            .navbar .nav-item.dropdown:focus-within > .dropdown-menu {
+                display: block;
+            }
+        }
+    </style>
 </head>
 <body>
     <form id="form1" runat="server" method="post">
