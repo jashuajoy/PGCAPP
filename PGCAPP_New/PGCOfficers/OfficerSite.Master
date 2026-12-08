@@ -1,10 +1,12 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="OfficerSite.master.cs" Inherits="PGCAPP_New.PGCOfficers.OfficerSite" %>
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="OfficerSite.Master.cs" Inherits="PGCAPP_New.PGCOfficers.OfficerSite" %>
 
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head runat="server">
-    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#762b00" />
+    <title>Public Grievance System | Officer Portal</title>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 
@@ -13,86 +15,203 @@
     <script src="../Scripts/jquery-3.6.0.min.js"></script>
     <script src="../Scripts/bootstrap.bundle.min.js"></script>
 
-
-
     <style>
-        /* Open navigation dropdowns on hover for desktop; retain click behavior on touch devices. */
+        body.officer-layout {
+            min-height: 100vh;
+            color: #352a24;
+            background: #faf7f4;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+        #form1 {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+        .officer-brand-bar {
+            padding: .7rem 0;
+            border-bottom: 1px solid #eee5df;
+            background: #ffffff;
+        }
+        .officer-brand-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .officer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .9rem;
+            color: #531f00;
+            text-decoration: none;
+        }
+        .officer-brand:hover {
+            color: #762b00;
+        }
+        .officer-brand-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+        }
+        .officer-brand-copy {
+            display: flex;
+            flex-direction: column;
+            gap: .1rem;
+        }
+        .officer-brand-copy strong {
+            color: #531f00;
+            font-size: clamp(1.15rem, 2vw, 1.6rem);
+            font-weight: 750;
+            line-height: 1.2;
+            letter-spacing: -.025em;
+        }
+        .officer-brand-copy small {
+            color: #81736a;
+            font-size: .78rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .officer-user-strip {
+            padding: .55rem 0;
+            color: #ffffff;
+            background: #531f00;
+        }
+        .officer-user-meta {
+            display: inline-block;
+            margin: 0;
+            color: rgba(255,255,255,.92);
+            font-size: .82rem;
+            line-height: 1.5;
+        }
+        .officer-navigation {
+            z-index: 1000;
+            padding: .25rem 0;
+            background: #762b00;
+            box-shadow: 0 3px 12px rgba(54,27,12,.12);
+        }
+        .officer-navigation .navbar-nav {
+            gap: .2rem;
+        }
+        .officer-navigation .nav-link {
+            padding: .72rem .95rem !important;
+            border-radius: 8px;
+            color: rgba(255,255,255,.9) !important;
+            font-size: .92rem;
+            font-weight: 600;
+            transition: background-color .15s ease, color .15s ease;
+        }
+        .officer-navigation .nav-link:hover,
+        .officer-navigation .nav-link:focus,
+        .officer-navigation .nav-item.show > .nav-link {
+            color: #ffffff !important;
+            background: rgba(255,255,255,.14);
+        }
+        .officer-navigation .dropdown-menu {
+            min-width: 225px;
+            margin-top: 0;
+            padding: .45rem;
+            border: 1px solid #eee4dd;
+            border-radius: 11px;
+            box-shadow: 0 12px 28px rgba(49,29,17,.16);
+        }
+        .officer-navigation .dropdown-item {
+            padding: .62rem .75rem;
+            border-radius: 7px;
+            color: #49382e;
+            font-size: .9rem;
+        }
+        .officer-navigation .dropdown-item:hover,
+        .officer-navigation .dropdown-item:focus {
+            color: #531f00;
+            background: #f7eee8;
+        }
         @media (min-width: 992px) {
-            .navbar .nav-item.dropdown:hover > .dropdown-menu,
-            .navbar .nav-item.dropdown:focus-within > .dropdown-menu {
+            .officer-navigation .nav-item.dropdown:hover > .dropdown-menu,
+            .officer-navigation .nav-item.dropdown:focus-within > .dropdown-menu {
                 display: block;
+            }
+        }
+        .officer-main-content {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+        .officer-footer {
+            margin-top: 1.5rem;
+            padding: .9rem 1rem;
+            color: rgba(255,255,255,.9);
+            background: #531f00;
+            font-size: .84rem;
+        }
+        .officer-footer p {
+            margin: 0;
+        }
+        @media (max-width: 575.98px) {
+            .officer-brand-bar {
+                padding: .6rem 0;
+            }
+            .officer-brand-logo {
+                width: 48px;
+                height: 48px;
+            }
+            .officer-user-meta {
+                font-size: .78rem;
+            }
+            .officer-navigation .nav-link {
+                padding: .65rem .8rem !important;
             }
         }
     </style>
 </head>
-<body>
+<body class="officer-layout">
     <form id="form1" runat="server" method="post">
-        
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #762b00">
-          <a class="navbar-brand" href="../Login.aspx">
-             <img src="../Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size:30px">Public Grievance System </b>
-              <asp:HiddenField ID="hidCSRF" runat="server" />
-          </a>
-        </nav>
-        <%--<div style="background: #762b00" class="container-fluid">
-            <a class="navbar-brand" href="#">
-                <img src="../Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size: 30px; color: white">Public Grievance System </b>
-                <br />
-            </a>
-        </div>--%>
+        <header class="officer-brand-bar">
+            <div class="container-fluid px-3 px-lg-4 officer-brand-inner">
+                <a class="officer-brand" href="../Login.aspx">
+                    <img class="officer-brand-logo" src="../Imgs/goklogo-new.png" alt="Government emblem" />
+                    <span class="officer-brand-copy">
+                        <strong>Public Grievance System</strong>
+                        <small>Department Officer Portal</small>
+                    </span>
+                </a>
+                <asp:HiddenField ID="hidCSRF" runat="server" />
+            </div>
+        </header>
 
-        <header>
-            <div style="background: #531f00" class="container-fluid">
-                <div class="row">
-                    <div class="col-xl-6 col-sm-6 col-md-6 text-left">
-                        <p>
-                            <asp:Label ID="Label1" class="footerlinks" runat="server" Text=""></asp:Label>
-                            &nbsp;&nbsp;&nbsp;&nbsp;
-                           <asp:Label ID="Label2" class="footerlinks" runat="server" Text=""></asp:Label>
-
-                            <%-- <asp:LinkButton ID="LinkButton5" class="footerlinks" runat="server" OnClick="LinkButton5_Click">Send Grievance</asp:LinkButton> &nbsp;
-                          <asp:LinkButton ID="LinkButton6" class="footerlinks" runat="server">Track Grievance</asp:LinkButton> &nbsp;--%>
-                        </p>
+        <div class="officer-user-strip">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="row align-items-center g-2">
+                    <div class="col-12 col-lg-4">
+                        <asp:Label ID="Label1" CssClass="officer-user-meta" runat="server" Text=""></asp:Label>
                     </div>
-
-                    <div class="col-xl-6 col-sm-6 col-md-6 text-end">
-                        <p>
-                            <asp:Label ID="Label3" class="footerlinks" runat="server" Text=""></asp:Label>
-                            &nbsp;&nbsp;&nbsp;&nbsp;
-                         <%--<asp:LinkButton ID="LinkButton2" class="footerlinks" runat="server" OnClick="LinkButton1_Click">Logout</asp:LinkButton>
-                            &nbsp;--%>
-                          <%--<asp:LinkButton ID="LinkButton2" class="footerlinks" runat="server">Track Grievance</asp:LinkButton> &nbsp;--%>
-                        </p>
+                    <div class="col-12 col-lg-4">
+                        <asp:Label ID="Label2" CssClass="officer-user-meta" runat="server" Text=""></asp:Label>
+                    </div>
+                    <div class="col-12 col-lg-4 text-lg-end">
+                        <asp:Label ID="Label3" CssClass="officer-user-meta" runat="server" Text=""></asp:Label>
                     </div>
                 </div>
             </div>
-        </header>
-        <div>
-            <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #762b00">
-                <a class="navbar-brand" href="#">
-                    <%--  <img src="Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size:30px">Public Grievance System </b>--%>
-                </a>
-               
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-dark officer-navigation" aria-label="Officer navigation">
+            <div class="container-fluid px-3 px-lg-4">
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="~/PGCOfficers/OfficerMainPage.aspx" runat="server">Home <span class="visually-hidden">(current)</span></a>
+                    <ul class="navbar-nav me-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="~/PGCOfficers/OfficerMainPage.aspx" runat="server">Home</a>
                         </li>
-                       
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action Details
-                            </a>
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Action Details</a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                 <a class="dropdown-item" href="~/PGCOfficers/PGCAction_Details.aspx" runat="server">PGC Action Details</a>
                                 <a class="dropdown-item" href="~/PGCOfficers/PGCRemainder_details.aspx" runat="server">Show Remainder Details from PGC Section</a>
                             </div>
                         </li>
-                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Reports
-                            </a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reports</a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
                                 <a class="dropdown-item" href="~/PGCReports/AbsReport.aspx" runat="server">Abstract Reports</a>
                                 <a class="dropdown-item" href="~/PGCReports/Telephone_Details.aspx" runat="server">Telephone List</a>
@@ -104,42 +223,28 @@
                                 <a class="dropdown-item" href="~/PGCReports/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
                             </div>
                         </li>
-                         <li class="nav-item">
+                        <li class="nav-item">
                             <a class="nav-link" href="~/PGCStateAdm/Password_Change.aspx" runat="server">Change Password</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="../Logout.aspx" runat="server">Logout</a>
                         </li>
                     </ul>
-                   
-                    <ul class="navbar-nav">
-                        <%--<li class="nav-item active">
-                                <asp:LinkButton ID="LinkButton1" class="nav-link" runat="server">Contact Us</asp:LinkButton>  &nbsp;
-                        </li>
-                         <li class="nav-item active">
-                            <asp:LinkButton ID="LinkButton2" class="nav-link" runat="server">Logout</asp:LinkButton> &nbsp;
-                        </li>--%>
-                    </ul>
-
                 </div>
-            </nav>
-        </div>
+            </div>
+        </nav>
 
-        <div>
+        <main class="officer-main-content">
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
             </asp:ContentPlaceHolder>
-        </div>
+        </main>
 
-        <footer>    
-           
-          <div id="footer2" class="container-fluid">
+        <footer class="officer-footer">
+            <div class="container-fluid px-3 px-lg-4">
                 <div class="row">
-                    <div class="col-xl-12 col-sm-12 col-md-12 text-center">
-                       <p style="color:whitesmoke">
-                           &copy All rights Reserved. 
-                           <a class="footerlinks" href="#" target="_blank"><%--Testing Application--%></a>
-                       </p>
-                    </div> 
+                    <div class="col-12 text-center">
+                        <p>&copy; All rights reserved.</p>
+                    </div>
                 </div>
             </div>
         </footer>
