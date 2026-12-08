@@ -78,6 +78,42 @@ namespace PGCAPP_New.PGCZP
         protected global::System.Web.UI.WebControls.Literal litClosedGrievances;
 
         /// <summary>
+        /// lnkTalukSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkTalukSummary;
+
+        /// <summary>
+        /// lnkGpPendency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkGpPendency;
+
+        /// <summary>
+        /// lnkGrievanceRegister control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton lnkGrievanceRegister;
+
+        /// <summary>
+        /// pnlTalukSummary control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlTalukSummary;
+
+        /// <summary>
         /// gvTalukSummary control.
         /// </summary>
         /// <remarks>
@@ -87,6 +123,15 @@ namespace PGCAPP_New.PGCZP
         protected global::System.Web.UI.WebControls.GridView gvTalukSummary;
 
         /// <summary>
+        /// pnlGpPendency control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlGpPendency;
+
+        /// <summary>
         /// gvGpPendency control.
         /// </summary>
         /// <remarks>
@@ -94,6 +139,15 @@ namespace PGCAPP_New.PGCZP
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvGpPendency;
+
+        /// <summary>
+        /// pnlGrievanceRegister control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlGrievanceRegister;
 
         /// <summary>
         /// txtSearch control.
@@ -157,36 +211,5 @@ namespace PGCAPP_New.PGCZP
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvGrievances;
-
-        /// <summary>
-        /// lnkTalukSummary control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.LinkButton lnkTalukSummary;
-
-        /// <summary>
-        /// lnkGpPendency control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.LinkButton lnkGpPendency;
-
-        /// <summary>
-        /// lnkGrievanceRegister control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.LinkButton lnkGrievanceRegister;
-
-        /// <summary>
-        /// pnlTalukSummary control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Panel pnlTalukSummary;
-
-        /// <summary>
-        /// pnlGpPendency control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Panel pnlGpPendency;
-
-        /// <summary>
-        /// pnlGrievanceRegister control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Panel pnlGrievanceRegister;
-
     }
 }

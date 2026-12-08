@@ -53,7 +53,7 @@
 
         .dashboard-section {
             background:#fff; border:1px solid #e5e9ef;
-            border-radius:10px; margin-top:22px;
+            border-radius:10px; margin-top:0px;
             padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.035);
         }
 
@@ -218,7 +218,7 @@
         </li>
     </ul>
 
-    <div class="tab-content pt-4">
+    <div class="tab-content">
 
         <asp:Panel ID="pnlTalukSummary" runat="server"
             CssClass="tab-pane fade show active">
