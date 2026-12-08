@@ -175,7 +175,7 @@ namespace PGCAPP_New.PGCReports
                         ReportViewer1.LocalReport.ReportPath = path;
 
                         ReportViewer1.LocalReport.EnableExternalImages = true;
-                        ReportViewer1.Width = 1075;
+                        ReportViewer1.Width = Unit.Percentage(100);
                         ReportViewer1.Height = 600;
 
                         ReportParameter[] param = new ReportParameter[1];
