@@ -7,7 +7,6 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using Microsoft.Reporting.WebForms;
 
 
 namespace PGCAPP_New.PGCReports
@@ -127,88 +126,334 @@ namespace PGCAPP_New.PGCReports
 
         }
 
+
+        private static readonly string[][] ReportSources =
+        {
+            new string[] { "Government", "GovernmentTotal", "GovernmentSolved", "GovernmentPendency" },
+            new string[] { "DC Office", "DCOfficeTotal", "DCOfficeSolved", "DCOfficePendency" },
+            new string[] { "DC Priority", "DCPriortyTotal", "DCPriortySolved", "DCPriortyPendency" },
+            new string[] { "Janaspandana", "JanaspandanaTotal", "JanaspandanaSolved", "JanaspandanaPendency" },
+            new string[] { "PGC", "PGCTotal", "PGCSolved", "PGCPendency" },
+            new string[] { "Phone in Programme", "PhoneinProgrammeTotal", "PhoneinProgrammeSolved", "PhoneinProgrammePendency" },
+            new string[] { "News Paper", "NewsPaperTotal", "NewsPaperSolved", "NewsPaperPendency" },
+            new string[] { "By Public", "ByPublicTotal", "ByPublicSolved", "ByPublicPendency" }
+        };
+
+        protected void gvOfficeDetails_RowCreated(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType != DataControlRowType.Header)
+                return;
+
+            // The first header row groups the three measures for each source.
+            GridViewRow groupHeader = new GridViewRow(
+                0,
+                0,
+                DataControlRowType.Header,
+                DataControlRowState.Normal);
+
+            groupHeader.CssClass = "group-header-row";
+
+            TableHeaderCell serialCell = new TableHeaderCell();
+            serialCell.Text = "Sl. No.";
+            serialCell.RowSpan = 2;
+            serialCell.HorizontalAlign = HorizontalAlign.Center;
+            groupHeader.Cells.Add(serialCell);
+
+            TableHeaderCell officeCell = new TableHeaderCell();
+            officeCell.Text = "Office";
+            officeCell.RowSpan = 2;
+            groupHeader.Cells.Add(officeCell);
+
+            foreach (string[] source in ReportSources)
+            {
+                TableHeaderCell sourceCell = new TableHeaderCell();
+                sourceCell.Text = source[0];
+                sourceCell.ColumnSpan = 3;
+                sourceCell.HorizontalAlign = HorizontalAlign.Center;
+                groupHeader.Cells.Add(sourceCell);
+            }
+
+            TableHeaderCell overallCell = new TableHeaderCell();
+            overallCell.Text = "Overall Total";
+            overallCell.ColumnSpan = 3;
+            overallCell.HorizontalAlign = HorizontalAlign.Center;
+            groupHeader.Cells.Add(overallCell);
+
+            // These two cells are represented by the row-spanning cells above.
+            e.Row.Cells[0].Visible = false;
+            e.Row.Cells[1].Visible = false;
+
+            if (gvOfficeDetails.Controls.Count > 0)
+                gvOfficeDetails.Controls[0].Controls.AddAt(0, groupHeader);
+        }
+
+        private void AddReportParameters(SqlCommand cmd)
+        {
+            cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value =
+                DDL_State.SelectedValue;
+
+            cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value =
+                DDL_District.SelectedValue;
+
+            string year = RBL_All.SelectedValue == "Y"
+                ? "0"
+                : DDL_Year.SelectedItem.Text;
+
+            cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = year;
+        }
+
+        private DataTable GetAbstractReportData()
+        {
+            // Retain the existing preparation procedure and its execution order.
+            using (SqlConnection con = new SqlConnection(
+                System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("AbsReport_Qry", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                AddReportParameters(cmd);
+
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            using (SqlConnection con = new SqlConnection(
+                System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("AbsReport_Rep_Qry", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                AddReportParameters(cmd);
+
+                DataSet ds = new DataSet();
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                {
+                    adapter.Fill(ds, "AbsReport_Rep_Qry");
+                }
+
+                return ds.Tables["AbsReport_Rep_Qry"];
+            }
+        }
+
+        private void ValidateAbstractReportColumns(DataTable data)
+        {
+            if (data == null || !data.Columns.Contains("officeName"))
+                throw new InvalidOperationException(
+                    "The abstract report did not return the expected office column.");
+
+            foreach (string[] source in ReportSources)
+            {
+                for (int i = 1; i < source.Length; i++)
+                {
+                    if (!data.Columns.Contains(source[i]))
+                    {
+                        throw new InvalidOperationException(
+                            "The abstract report is missing the expected field: " + source[i]);
+                    }
+                }
+            }
+        }
+
+        private long GetReportValue(DataRow row, string columnName)
+        {
+            if (row == null ||
+                !row.Table.Columns.Contains(columnName) ||
+                row[columnName] == DBNull.Value)
+            {
+                return 0;
+            }
+
+            long value;
+            return long.TryParse(Convert.ToString(row[columnName]), out value)
+                ? value
+                : 0;
+        }
+
+        private long SumReportColumn(DataTable data, string columnName)
+        {
+            long total = 0;
+
+            foreach (DataRow row in data.Rows)
+                total += GetReportValue(row, columnName);
+
+            return total;
+        }
+
+        private void BindAbstractDashboard(DataTable data)
+        {
+            ValidateAbstractReportColumns(data);
+
+            long totalReceived = 0;
+            long totalDisposed = 0;
+            long totalPending = 0;
+
+            DataTable sourceSummary = new DataTable();
+            sourceSummary.Columns.Add("SourceName", typeof(string));
+            sourceSummary.Columns.Add("Received", typeof(long));
+            sourceSummary.Columns.Add("Disposed", typeof(long));
+            sourceSummary.Columns.Add("Pending", typeof(long));
+
+            foreach (string[] source in ReportSources)
+            {
+                long received = SumReportColumn(data, source[1]);
+                long disposed = SumReportColumn(data, source[2]);
+                long pending = SumReportColumn(data, source[3]);
+
+                totalReceived += received;
+                totalDisposed += disposed;
+                totalPending += pending;
+
+                sourceSummary.Rows.Add(
+                    source[0],
+                    received,
+                    disposed,
+                    pending);
+            }
+
+            litTotalReceived.Text = totalReceived.ToString("N0");
+            litTotalDisposed.Text = totalDisposed.ToString("N0");
+            litTotalPending.Text = totalPending.ToString("N0");
+            litOfficeCount.Text = data.Rows.Count.ToString("N0");
+
+            double disposalRate = totalReceived == 0
+                ? 0
+                : (totalDisposed * 100.0) / totalReceived;
+
+            litDisposalRate.Text = disposalRate.ToString("0.0") + "%";
+
+            gvSourceSummary.DataSource = sourceSummary;
+            gvSourceSummary.DataBind();
+
+            if (gvSourceSummary.FooterRow != null)
+            {
+                gvSourceSummary.FooterRow.CssClass = "footer-row";
+                gvSourceSummary.FooterRow.Cells[0].Text = "District Total";
+                gvSourceSummary.FooterRow.Cells[1].Text = totalReceived.ToString("N0");
+                gvSourceSummary.FooterRow.Cells[2].Text = totalDisposed.ToString("N0");
+                gvSourceSummary.FooterRow.Cells[3].Text = totalPending.ToString("N0");
+                gvSourceSummary.FooterRow.Cells[1].HorizontalAlign = HorizontalAlign.Right;
+                gvSourceSummary.FooterRow.Cells[2].HorizontalAlign = HorizontalAlign.Right;
+                gvSourceSummary.FooterRow.Cells[3].HorizontalAlign = HorizontalAlign.Right;
+            }
+
+            BindOfficeDetails(data, totalReceived, totalDisposed, totalPending);
+        }
+
+        private void BindOfficeDetails(
+            DataTable source,
+            long districtReceived,
+            long districtDisposed,
+            long districtPending)
+        {
+            DataTable officeData = source.Copy();
+
+            officeData.Columns.Add("SlNo", typeof(int));
+            officeData.Columns.Add("OverallReceived", typeof(long));
+            officeData.Columns.Add("OverallDisposed", typeof(long));
+            officeData.Columns.Add("OverallPending", typeof(long));
+
+            int serialNumber = 1;
+
+            foreach (DataRow row in officeData.Rows)
+            {
+                long received = 0;
+                long disposed = 0;
+                long pending = 0;
+
+                foreach (string[] item in ReportSources)
+                {
+                    received += GetReportValue(row, item[1]);
+                    disposed += GetReportValue(row, item[2]);
+                    pending += GetReportValue(row, item[3]);
+                }
+
+                row["SlNo"] = serialNumber++;
+                row["OverallReceived"] = received;
+                row["OverallDisposed"] = disposed;
+                row["OverallPending"] = pending;
+            }
+
+            gvOfficeDetails.DataSource = officeData;
+            gvOfficeDetails.DataBind();
+
+            if (gvOfficeDetails.FooterRow != null)
+            {
+                GridViewRow footer = gvOfficeDetails.FooterRow;
+                footer.CssClass = "footer-row";
+                footer.Cells[0].Text = string.Empty;
+                footer.Cells[1].Text = "District Total";
+
+                int cellIndex = 2;
+
+                foreach (string[] item in ReportSources)
+                {
+                    footer.Cells[cellIndex++].Text =
+                        SumReportColumn(source, item[1]).ToString("N0");
+
+                    footer.Cells[cellIndex++].Text =
+                        SumReportColumn(source, item[2]).ToString("N0");
+
+                    footer.Cells[cellIndex++].Text =
+                        SumReportColumn(source, item[3]).ToString("N0");
+                }
+
+                footer.Cells[cellIndex++].Text = districtReceived.ToString("N0");
+                footer.Cells[cellIndex++].Text = districtDisposed.ToString("N0");
+                footer.Cells[cellIndex].Text = districtPending.ToString("N0");
+            }
+        }
+
         protected void Cmd_Show_Click(object sender, EventArgs e)
         {
+            pnlError.Visible = false;
+            pnlDashboard.Visible = false;
+
             if (DDL_Year.SelectedValue == "0" && RBL_All.SelectedValue == "N")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Year ....')", true);
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    this.GetType(),
+                    "alertmessage",
+                    "alert('Select Year ....');",
+                    true);
                 return;
             }
+
             try
             {
-                using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+                DataTable reportData = GetAbstractReportData();
+
+                if (reportData == null || reportData.Rows.Count == 0)
                 {
-                    SqlCommand cmd = new SqlCommand("AbsReport_Qry", con);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value = DDL_State.SelectedValue;
-                    cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value = DDL_District.SelectedValue;
-                    if (RBL_All.SelectedValue == "Y")  //   'For all Years
-                        cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = "0";
-                    else  // 'For Selected Year
-                        cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = DDL_Year.SelectedItem.Text;
-                    con.Open();
-                    cmd.ExecuteNonQuery();
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        this.GetType(),
+                        "alertmessage",
+                        "alert('Abstract Report Not Available');",
+                        true);
+                    return;
                 }
 
-                using (SqlConnection con = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-                {
-                    
-                    SqlCommand cmd = new SqlCommand("AbsReport_Rep_Qry", con);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value = DDL_State.SelectedValue;
-                    cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value = DDL_District.SelectedValue;
-                    if (RBL_All.SelectedValue == "Y")  //   'For all Years
-                        cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = "0";
-                    else  // 'For Selected Year
-                        cmd.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = DDL_Year.SelectedItem.Text;
+                BindAbstractDashboard(reportData);
 
-                    con.Open();
-                    SqlDataAdapter sda = new SqlDataAdapter(cmd);
-                    DataSet dt = new DataSet();
-                    dt.Clear();
-                    sda.Fill(dt, "AbsReport_Rep_Qry");
+                lblReportPeriod.Text = RBL_All.SelectedValue == "Y"
+                    ? "Period: All Years"
+                    : "Period: " + DDL_Year.SelectedItem.Text;
 
-                    if (dt.Tables["AbsReport_Rep_Qry"].Rows.Count > 0)
-                    {
-                        String path = Server.MapPath("~/PGCReports/AbsReport.rdlc");
-                        ReportViewer1.ProcessingMode = Microsoft.Reporting.WebForms.ProcessingMode.Local;
-                        ReportViewer1.LocalReport.ReportPath = path;
-
-                        ReportViewer1.LocalReport.EnableExternalImages = true;
-                        ReportViewer1.Width = Unit.Percentage(100);
-                        ReportViewer1.Height = 600;
-
-                        ReportParameter[] param = new ReportParameter[1];
-                        param[0] = new ReportParameter("Report_Parameter_0", "Abstract Pendency Report of " + DDL_District.SelectedItem.Text + " District");
-                        ReportViewer1.LocalReport.SetParameters(param);
-
-                        ReportDataSource rds = new ReportDataSource();
-                        rds.Name = "AbsReport_DataSet_AbsReport_Rep_Qry"; // ds cum proc                      
-                        rds.Value = dt.Tables[0];
-                        ReportViewer1.LocalReport.DataSources.Clear();
-                        ReportViewer1.LocalReport.DataSources.Add(rds);
-                        ReportViewer1.LocalReport.Refresh();
-                        ReportViewer1.Visible = true;
-                        ReportViewer1.ShowPrintButton = true;
-                    }
-                    else
-                    {
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Abstract Report Not AVailable')", true);
-                        return;
-                    }
-                }
+                pnlDashboard.Visible = true;
             }
             catch (Exception ex)
             {
                 MyErrors err1 = new MyErrors();
 
-                string a = "USER NAME:" + Session["loginid"].ToString() + "FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
+                string a = "USER NAME:" + Session["loginid"].ToString() +
+                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() +
+                    " EXCEPTION DESCRIPTION: " + ex.ToString();
+
                 string errno = err1.Err_Insert(a);
                 Session["ErrNo"] = errno;
-                //ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Some Technical Problem is Occured. Contact Administrator with Error No: " + errno + "')", true);
                 Response.Redirect("~/ErrorPage.aspx");
             }
-
         }
+
     }
 }
