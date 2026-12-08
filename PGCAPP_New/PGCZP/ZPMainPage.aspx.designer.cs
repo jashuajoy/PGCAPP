@@ -211,5 +211,42 @@ namespace PGCAPP_New.PGCZP
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvGrievances;
+
+        /// <summary>
+        /// lnkTalukSummary control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LinkButton lnkTalukSummary;
+
+        /// <summary>
+        /// lnkGpPendency control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LinkButton lnkGpPendency;
+
+        /// <summary>
+        /// lnkGrievanceRegister control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LinkButton lnkGrievanceRegister;
+
+        /// <summary>
+        /// pnlTalukSummary control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlTalukSummary;
+
+        /// <summary>
+        /// pnlGpPendency control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlGpPendency;
+
+        /// <summary>
+        /// pnlGrievanceRegister control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlGrievanceRegister;
+
+
+        /// <summary>
+        /// ddlGpTaluk control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGpTaluk;
+
     }
 }

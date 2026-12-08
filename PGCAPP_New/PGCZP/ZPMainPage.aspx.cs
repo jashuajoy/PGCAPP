@@ -209,13 +209,66 @@ namespace PGCAPP_New.PGCZP
         {
             DataTable talukMaster = GetTalukMaster();
 
+            if (ddlGpTaluk.Items.Count == 0)
+                PopulateGpTalukFilter(talukMaster);
+
             DataTable gpPendency =
                 ExecuteDistrictProcedure("ZP_Monitoring_GP_Pendency");
 
             AddTalukNames(gpPendency, talukMaster);
 
-            gvGpPendency.DataSource = gpPendency;
+            BindFilteredGpPendency(gpPendency);
+        }
+
+        private void PopulateGpTalukFilter(DataTable taluks)
+        {
+            ddlGpTaluk.Items.Clear();
+            ddlGpTaluk.Items.Add(new ListItem("All Talukas", "ALL"));
+
+            foreach (DataRow row in taluks.Rows)
+            {
+                string code = GetString(row, "Taluk_Code");
+                string name = GetString(row, "Taluk_name_eng");
+
+                if (!string.IsNullOrWhiteSpace(code))
+                    ddlGpTaluk.Items.Add(new ListItem(name, code));
+            }
+        }
+
+        private void BindFilteredGpPendency(DataTable source)
+        {
+            DataTable filtered = source.Clone();
+            string selectedTaluk = ddlGpTaluk.SelectedValue;
+
+            foreach (DataRow row in source.Rows)
+            {
+                if (selectedTaluk != "ALL" &&
+                    GetString(row, "Taluk_Code") != selectedTaluk)
+                    continue;
+
+                filtered.ImportRow(row);
+            }
+
+            gvGpPendency.DataSource = filtered;
             gvGpPendency.DataBind();
+        }
+
+        protected void GpTalukFilterChanged(object sender, EventArgs e)
+        {
+            ActiveTab = "gp";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadGpPendency();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error filtering ZP GP pendency by taluka: " + ex);
+
+                ShowError("Unable to filter GP-wise pendency.");
+            }
         }
 
         private void LoadGrievanceRegister()

@@ -250,6 +250,16 @@
                 <div class="section-description">
                     District-wide GP pendency, including GPs with zero grievances.
                 </div>
+
+                <div class="filter-row">
+                    <div>
+                        <asp:DropDownList ID="ddlGpTaluk" runat="server"
+                            CssClass="filter-control"
+                            AutoPostBack="true"
+                            OnSelectedIndexChanged="GpTalukFilterChanged" />
+                    </div>
+                </div>
+
                 <div class="table-responsive">
                     <asp:GridView ID="gvGpPendency" runat="server"
                         AutoGenerateColumns="false" CssClass="dashboard-grid"
