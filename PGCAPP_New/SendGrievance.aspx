@@ -26,7 +26,7 @@
                 radial-gradient(circle at 94% 88%,rgba(83,31,0,.06) 0,rgba(83,31,0,0) 26%),#faf7f4;
         }
         .grievance-container { max-width:1480px; margin:0 auto; }
-        .grievance-page-heading { margin:0 auto 27px; }
+        .grievance-page-heading { margin:0 auto 27px; text-align: center; }
         .grievance-page-heading h1 { margin:0 0 7px; color:#531f00; font-size:27px; font-weight:700; letter-spacing:-.4px; }
         .grievance-page-heading p { margin:0; color:#83736a; font-size:13px; line-height:1.6; }
         .grievance-grid { align-items:flex-start; row-gap:24px; }
@@ -428,23 +428,19 @@
                                         </div>
                                         <div class="col-6">
                                             <asp:Panel ID="pnlSchemeIssue" runat="server" Visible="false">
-                                                <div class="row">
-                                                    <div class="col-6">
-                                                        <asp:Label ID="Label16" runat="server"
-                                                            Text="Related Issue / ಸಂಬಂಧಿತ ಸಮಸ್ಯೆ:">
-                                                        </asp:Label>
+                                                <asp:Label ID="Label16" runat="server"
+                                                    Text="Related Issue / ಸಂಬಂಧಿತ ಸಮಸ್ಯೆ:">
+                                                </asp:Label>
 
-                                                        <div class="form-group">
-                                                            <asp:DropDownList ID="DDL_SchemeIssue"
-                                                                runat="server"
-                                                                CssClass="form-control"
-                                                                Enabled="false">
-                                                                <asp:ListItem Value="0">
-                                                                    -- Select Related Issue --
-                                                                </asp:ListItem>
-                                                            </asp:DropDownList>
-                                                        </div>
-                                                    </div>
+                                                <div class="form-group">
+                                                    <asp:DropDownList ID="DDL_SchemeIssue"
+                                                        runat="server"
+                                                        CssClass="form-control"
+                                                        Enabled="false">
+                                                        <asp:ListItem Value="0">
+                                                            -- Select Related Issue --
+                                                        </asp:ListItem>
+                                                    </asp:DropDownList>
                                                 </div>
                                             </asp:Panel>
                                         </div>
