@@ -48,14 +48,38 @@ namespace PGCAPP_New.PGCZP
             }
         }
 
+        private string ActiveTab
+        {
+            get
+            {
+                return ViewState["ActiveTab"] == null
+                    ? "taluk"
+                    : ViewState["ActiveTab"].ToString();
+            }
+            set
+            {
+                ViewState["ActiveTab"] = value;
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                ActiveTab = "taluk";
+
                 try
                 {
-                    PopulateTalukFilter();
-                    LoadDashboard();
+                    pnlError.Visible = false;
+
+                    // Summary cards are common to all dashboard tabs.
+                    DataTable summary = LoadSummaryCards();
+
+                    // Load only the default active tab.
+                    LoadTalukSummary(summary);
+
+                    lblLastRefreshed.Text =
+                        DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt");
                 }
                 catch (Exception ex)
                 {
@@ -65,6 +89,11 @@ namespace PGCAPP_New.PGCZP
                     ShowError("Unable to load the dashboard. Please try again.");
                 }
             }
+        }
+
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            ApplyActiveTab();
         }
 
         #region Authorization
@@ -147,37 +176,62 @@ namespace PGCAPP_New.PGCZP
 
         #endregion
 
-        #region Dashboard
+        #region Dashboard Loading
 
-        private void LoadDashboard()
+        private DataTable LoadSummaryCards()
         {
-            pnlError.Visible = false;
-
-            DataTable talukMaster = GetTalukMaster();
-
             DataTable summary =
                 ExecuteDistrictProcedure("ZP_Monitoring_Summary");
 
+            BindSummaryCards(summary);
+            return summary;
+        }
+
+        private void LoadTalukSummary()
+        {
+            DataTable summary =
+                ExecuteDistrictProcedure("ZP_Monitoring_Summary");
+
+            LoadTalukSummary(summary);
+        }
+
+        private void LoadTalukSummary(DataTable summary)
+        {
+            DataTable talukMaster = GetTalukMaster();
+
             AddTalukNames(summary, talukMaster);
+
             gvTalukSummary.DataSource = summary;
             gvTalukSummary.DataBind();
+        }
 
-            BindSummaryCards(summary);
+        private void LoadGpPendency()
+        {
+            DataTable talukMaster = GetTalukMaster();
 
             DataTable gpPendency =
                 ExecuteDistrictProcedure("ZP_Monitoring_GP_Pendency");
 
             AddTalukNames(gpPendency, talukMaster);
+
             gvGpPendency.DataSource = gpPendency;
             gvGpPendency.DataBind();
+        }
+
+        private void LoadGrievanceRegister()
+        {
+            // Populate dropdowns only on the first visit.
+            // Their ViewState values are retained when switching tabs.
+            if (ddlTaluk.Items.Count == 0)
+                PopulateTalukFilter();
 
             DataTable grievances = GetGrievanceList();
 
-            PopulateSchemeFilter(grievances);
-            BindFilteredGrievances(grievances);
+            if (ddlScheme.Items.Count == 0)
+                PopulateSchemeFilter(grievances);
 
-            lblLastRefreshed.Text =
-                DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt");
+            gvGrievances.PageIndex = 0;
+            BindFilteredGrievances(grievances);
         }
 
         private void BindSummaryCards(DataTable summary)
@@ -354,21 +408,30 @@ namespace PGCAPP_New.PGCZP
 
         protected void FilterChanged(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
             gvGrievances.PageIndex = 0;
             BindGrievanceGrid();
         }
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
             gvGrievances.PageIndex = 0;
             BindGrievanceGrid();
         }
 
         protected void btnReset_Click(object sender, EventArgs e)
         {
+            ActiveTab = "grievances";
+
             txtSearch.Text = string.Empty;
-            ddlTaluk.SelectedIndex = 0;
-            ddlScheme.SelectedIndex = 0;
+
+            if (ddlTaluk.Items.Count > 0)
+                ddlTaluk.SelectedIndex = 0;
+
+            if (ddlScheme.Items.Count > 0)
+                ddlScheme.SelectedIndex = 0;
+
             ddlStatus.SelectedValue = "ALL";
 
             gvGrievances.PageIndex = 0;
@@ -378,6 +441,7 @@ namespace PGCAPP_New.PGCZP
         protected void gvGrievances_PageIndexChanging(
             object sender, GridViewPageEventArgs e)
         {
+            ActiveTab = "grievances";
             gvGrievances.PageIndex = e.NewPageIndex;
             BindGrievanceGrid();
         }
@@ -538,6 +602,90 @@ namespace PGCAPP_New.PGCZP
         {
             pnlError.Visible = true;
             lblError.Text = message;
+        }
+
+        #endregion
+
+        #region Tab Events
+
+        protected void lnkTalukSummary_Click(object sender, EventArgs e)
+        {
+            ActiveTab = "taluk";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadTalukSummary();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error loading ZP taluka summary: " + ex);
+
+                ShowError("Unable to load the taluka-wise summary.");
+            }
+        }
+
+        protected void lnkGpPendency_Click(object sender, EventArgs e)
+        {
+            ActiveTab = "gp";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadGpPendency();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error loading ZP GP pendency: " + ex);
+
+                ShowError("Unable to load GP-wise pendency.");
+            }
+        }
+
+        protected void lnkGrievanceRegister_Click(
+            object sender, EventArgs e)
+        {
+            ActiveTab = "grievances";
+
+            try
+            {
+                pnlError.Visible = false;
+                LoadGrievanceRegister();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error loading ZP grievance register: " + ex);
+
+                ShowError("Unable to load the grievance register.");
+            }
+        }
+
+        private void ApplyActiveTab()
+        {
+            bool isTalukTab = ActiveTab == "taluk";
+            bool isGpTab = ActiveTab == "gp";
+            bool isGrievanceTab = ActiveTab == "grievances";
+
+            lnkTalukSummary.CssClass =
+                isTalukTab ? "nav-link active" : "nav-link";
+
+            lnkGpPendency.CssClass =
+                isGpTab ? "nav-link active" : "nav-link";
+
+            lnkGrievanceRegister.CssClass =
+                isGrievanceTab ? "nav-link active" : "nav-link";
+
+            pnlTalukSummary.CssClass =
+                isTalukTab ? "tab-pane fade show active" : "tab-pane fade";
+
+            pnlGpPendency.CssClass =
+                isGpTab ? "tab-pane fade show active" : "tab-pane fade";
+
+            pnlGrievanceRegister.CssClass =
+                isGrievanceTab ? "tab-pane fade show active" : "tab-pane fade";
         }
 
         #endregion
