@@ -11,8 +11,7 @@
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
     <link href="../css/CustomStylesheet.css" rel="stylesheet" />
     <script src="../Scripts/jquery-3.6.0.min.js"></script>
-    <script src="../Scripts/popper.min.js"></script>
-    <script src="../Scripts/bootstrap.min.js"></script>
+    <script src="../Scripts/bootstrap.bundle.min.js"></script>
 
 
 </head>
@@ -46,7 +45,7 @@
                         </p>
                     </div>
 
-                    <div class="col-xl-6 col-sm-6 col-md-6 text-right">
+                    <div class="col-xl-6 col-sm-6 col-md-6 text-end">
                         <p>
                             <asp:Label ID="Label3" class="footerlinks" runat="server" Text=""></asp:Label>
                             &nbsp;&nbsp;&nbsp;&nbsp;
@@ -64,17 +63,17 @@
                     <%--  <img src="Imgs/goklogo-new.png" width="75" height="75" /><b style="font-size:30px">Public Grievance System </b>--%>
                 </a>
                
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav mr-auto">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item active">
-                            <a class="nav-link" href="~/PGCOfficers/OfficerMainPage.aspx" runat="server">Home <span class="sr-only">(current)</span></a>
+                            <a class="nav-link" href="~/PGCOfficers/OfficerMainPage.aspx" runat="server">Home <span class="visually-hidden">(current)</span></a>
                         </li>
                        
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action Details
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action Details
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                 <a class="dropdown-item" href="~/PGCOfficers/PGCAction_Details.aspx" runat="server">PGC Action Details</a>
@@ -82,7 +81,7 @@
                             </div>
                         </li>
                          <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Reports
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Reports
                             </a>
                             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
                                 <a class="dropdown-item" href="~/PGCReports/AbsReport.aspx" runat="server">Abstract Reports</a>
