@@ -476,41 +476,41 @@
                                         <asp:BoundField DataField="SlNo" HeaderText="Sl. No." />
                                         <asp:BoundField DataField="officeName" HeaderText="Office" />
                                         
-                                        <asp:BoundField DataField="GovernmentTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="GovernmentSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="GovernmentPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="GovernmentTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="GovernmentSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="GovernmentPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="DCOfficeTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="DCOfficeSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="DCOfficePendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="DCOfficeTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="DCOfficeSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="DCOfficePendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="DCPriortyTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="DCPriortySolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="DCPriortyPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="DCPriortyTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="DCPriortySolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="DCPriortyPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="JanaspandanaTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="JanaspandanaSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="JanaspandanaPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="JanaspandanaTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="JanaspandanaSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="JanaspandanaPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="PGCTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="PGCSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="PGCPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="PGCTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="PGCSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="PGCPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="PhoneinProgrammeTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="PhoneinProgrammeSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="PhoneinProgrammePendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="PhoneinProgrammeTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="PhoneinProgrammeSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="PhoneinProgrammePendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="NewsPaperTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="NewsPaperSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="NewsPaperPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="NewsPaperTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="NewsPaperSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="NewsPaperPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="ByPublicTotal" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="ByPublicSolved" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="ByPublicPendency" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="ByPublicTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="ByPublicSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="ByPublicPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <asp:BoundField DataField="OverallReceived" HeaderText="Received" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="OverallDisposed" HeaderText="Disposed" DataFormatString="{0:N0}" />
-                                        <asp:BoundField DataField="OverallPending" HeaderText="Pending" DataFormatString="{0:N0}" />
+                                        <asp:BoundField DataField="OverallReceived" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="OverallDisposed" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
+                                        <asp:BoundField DataField="OverallPending" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
                                     </Columns>
                                 </asp:GridView>
                             </div>
