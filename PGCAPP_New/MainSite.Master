@@ -74,7 +74,7 @@
                           
                        </p>
                     </div> 
-                    <div class="col-xl-6 col-sm-6 col-md-6 text-right">
+                    <div class="col-xl-6 col-sm-6 col-md-6 text-end">
                        <p>
                         <%-- <asp:LinkButton ID="LinkButton1" class="footerlinks" runat="server" OnClick="LinkButton1_Click" >Login</asp:LinkButton> &nbsp;
                           <asp:LinkButton ID="LinkButton2" class="footerlinks" runat="server">Track Grievance</asp:LinkButton> &nbsp;--%>
