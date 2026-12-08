@@ -346,10 +346,17 @@ namespace PGCAPP_New.PGCReports
         {
             DataTable officeData = source.Copy();
 
-            officeData.Columns.Add("SlNo", typeof(int));
-            officeData.Columns.Add("OverallReceived", typeof(long));
-            officeData.Columns.Add("OverallDisposed", typeof(long));
-            officeData.Columns.Add("OverallPending", typeof(long));
+            if (!officeData.Columns.Contains("SlNo"))
+                officeData.Columns.Add("SlNo", typeof(int));
+
+            if (!officeData.Columns.Contains("OverallReceived"))
+                officeData.Columns.Add("OverallReceived", typeof(long));
+
+            if (!officeData.Columns.Contains("OverallDisposed"))
+                officeData.Columns.Add("OverallDisposed", typeof(long));
+
+            if (!officeData.Columns.Contains("OverallPending"))
+                officeData.Columns.Add("OverallPending", typeof(long));
 
             int serialNumber = 1;
 
@@ -418,27 +425,22 @@ namespace PGCAPP_New.PGCReports
                 return;
             }
 
+            lblReportPeriod.Text = RBL_All.SelectedValue == "Y"
+                ? "Period: All Years"
+                : "Period: " + DDL_Year.SelectedItem.Text;
+
             try
             {
                 DataTable reportData = GetAbstractReportData();
 
                 if (reportData == null || reportData.Rows.Count == 0)
                 {
-                    ScriptManager.RegisterStartupScript(
-                        this,
-                        this.GetType(),
-                        "alertmessage",
-                        "alert('Abstract Report Not Available');",
-                        true);
+                    pnlError.Visible = true;
+                    lblError.Text = "No abstract data is available for the selected period.";
                     return;
                 }
 
                 BindAbstractDashboard(reportData);
-
-                lblReportPeriod.Text = RBL_All.SelectedValue == "Y"
-                    ? "Period: All Years"
-                    : "Period: " + DDL_Year.SelectedItem.Text;
-
                 pnlDashboard.Visible = true;
             }
             catch (Exception ex)
