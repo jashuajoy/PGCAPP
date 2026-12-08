@@ -199,157 +199,160 @@
 
     </div>
 
-    <!-- Taluka-wise summary -->
-    <div class="dashboard-section">
-        <div class="section-heading">Taluka-wise Grievance Summary</div>
-        <div class="section-description">
-            All nine operational talukas, including those with zero grievances.
-        </div>
+    <!-- Dashboard tabs -->
+    <ul class="nav nav-tabs mt-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <asp:LinkButton ID="lnkTalukSummary" runat="server"
+                CssClass="nav-link active" CausesValidation="false"
+                OnClick="lnkTalukSummary_Click">Taluka Summary</asp:LinkButton>
+        </li>
+        <li class="nav-item" role="presentation">
+            <asp:LinkButton ID="lnkGpPendency" runat="server"
+                CssClass="nav-link" CausesValidation="false"
+                OnClick="lnkGpPendency_Click">GP Pendency</asp:LinkButton>
+        </li>
+        <li class="nav-item" role="presentation">
+            <asp:LinkButton ID="lnkGrievanceRegister" runat="server"
+                CssClass="nav-link" CausesValidation="false"
+                OnClick="lnkGrievanceRegister_Click">Grievance Register</asp:LinkButton>
+        </li>
+    </ul>
 
-        <div class="table-responsive">
-            <asp:GridView ID="gvTalukSummary" runat="server"
-                AutoGenerateColumns="false"
-                CssClass="dashboard-grid"
-                GridLines="None"
-                EmptyDataText="No taluka records found.">
+    <div class="tab-content pt-4">
 
-                <Columns>
-                    <asp:BoundField DataField="Taluk_name_eng" HeaderText="Taluka" />
-                    <asp:BoundField DataField="TotalGrievances" HeaderText="Total" />
-                    <asp:BoundField DataField="PendingGrievances" HeaderText="Pending" />
-                    <asp:BoundField DataField="OverdueGrievances" HeaderText="Overdue" />
-                    <asp:BoundField DataField="ClosedGrievances" HeaderText="Closed" />
-                </Columns>
-            </asp:GridView>
-        </div>
+        <asp:Panel ID="pnlTalukSummary" runat="server"
+            CssClass="tab-pane fade show active">
+            <div class="dashboard-section">
+                <div class="section-heading">Taluka-wise Grievance Summary</div>
+                <div class="section-description">
+                    All nine operational talukas, including those with zero grievances.
+                </div>
+                <div class="table-responsive">
+                    <asp:GridView ID="gvTalukSummary" runat="server"
+                        AutoGenerateColumns="false" CssClass="dashboard-grid"
+                        GridLines="None" EmptyDataText="No taluka records found.">
+                        <Columns>
+                            <asp:BoundField DataField="Taluk_name_eng" HeaderText="Taluka" />
+                            <asp:BoundField DataField="TotalGrievances" HeaderText="Total" />
+                            <asp:BoundField DataField="PendingGrievances" HeaderText="Pending" />
+                            <asp:BoundField DataField="OverdueGrievances" HeaderText="Overdue" />
+                            <asp:BoundField DataField="ClosedGrievances" HeaderText="Closed" />
+                        </Columns>
+                    </asp:GridView>
+                </div>
+            </div>
+        </asp:Panel>
+
+        <asp:Panel ID="pnlGpPendency" runat="server"
+            CssClass="tab-pane fade">
+            <div class="dashboard-section">
+                <div class="section-heading">Gram Panchayat-wise Pendency</div>
+                <div class="section-description">
+                    District-wide GP pendency, including GPs with zero grievances.
+                </div>
+                <div class="table-responsive">
+                    <asp:GridView ID="gvGpPendency" runat="server"
+                        AutoGenerateColumns="false" CssClass="dashboard-grid"
+                        GridLines="None" EmptyDataText="No Gram Panchayat records found.">
+                        <Columns>
+                            <asp:BoundField DataField="Taluk_Name_eng" HeaderText="Taluka" />
+                            <asp:BoundField DataField="Panchayat_Name_eng" HeaderText="Gram Panchayat" />
+                            <asp:BoundField DataField="TotalGrievances" HeaderText="Total" />
+                            <asp:BoundField DataField="PendingGrievances" HeaderText="Pending" />
+                            <asp:BoundField DataField="OverdueGrievances" HeaderText="Overdue" />
+                            <asp:BoundField DataField="ClosedGrievances" HeaderText="Closed" />
+                            <asp:BoundField DataField="OldestPendingDate"
+                                HeaderText="Oldest Pending Date"
+                                DataFormatString="{0:dd-MMM-yyyy}" />
+                        </Columns>
+                    </asp:GridView>
+                </div>
+            </div>
+        </asp:Panel>
+
+        <asp:Panel ID="pnlGrievanceRegister" runat="server"
+            CssClass="tab-pane fade">
+            <div class="dashboard-section">
+                <div class="section-heading">District Grievance Register</div>
+                <div class="section-description">
+                    Search and view grievances across Bagalkot district.
+                    Details are available in read-only mode.
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-search">
+                        <asp:TextBox ID="txtSearch" runat="server"
+                            CssClass="filter-control"
+                            placeholder="Search grievance number, applicant or subject" />
+                    </div>
+                    <div>
+                        <asp:DropDownList ID="ddlTaluk" runat="server"
+                            CssClass="filter-control" AutoPostBack="true"
+                            OnSelectedIndexChanged="FilterChanged" />
+                    </div>
+                    <div>
+                        <asp:DropDownList ID="ddlScheme" runat="server"
+                            CssClass="filter-control" AutoPostBack="true"
+                            OnSelectedIndexChanged="FilterChanged" />
+                    </div>
+                    <div>
+                        <asp:DropDownList ID="ddlStatus" runat="server"
+                            CssClass="filter-control" AutoPostBack="true"
+                            OnSelectedIndexChanged="FilterChanged">
+                            <asp:ListItem Text="All Statuses" Value="ALL" />
+                            <asp:ListItem Text="Pending" Value="P" />
+                            <asp:ListItem Text="Closed" Value="C" />
+                        </asp:DropDownList>
+                    </div>
+                    <asp:Button ID="btnSearch" runat="server"
+                        Text="Search" CssClass="btn-dashboard btn-search"
+                        OnClick="btnSearch_Click" />
+                    <asp:Button ID="btnReset" runat="server"
+                        Text="Reset" CssClass="btn-dashboard btn-reset"
+                        OnClick="btnReset_Click" CausesValidation="false" />
+                </div>
+
+                <div class="table-responsive">
+                    <asp:GridView ID="gvGrievances" runat="server"
+                        AutoGenerateColumns="false" CssClass="dashboard-grid"
+                        GridLines="None" AllowPaging="true" PageSize="10"
+                        EmptyDataText="No grievances found."
+                        OnPageIndexChanging="gvGrievances_PageIndexChanging"
+                        OnRowCommand="gvGrievances_RowCommand"
+                        OnRowDataBound="gvGrievances_RowDataBound">
+                        <Columns>
+                            <asp:BoundField DataField="PGC_No" HeaderText="Grievance No." />
+                            <asp:BoundField DataField="PGC_Date" HeaderText="Date"
+                                DataFormatString="{0:dd-MMM-yyyy}" />
+                            <asp:BoundField DataField="PGC_Name" HeaderText="Applicant" />
+                            <asp:BoundField DataField="Taluk_name_eng" HeaderText="Taluka" />
+                            <asp:BoundField DataField="Panchayat_Name_eng" HeaderText="Gram Panchayat" />
+                            <asp:BoundField DataField="Village_Name_eng" HeaderText="Village" />
+                            <asp:BoundField DataField="Scheme_Name" HeaderText="Scheme" />
+                            <asp:BoundField DataField="Issue_Name" HeaderText="Issue" />
+                            <asp:BoundField DataField="Priority_Name" HeaderText="Priority" />
+                            <asp:TemplateField HeaderText="Status">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblStatus" runat="server"
+                                        Text='<%# Eval("PGC_status") %>' />
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                            <asp:TemplateField HeaderText="Action">
+                                <ItemTemplate>
+                                    <asp:LinkButton ID="lnkView" runat="server"
+                                        Text="View" CssClass="btn-view"
+                                        CommandName="ViewGrievance"
+                                        CommandArgument='<%# Eval("PGC_No") %>'
+                                        CausesValidation="false" />
+                                </ItemTemplate>
+                            </asp:TemplateField>
+                        </Columns>
+                    </asp:GridView>
+                </div>
+            </div>
+        </asp:Panel>
+
     </div>
-
-    <!-- GP-wise pendency -->
-    <div class="dashboard-section">
-        <div class="section-heading">Gram Panchayat-wise Pendency</div>
-        <div class="section-description">
-            District-wide GP pendency, including GPs with zero grievances.
-        </div>
-
-        <div class="table-responsive">
-            <asp:GridView ID="gvGpPendency" runat="server"
-                AutoGenerateColumns="false"
-                CssClass="dashboard-grid"
-                GridLines="None"
-                EmptyDataText="No Gram Panchayat records found.">
-
-                <Columns>
-                    <asp:BoundField DataField="Taluk_Name_eng" HeaderText="Taluka" />
-                    <asp:BoundField DataField="Panchayat_Name_eng" HeaderText="Gram Panchayat" />
-                    <asp:BoundField DataField="TotalGrievances" HeaderText="Total" />
-                    <asp:BoundField DataField="PendingGrievances" HeaderText="Pending" />
-                    <asp:BoundField DataField="OverdueGrievances" HeaderText="Overdue" />
-                    <asp:BoundField DataField="ClosedGrievances" HeaderText="Closed" />
-                    <asp:BoundField DataField="OldestPendingDate"
-                        HeaderText="Oldest Pending Date"
-                        DataFormatString="{0:dd-MMM-yyyy}" />
-                </Columns>
-            </asp:GridView>
-        </div>
-    </div>
-
-    <!-- District grievance register -->
-    <div class="dashboard-section">
-        <div class="section-heading">District Grievance Register</div>
-        <div class="section-description">
-            Search and view grievances across Bagalkot district.
-            Details are available in read-only mode.
-        </div>
-
-        <div class="filter-row">
-
-            <div class="filter-search">
-                <asp:TextBox ID="txtSearch" runat="server"
-                    CssClass="filter-control"
-                    placeholder="Search grievance number, applicant or subject" />
-            </div>
-
-            <div>
-                <asp:DropDownList ID="ddlTaluk" runat="server"
-                    CssClass="filter-control"
-                    AutoPostBack="true"
-                    OnSelectedIndexChanged="FilterChanged" />
-            </div>
-
-            <div>
-                <asp:DropDownList ID="ddlScheme" runat="server"
-                    CssClass="filter-control"
-                    AutoPostBack="true"
-                    OnSelectedIndexChanged="FilterChanged" />
-            </div>
-
-            <div>
-                <asp:DropDownList ID="ddlStatus" runat="server"
-                    CssClass="filter-control"
-                    AutoPostBack="true"
-                    OnSelectedIndexChanged="FilterChanged">
-                    <asp:ListItem Text="All Statuses" Value="ALL" />
-                    <asp:ListItem Text="Pending" Value="P" />
-                    <asp:ListItem Text="Closed" Value="C" />
-                </asp:DropDownList>
-            </div>
-
-            <asp:Button ID="btnSearch" runat="server"
-                Text="Search" CssClass="btn-dashboard btn-search"
-                OnClick="btnSearch_Click" />
-
-            <asp:Button ID="btnReset" runat="server"
-                Text="Reset" CssClass="btn-dashboard btn-reset"
-                OnClick="btnReset_Click" CausesValidation="false" />
-
-        </div>
-
-        <div class="table-responsive">
-            <asp:GridView ID="gvGrievances" runat="server"
-                AutoGenerateColumns="false"
-                CssClass="dashboard-grid"
-                GridLines="None"
-                AllowPaging="true"
-                PageSize="10"
-                EmptyDataText="No grievances found."
-                OnPageIndexChanging="gvGrievances_PageIndexChanging"
-                OnRowCommand="gvGrievances_RowCommand"
-                OnRowDataBound="gvGrievances_RowDataBound">
-
-                <Columns>
-                    <asp:BoundField DataField="PGC_No" HeaderText="Grievance No." />
-                    <asp:BoundField DataField="PGC_Date" HeaderText="Date"
-                        DataFormatString="{0:dd-MMM-yyyy}" />
-                    <asp:BoundField DataField="PGC_Name" HeaderText="Applicant" />
-                    <asp:BoundField DataField="Taluk_name_eng" HeaderText="Taluka" />
-                    <asp:BoundField DataField="Panchayat_Name_eng" HeaderText="Gram Panchayat" />
-                    <asp:BoundField DataField="Village_Name_eng" HeaderText="Village" />
-                    <asp:BoundField DataField="Scheme_Name" HeaderText="Scheme" />
-                    <asp:BoundField DataField="Issue_Name" HeaderText="Issue" />
-                    <asp:BoundField DataField="Priority_Name" HeaderText="Priority" />
-
-                    <asp:TemplateField HeaderText="Status">
-                        <ItemTemplate>
-                            <asp:Label ID="lblStatus" runat="server"
-                                Text='<%# Eval("PGC_status") %>' />
-                        </ItemTemplate>
-                    </asp:TemplateField>
-
-                    <asp:TemplateField HeaderText="Action">
-                        <ItemTemplate>
-                            <asp:LinkButton ID="lnkView" runat="server"
-                                Text="View" CssClass="btn-view"
-                                CommandName="ViewGrievance"
-                                CommandArgument='<%# Eval("PGC_No") %>'
-                                CausesValidation="false" />
-                        </ItemTemplate>
-                    </asp:TemplateField>
-                </Columns>
-
-            </asp:GridView>
-        </div>
-    </div>
-
 </div>
 
 </asp:Content>
