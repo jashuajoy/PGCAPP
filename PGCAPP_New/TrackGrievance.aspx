@@ -227,7 +227,7 @@
                                     <section class="tracking-section">
                                         <h3 class="tracking-section-heading">Grievance Overview</h3>
                                         <div class="tracking-details-responsive">
-                                             <asp:DetailsView ID="DetailsView1" CssClass="tracking-details-view" runat="server" Height="50px" AutoGenerateRows="False" DataKeyNames="PGC NO" DataSourceID="SqlDataSource1" CellPadding="4" ForeColor="#333333" GridLines="None" >
+                                             <asp:DetailsView ID="DetailsView1" CssClass="tracking-details-view" runat="server" AutoGenerateRows="False" DataKeyNames="PGC NO" DataSourceID="SqlDataSource1" CellPadding="4" ForeColor="#333333" GridLines="None" >
                                                  <AlternatingRowStyle BackColor="White" />
                                                  <CommandRowStyle BackColor="#D1DDF1" Font-Bold="True" />
                                                  <EditRowStyle BackColor="#2461BF" />
