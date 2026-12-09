@@ -70,6 +70,11 @@ namespace PGCAPP_New.PGCOfficers {
         /// phDeptWiseReport control.
         /// </summary>
         protected global::System.Web.UI.WebControls.PlaceHolder phDeptWiseReport;
+
+        /// <summary>
+        /// phPdoOverdueReport control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.PlaceHolder phPdoOverdueReport;
         
         /// <summary>
         /// ContentPlaceHolder1 control.
