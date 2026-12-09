@@ -27,7 +27,9 @@ BEGIN
         @Sql NVARCHAR(MAX),
         @CategoryCode SMALLINT,
         @CategoryName NVARCHAR(256),
-        @ColumnPrefix NVARCHAR(256);
+        @ColumnPrefix NVARCHAR(256),
+        @NormalizedCategoryName NVARCHAR(256),
+        @InvalidCharPosition INT;
 
     SET @Sql =
         N'SELECT
@@ -54,25 +56,52 @@ BEGIN
 
     WHILE @@FETCH_STATUS = 0
     BEGIN
-        -- Match the stable field names expected by AbsReport.aspx.cs.
-        -- Category_mast stores display names such as 'DC Office'; the report
-        -- contract uses the compact alias 'DCOffice'.
-        SET @ColumnPrefix =
-            REPLACE(
-                REPLACE(
-                    REPLACE(
-                        REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N''),
-                        NCHAR(9), N''
-                    ),
-                    NCHAR(10), N''
-                ),
-                NCHAR(13), N''
+        -- Normalize the editable category label to letters and digits only.
+        -- This handles spaces, periods, hyphens, slashes, commas, tabs and
+        -- non-breaking/other whitespace without depending on exact display text.
+        SET @NormalizedCategoryName = UPPER(LTRIM(RTRIM(@CategoryName)));
+
+        SET @InvalidCharPosition = PATINDEX(
+            N'%[^A-Z0-9]%',
+            @NormalizedCategoryName COLLATE Latin1_General_BIN
+        );
+
+        WHILE @InvalidCharPosition > 0
+        BEGIN
+            SET @NormalizedCategoryName = STUFF(
+                @NormalizedCategoryName,
+                @InvalidCharPosition,
+                1,
+                N''
             );
 
-        -- Keep the legacy report field spelling used by AbsReport_DataSet.xsd
-        -- and AbsReport.rdlc, while accepting either category-master spelling.
-        IF UPPER(@ColumnPrefix) IN (N'DCPRIORITY', N'DCPRIORTY')
+            SET @InvalidCharPosition = PATINDEX(
+                N'%[^A-Z0-9]%',
+                @NormalizedCategoryName COLLATE Latin1_General_BIN
+            );
+        END;
+
+        -- Translate normalized category names to the fixed report field names.
+        -- DCPriorty is intentionally retained for compatibility with the
+        -- existing typed DataSet and RDLC definitions in this application.
+        SET @ColumnPrefix = REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N'');
+
+        IF @NormalizedCategoryName = N'GOVERNMENT'
+            SET @ColumnPrefix = N'Government';
+        ELSE IF @NormalizedCategoryName = N'DCOFFICE'
+            SET @ColumnPrefix = N'DCOffice';
+        ELSE IF @NormalizedCategoryName LIKE N'DCPRIOR%'
             SET @ColumnPrefix = N'DCPriorty';
+        ELSE IF @NormalizedCategoryName = N'JANASPANDANA'
+            SET @ColumnPrefix = N'Janaspandana';
+        ELSE IF @NormalizedCategoryName = N'PGC'
+            SET @ColumnPrefix = N'PGC';
+        ELSE IF @NormalizedCategoryName = N'PHONEINPROGRAMME'
+            SET @ColumnPrefix = N'PhoneinProgramme';
+        ELSE IF @NormalizedCategoryName = N'NEWSPAPER'
+            SET @ColumnPrefix = N'NewsPaper';
+        ELSE IF @NormalizedCategoryName = N'BYPUBLIC'
+            SET @ColumnPrefix = N'ByPublic';
 
         SET @Sql = @Sql +
             N',
@@ -119,6 +148,53 @@ BEGIN
         );
         RETURN;
     END;
+
+    /*
+       Keep the result schema stable even if one expected category has not
+       been configured in Category_mast. A missing category has no category
+       code to aggregate, so its three report measures are returned as zero.
+    */
+    DECLARE @RequiredAliases TABLE
+    (
+        AliasName SYSNAME NOT NULL PRIMARY KEY
+    );
+
+    INSERT INTO @RequiredAliases (AliasName)
+    VALUES
+        (N'GovernmentTotal'), (N'GovernmentSolved'), (N'GovernmentPendency'),
+        (N'DCOfficeTotal'), (N'DCOfficeSolved'), (N'DCOfficePendency'),
+        (N'DCPriortyTotal'), (N'DCPriortySolved'), (N'DCPriortyPendency'),
+        (N'JanaspandanaTotal'), (N'JanaspandanaSolved'), (N'JanaspandanaPendency'),
+        (N'PGCTotal'), (N'PGCSolved'), (N'PGCPendency'),
+        (N'PhoneinProgrammeTotal'), (N'PhoneinProgrammeSolved'), (N'PhoneinProgrammePendency'),
+        (N'NewsPaperTotal'), (N'NewsPaperSolved'), (N'NewsPaperPendency'),
+        (N'ByPublicTotal'), (N'ByPublicSolved'), (N'ByPublicPendency');
+
+    DECLARE @RequiredAlias SYSNAME;
+
+    DECLARE RequiredAliasCursor CURSOR LOCAL FAST_FORWARD
+    FOR
+        SELECT AliasName
+        FROM @RequiredAliases
+        ORDER BY AliasName;
+
+    OPEN RequiredAliasCursor;
+
+    FETCH NEXT FROM RequiredAliasCursor INTO @RequiredAlias;
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        IF CHARINDEX(QUOTENAME(@RequiredAlias), @Sql) = 0
+        BEGIN
+            SET @Sql = @Sql +
+                N', CAST(0 AS BIGINT) AS ' + QUOTENAME(@RequiredAlias);
+        END;
+
+        FETCH NEXT FROM RequiredAliasCursor INTO @RequiredAlias;
+    END;
+
+    CLOSE RequiredAliasCursor;
+    DEALLOCATE RequiredAliasCursor;
 
     SET @Sql = @Sql +
         N',
