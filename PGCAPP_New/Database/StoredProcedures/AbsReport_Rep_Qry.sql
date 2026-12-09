@@ -26,7 +26,8 @@ BEGIN
     DECLARE
         @Sql NVARCHAR(MAX),
         @CategoryCode SMALLINT,
-        @CategoryName NVARCHAR(256);
+        @CategoryName NVARCHAR(256),
+        @ColumnPrefix NVARCHAR(256);
 
     SET @Sql =
         N'SELECT
@@ -53,6 +54,26 @@ BEGIN
 
     WHILE @@FETCH_STATUS = 0
     BEGIN
+        -- Match the stable field names expected by AbsReport.aspx.cs.
+        -- Category_mast stores display names such as 'DC Office'; the report
+        -- contract uses the compact alias 'DCOffice'.
+        SET @ColumnPrefix =
+            REPLACE(
+                REPLACE(
+                    REPLACE(
+                        REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N''),
+                        NCHAR(9), N''
+                    ),
+                    NCHAR(10), N''
+                ),
+                NCHAR(13), N''
+            );
+
+        -- Keep the legacy report field spelling used by AbsReport_DataSet.xsd
+        -- and AbsReport.rdlc, while accepting either category-master spelling.
+        IF UPPER(@ColumnPrefix) IN (N'DCPRIORITY', N'DCPRIORTY')
+            SET @ColumnPrefix = N'DCPriorty';
+
         SET @Sql = @Sql +
             N',
               SUM(CASE
@@ -60,7 +81,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' AND a.pgc_status = ''C'' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Solved') +
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Solved') +
 
             N',
               SUM(CASE
@@ -68,7 +89,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' AND a.pgc_status = ''P'' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Pendency') +
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Pendency') +
 
             N',
               SUM(CASE
@@ -76,7 +97,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Total');
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Total');
 
         FETCH NEXT FROM CategoryCursor
             INTO @CategoryCode, @CategoryName;
