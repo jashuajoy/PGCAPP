@@ -14,7 +14,6 @@ namespace PGCAPP_New.PGCReports
         private const string OfficeLevelOffice = "OFFICE";
         private const string OfficeLevelTalukPanchayat = "TP";
         private const string OfficeLevelZillaPanchayat = "ZP";
-        private const string OfficeLevelOther = "OTHER";
         private const string OfficeLevelUnclassified = "UNCLASSIFIED";
 
         private void AssignCSRFToken()
@@ -211,6 +210,7 @@ namespace PGCAPP_New.PGCReports
             Label16.Visible = showDepartmentSelector;
             DDL_Department.Visible = showDepartmentSelector;
             RequiredFieldValidator6.Visible = showDepartmentSelector;
+            RequiredFieldValidator6.Enabled = showDepartmentSelector;
             RequiredFieldValidator6_ValidatorCalloutExtender.Visible = showDepartmentSelector;
 
             Cmd_Show.Enabled = officeLevel != OfficeLevelTalukPanchayat &&
