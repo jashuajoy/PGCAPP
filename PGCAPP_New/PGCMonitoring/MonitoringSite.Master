@@ -95,6 +95,11 @@
                         Department Wise Reports
                     </a>
 
+                    <a href="../PGCMonitoring/OfficeWise_Rep.aspx"
+                       class="monitor-nav-link">
+                        Office Wise Reports
+                    </a>
+
                     <asp:HyperLink ID="lnkChangePassword"
                                    runat="server"
                                    NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
