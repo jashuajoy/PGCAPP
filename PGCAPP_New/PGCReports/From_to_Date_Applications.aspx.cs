@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -92,13 +93,16 @@ namespace PGCAPP_New.PGCReports
                 Session.LCID = 2057;
                 fdate.Attributes.Add("readonly", "readonly");
                 //fdate.ReadOnly = true;
-                fdate_CalendarExtender.EndDate = DateTime.Now;
-                fdate.Text = DateTime.Now.ToString().Substring(0, 10);
+                DateTime today = DateTime.Today;
+                string todayText = today.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
+
+                fdate.Attributes.Add("readonly", "readonly");
+                fdate_CalendarExtender.EndDate = today;
+                fdate.Text = todayText;
 
                 tdate.Attributes.Add("readonly", "readonly");
-                //tdate.ReadOnly = true;
-                tdate_CalendarExtender.EndDate = DateTime.Now;
-                tdate.Text = DateTime.Now.ToString().Substring(0, 10);
+                tdate_CalendarExtender.EndDate = today;
+                tdate.Text = todayText;
                 GridView1.DataSourceID = "";
                 GridView1.DataBind();
                 AssignCSRFToken();
@@ -121,13 +125,31 @@ namespace PGCAPP_New.PGCReports
 
         protected void Cmd_Show_Click(object sender, EventArgs e)
         {
-            if (!( CheckSpecialChars.checkDate(fdate.Text) && CheckSpecialChars.checkDate(tdate.Text)))
+            string[] acceptedDateFormats =
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Check From Date and To Date ....')", true);
+                "dd/MM/yyyy", "d/MM/yyyy", "dd/M/yyyy", "d/M/yyyy",
+                "dd-MM-yyyy", "d-MM-yyyy", "dd-M-yyyy", "d-M-yyyy"
+            };
+
+            DateTime dt1;
+            DateTime dt2;
+
+            if (!DateTime.TryParseExact(
+                    fdate.Text.Trim(),
+                    acceptedDateFormats,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out dt1) ||
+                !DateTime.TryParseExact(
+                    tdate.Text.Trim(),
+                    acceptedDateFormats,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out dt2))
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Enter valid dates in dd/MM/yyyy format.')", true);
                 return;
             }
-            DateTime dt1 = DateTime.Parse(fdate.Text);
-            DateTime dt2 = DateTime.Parse(tdate.Text);
             if(dt1>dt2)
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Check From Date and To Date Value ....')", true);
