@@ -21,18 +21,33 @@ namespace PGCAPP_New.PGCReports
 
         private bool IsPdoUser()
         {
-            return Session["Utype"] != null &&
-                   string.Equals(
-                       Convert.ToString(Session["Utype"]),
-                       "2",
-                       StringComparison.Ordinal);
+            return string.Equals(
+                Convert.ToString(Session["Utype"]),
+                "2",
+                StringComparison.Ordinal);
         }
 
         private bool HasValidAuthenticatedSession()
         {
-            return Session["loginid"] != null &&
-                   Session["AuthToken"] != null &&
-                   Request.Cookies["AuthToken"] != null &&
+            if (Session["loginid"] == null ||
+                Session["isAuthenticated"] == null ||
+                Session["AuthToken"] == null ||
+                Request.Cookies["AuthToken"] == null)
+            {
+                return false;
+            }
+
+            bool authenticated;
+            try
+            {
+                authenticated = Convert.ToBoolean(Session["isAuthenticated"]);
+            }
+            catch
+            {
+                return false;
+            }
+
+            return authenticated &&
                    string.Equals(
                        Convert.ToString(Session["AuthToken"]),
                        Request.Cookies["AuthToken"].Value,
@@ -44,7 +59,9 @@ namespace PGCAPP_New.PGCReports
             string sessionHost = Convert.ToString(Session["ParentURL"]).Trim();
             if (string.IsNullOrWhiteSpace(sessionHost) || Request.Url == null ||
                 !string.Equals(sessionHost, Request.Url.Host, StringComparison.OrdinalIgnoreCase))
+            {
                 return false;
+            }
 
             string configuredHosts =
                 System.Configuration.ConfigurationManager.AppSettings["ParentURL"];
@@ -64,25 +81,46 @@ namespace PGCAPP_New.PGCReports
             return false;
         }
 
-        private void RedirectUnauthorizedUser()
+        private bool TryGetOfficeScope(
+            out string stateCode,
+            out string districtCode,
+            out short departmentCode,
+            out short officeCode,
+            out string talukCode)
         {
-            string mainPage = Convert.ToString(Session["MainPage"]);
-            if (string.IsNullOrWhiteSpace(mainPage))
-                mainPage = "~/Login.aspx";
+            stateCode = Convert.ToString(Session["Statecode"]).Trim();
+            districtCode = Convert.ToString(Session["Distcode"]).Trim();
+            talukCode = Convert.ToString(Session["Talukcode"]).Trim();
+            departmentCode = 0;
+            officeCode = 0;
 
-            Response.Redirect(mainPage, false);
-            Context.ApplicationInstance.CompleteRequest();
+            int stateNumber;
+            int districtNumber;
+            short parsedDepartment;
+            short parsedOffice;
+
+            if (!int.TryParse(stateCode, out stateNumber) || stateNumber <= 0 ||
+                !int.TryParse(districtCode, out districtNumber) || districtNumber <= 0 ||
+                !short.TryParse(Convert.ToString(Session["Deptcode"]).Trim(), out parsedDepartment) ||
+                parsedDepartment <= 0 ||
+                !short.TryParse(Convert.ToString(Session["Offcode"]).Trim(), out parsedOffice) ||
+                parsedOffice <= 0)
+            {
+                return false;
+            }
+
+            if (talukCode != "0" &&
+                (talukCode.Length != 7 || !int.TryParse(talukCode, out stateNumber)))
+            {
+                return false;
+            }
+
+            departmentCode = parsedDepartment;
+            officeCode = parsedOffice;
+            return true;
         }
 
-        private void RedirectToSessionExpiry()
-        {
-            Session.Clear();
-            Session.Abandon();
-            Response.Redirect("~/sessionexpires.aspx", false);
-            Context.ApplicationInstance.CompleteRequest();
-        }
-
-        private bool EnsurePdoAccess()
+        private bool EnsurePdoOfficeAccess()
         {
             if (!HasValidAuthenticatedSession())
             {
@@ -96,105 +134,240 @@ namespace PGCAPP_New.PGCReports
                 return false;
             }
 
+            if (!ValidateParentUrl())
+            {
+                RedirectToSessionExpiry();
+                return false;
+            }
+
+            string stateCode;
+            string districtCode;
+            string talukCode;
+            short departmentCode;
+            short officeCode;
+
+            if (!TryGetOfficeScope(
+                out stateCode, out districtCode,
+                out departmentCode, out officeCode, out talukCode))
+            {
+                RedirectUnauthorizedUser();
+                return false;
+            }
+
             return true;
         }
 
-        protected void Page_Load(object sender, EventArgs e)
+        private void RedirectUnauthorizedUser()
         {
-            if (!EnsurePdoAccess())
-                return;
-
-            if (Session["Statecode"] == null ||
-                Session["Distcode"] == null ||
-                !ValidateParentUrl())
+            string mainPage = Convert.ToString(Session["MainPage"]);
+            if (string.IsNullOrWhiteSpace(mainPage))
             {
-                RedirectToSessionExpiry();
-                return;
+                mainPage = IsPdoUser() ? "~/PGCOfficers/OfficerMainPage.aspx" : "~/Login.aspx";
             }
 
-            if (!IsPostBack)
+            Response.Redirect(mainPage, false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+        private void RedirectToSessionExpiry()
+        {
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("~/sessionexpires.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+        private void ShowAlert(string message, string key)
+        {
+            string safeMessage = message.Replace("\\", "\\\\")
+                .Replace("'", "\\'").Replace("\r", " ").Replace("\n", " ");
+            ScriptManager.RegisterStartupScript(
+                this, GetType(), key, "alert('" + safeMessage + "');", true);
+        }
+
+        private string GetReportScopeKey()
+        {
+            string stateCode;
+            string districtCode;
+            string talukCode;
+            short departmentCode;
+            short officeCode;
+
+            if (!TryGetOfficeScope(
+                out stateCode, out districtCode,
+                out departmentCode, out officeCode, out talukCode))
             {
-                Session.LCID = 2057;
-
-                DDL_State.DataSourceID = "SqlDataSource1";
-                DDL_State.DataBind();
-                DDL_State.SelectedValue = Convert.ToString(Session["Statecode"]);
-                DDL_State.Enabled = false;
-
-                DDL_District.DataSourceID = "SqlDataSource2";
-                DDL_District.DataBind();
-                DDL_District.SelectedValue = Convert.ToString(Session["Distcode"]);
-                DDL_District.Enabled = false;
-
-                ClearReportReadyState();
-                GridView1.DataSourceID = "";
-                GridView1.DataBind();
-                AssignCSRFToken();
+                return "";
             }
-            else
-            {
-                Cmd_Excel.Enabled = IsReportReady();
-                AssignCSRFToken();
-            }
+
+            return stateCode + "|" + districtCode + "|" +
+                   departmentCode + "|" + officeCode + "|" + talukCode;
         }
 
         private bool IsReportReady()
         {
-            return ViewState["PdoOverdueReportReady"] != null &&
-                   Convert.ToBoolean(ViewState["PdoOverdueReportReady"]);
+            return ViewState["PdoOverdueOfficeReportReady"] != null &&
+                   Convert.ToBoolean(ViewState["PdoOverdueOfficeReportReady"]);
+        }
+
+        private bool IsReportScopeUnchanged()
+        {
+            string savedKey = Convert.ToString(ViewState["PdoOverdueOfficeScopeKey"]);
+            return !string.IsNullOrEmpty(savedKey) &&
+                   string.Equals(savedKey, GetReportScopeKey(), StringComparison.Ordinal);
         }
 
         private void SetReportReadyState()
         {
-            ViewState["PdoOverdueReportReady"] = true;
+            ViewState["PdoOverdueOfficeReportReady"] = true;
+            ViewState["PdoOverdueOfficeScopeKey"] = GetReportScopeKey();
             Cmd_Excel.Enabled = true;
         }
 
         private void ClearReportReadyState()
         {
-            ViewState["PdoOverdueReportReady"] = false;
+            ViewState["PdoOverdueOfficeReportReady"] = false;
+            ViewState["PdoOverdueOfficeScopeKey"] = "";
             Cmd_Excel.Enabled = false;
+        }
+
+        private void ClearReportGrid()
+        {
+            GridView1.DataSourceID = "";
+            GridView1.DataSource = null;
+            GridView1.DataBind();
+        }
+
+        private void SelectBoundValue(DropDownList list, string value)
+        {
+            if (list.Items.FindByValue(value) == null)
+                throw new InvalidOperationException(
+                    "The authenticated location is not present in the report display list.");
+
+            list.SelectedValue = value;
+        }
+
+        private string GetSessionDisplayValue(string nameKey, string codeKey, string label)
+        {
+            string displayValue = Convert.ToString(Session[nameKey]).Trim();
+            if (!string.IsNullOrWhiteSpace(displayValue))
+                return displayValue;
+
+            return label + " (" + Convert.ToString(Session[codeKey]).Trim() + ")";
+        }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!EnsurePdoOfficeAccess())
+                return;
+
+            string stateCode;
+            string districtCode;
+            string talukCode;
+            short departmentCode;
+            short officeCode;
+            TryGetOfficeScope(
+                out stateCode, out districtCode,
+                out departmentCode, out officeCode, out talukCode);
+
+            lblReportScope.Text =
+                "Report and Excel export are limited to the department and office assigned to this PDO login.";
+
+            txtDepartment.Text = GetSessionDisplayValue("Deptname", "Deptcode", "Department");
+            txtOffice.Text = GetSessionDisplayValue("Officename", "Offcode", "Office");
+
+            if (!IsPostBack)
+            {
+                Session.LCID = 2057;
+
+                try
+                {
+                    DDL_State.DataBind();
+                    SelectBoundValue(DDL_State, stateCode);
+                    DDL_State.Enabled = false;
+
+                    DDL_District.DataBind();
+                    SelectBoundValue(DDL_District, districtCode);
+                    DDL_District.Enabled = false;
+
+                    ClearReportReadyState();
+                    ClearReportGrid();
+                }
+                catch (Exception ex)
+                {
+                    LogAndRedirectError(ex);
+                    return;
+                }
+            }
+            else
+            {
+                Cmd_Excel.Enabled = IsReportReady() && IsReportScopeUnchanged();
+            }
+
+            AssignCSRFToken();
+        }
+
+        protected void SqlDataSource5_Selecting(object sender, SqlDataSourceSelectingEventArgs e)
+        {
+            if (!EnsurePdoOfficeAccess())
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            string stateCode;
+            string districtCode;
+            string talukCode;
+            short departmentCode;
+            short officeCode;
+
+            if (!TryGetOfficeScope(
+                out stateCode, out districtCode,
+                out departmentCode, out officeCode, out talukCode))
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            e.Command.Parameters["@Scode"].Value = stateCode;
+            e.Command.Parameters["@Dcode"].Value = districtCode;
+            e.Command.Parameters["@Deptcode"].Value = departmentCode;
+            e.Command.Parameters["@OffCode"].Value = officeCode;
+            e.Command.Parameters["@Talukcode"].Value = talukCode;
+        }
+
+        private void BindReport()
+        {
+            GridView1.DataSourceID = "SqlDataSource5";
+            GridView1.DataBind();
         }
 
         protected void Cmd_Show_Click(object sender, EventArgs e)
         {
-            if (!EnsurePdoAccess())
+            if (!EnsurePdoOfficeAccess())
                 return;
 
-            if (DDL_District.SelectedValue == "0" || DDL_State.SelectedValue == "0")
-            {
-                ScriptManager.RegisterStartupScript(
-                    this, GetType(), "pdoOverdueMissingLocation",
-                    "alert('State and district could not be identified for this login.');", true);
-                return;
-            }
+            ClearReportReadyState();
 
             try
             {
-                ClearReportReadyState();
-                GridView1.DataSourceID = "SqlDataSource5";
-                GridView1.DataBind();
+                BindReport();
 
                 if (GridView1.Rows.Count > 0)
+                {
                     SetReportReadyState();
+                }
                 else
                 {
-                    ClearReportReadyState();
-                    ScriptManager.RegisterStartupScript(
-                        this, GetType(), "pdoOverdueNoData",
-                        "alert('No overdue applications were found.');", true);
+                    ShowAlert(
+                        "No overdue grievances were found for your assigned office.",
+                        "pdoOverdueOfficeNoData");
                 }
             }
             catch (Exception ex)
             {
                 ClearReportReadyState();
-                MyErrors err1 = new MyErrors();
-                string details = "USER NAME: " + Convert.ToString(Session["loginid"]) +
-                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
-                    " EXCEPTION DESCRIPTION: " + ex;
-                Session["ErrNo"] = err1.Err_Insert(details);
-                Response.Redirect("~/ErrorPage.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
+                LogAndRedirectError(ex);
             }
         }
 
@@ -205,35 +378,37 @@ namespace PGCAPP_New.PGCReports
 
         protected void Cmd_Excel_Click(object sender, EventArgs e)
         {
-            if (!EnsurePdoAccess())
+            if (!EnsurePdoOfficeAccess())
                 return;
 
-            if (!IsReportReady())
+            if (!IsReportReady() || !IsReportScopeUnchanged())
             {
-                Cmd_Excel.Enabled = false;
-                ScriptManager.RegisterStartupScript(
-                    this, GetType(), "pdoOverdueExportNotReady",
-                    "alert('Select Show report and wait for the results before exporting.');", true);
+                ClearReportReadyState();
+                ShowAlert(
+                    "Run the report again before exporting. The authorized office scope has changed or the report is no longer ready.",
+                    "pdoOverdueOfficeExportNotReady");
                 return;
             }
 
             try
             {
-                // Re-query on export so the workbook reflects the current district filter.
-                GridView1.DataSourceID = "SqlDataSource5";
-                GridView1.DataBind();
+                // Re-query with the authenticated session scope before creating the workbook.
+                BindReport();
 
                 if (GridView1.Rows.Count == 0)
                 {
                     ClearReportReadyState();
-                    ScriptManager.RegisterStartupScript(
-                        this, GetType(), "pdoOverdueExportNoData",
-                        "alert('There are no overdue records to export.');", true);
+                    ShowAlert(
+                        "There are no overdue grievances to export for your assigned office.",
+                        "pdoOverdueOfficeExportNoData");
                     return;
                 }
 
                 Response.Clear();
-                Response.AddHeader("content-disposition", "attachment;filename=Overdue.xls");
+                Response.Buffer = true;
+                Response.AddHeader(
+                    "content-disposition",
+                    "attachment;filename=Overdue_Office_Grievances.xls");
                 Response.Charset = "";
                 Response.ContentType = "application/vnd.ms-excel";
                 Response.ContentEncoding = Encoding.Unicode;
@@ -246,19 +421,13 @@ namespace PGCAPP_New.PGCReports
                     Response.Write(writer.ToString());
                 }
 
-                HttpContext.Current.Response.Flush();
-                HttpContext.Current.Response.SuppressContent = true;
-                HttpContext.Current.ApplicationInstance.CompleteRequest();
+                Response.Flush();
+                Response.SuppressContent = true;
+                Context.ApplicationInstance.CompleteRequest();
             }
             catch (Exception ex)
             {
-                MyErrors err1 = new MyErrors();
-                string details = "USER NAME: " + Convert.ToString(Session["loginid"]) +
-                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
-                    " EXCEPTION DESCRIPTION: " + ex;
-                Session["ErrNo"] = err1.Err_Insert(details);
-                Response.Redirect("~/ErrorPage.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
+                LogAndRedirectError(ex);
             }
         }
 
@@ -266,10 +435,24 @@ namespace PGCAPP_New.PGCReports
         {
             if (e.Row.RowType != DataControlRowType.Header &&
                 e.Row.RowType != DataControlRowType.DataRow)
+            {
                 return;
+            }
 
             for (int i = 0; i < e.Row.Cells.Count; i++)
                 e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
+        }
+
+        private void LogAndRedirectError(Exception ex)
+        {
+            MyErrors err1 = new MyErrors();
+            string details = "USER NAME: " + Convert.ToString(Session["loginid"]) +
+                " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
+                " EXCEPTION DESCRIPTION: " + ex;
+            Session["ErrNo"] = err1.Err_Insert(details);
+
+            Response.Redirect("~/ErrorPage.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
     }
 }
