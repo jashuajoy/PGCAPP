@@ -217,25 +217,15 @@ namespace PGCAPP_New.PGCReports
 
         private DataTable GetAbstractReportData()
         {
-            // Retain the existing preparation procedure and its execution order.
-            using (SqlConnection con = new SqlConnection(
-                System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("AbsReport_Qry", con))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-                AddReportParameters(cmd);
-                AddOfficeScopeParameters(cmd);
-
-                con.Open();
-                cmd.ExecuteNonQuery();
-            }
-
+            // Generate the report directly from pgc_Details.
+            // No shared intermediate table or preparation procedure is required.
             using (SqlConnection con = new SqlConnection(
                 System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
             using (SqlCommand cmd = new SqlCommand("AbsReport_Rep_Qry", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 AddReportParameters(cmd);
+                AddOfficeScopeParameters(cmd);
 
                 DataSet ds = new DataSet();
 
@@ -340,7 +330,7 @@ namespace PGCAPP_New.PGCReports
             if (gvSourceSummary.FooterRow != null)
             {
                 gvSourceSummary.FooterRow.CssClass = "footer-row";
-                gvSourceSummary.FooterRow.Cells[0].Text = "District Total";
+                gvSourceSummary.FooterRow.Cells[0].Text = "Office Total";
                 gvSourceSummary.FooterRow.Cells[1].Text = totalReceived.ToString("N0");
                 gvSourceSummary.FooterRow.Cells[2].Text = totalDisposed.ToString("N0");
                 gvSourceSummary.FooterRow.Cells[3].Text = totalPending.ToString("N0");
@@ -401,7 +391,7 @@ namespace PGCAPP_New.PGCReports
                 GridViewRow footer = gvOfficeDetails.FooterRow;
                 footer.CssClass = "footer-row";
                 footer.Cells[0].Text = string.Empty;
-                footer.Cells[1].Text = "District Total";
+                footer.Cells[1].Text = "Office Total";
 
                 int cellIndex = 2;
 
