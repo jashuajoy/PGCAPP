@@ -62,6 +62,7 @@ namespace PGCAPP_New.PGCOfficers
 
             string userType = Convert.ToString(Session["Utype"]);
             phDeptWiseReport.Visible = userType == "7" || userType == "8";
+            phPdoOverdueReport.Visible = userType == "2";
 
             if (IsPostBack == false)
             {

@@ -27,6 +27,9 @@ namespace PGCAPP_New.PGCMonitoring
         private const string OfficeWiseReportPage =
             "~/PGCMonitoring/OfficeWise_Rep.aspx";
 
+        private const string OverdueReportPage =
+            "~/PGCMonitoring/Overdue_Rep.aspx";
+
         private const string ChangePasswordPage =
             "~/PGCStateAdm/Password_Change.aspx";
 
@@ -278,6 +281,16 @@ namespace PGCAPP_New.PGCMonitoring
             if (string.Equals(
                     currentPage,
                     OfficeWiseReportPage,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // Both TP and ZP monitoring officers can open the overdue report.
+            // The page and stored procedure independently enforce geographic scope.
+            if (string.Equals(
+                    currentPage,
+                    OverdueReportPage,
                     StringComparison.OrdinalIgnoreCase))
             {
                 return true;
