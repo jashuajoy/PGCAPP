@@ -212,7 +212,6 @@ namespace PGCAPP_New.PGCReports
             DDL_Department.Visible = showDepartmentSelector;
             RequiredFieldValidator6.Visible = showDepartmentSelector;
             RequiredFieldValidator6.Enabled = showDepartmentSelector;
-            RequiredFieldValidator6_ValidatorCalloutExtender.Visible = showDepartmentSelector;
 
             Cmd_Show.Enabled = officeLevel != OfficeLevelTalukPanchayat &&
                                officeLevel != OfficeLevelZillaPanchayat &&
