@@ -104,6 +104,12 @@ namespace PGCAPP_New.PGCReports
                 SelectBoundValue(DDL_District, Convert.ToString(Session["Distcode"]));
                 DDL_District.Enabled = false;
 
+                DDL_Category.DataSourceID = "SqlDataSource3";
+                DDL_Category.DataBind();
+
+                DDL_Year.DataSourceID = "SqlDataSource6";
+                DDL_Year.DataBind();
+
                 if (pnlDepartment.Visible)
                 {
                     DDL_Department.DataSourceID = "SqlDataSource5";
