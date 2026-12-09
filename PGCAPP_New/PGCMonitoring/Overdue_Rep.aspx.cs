@@ -43,6 +43,11 @@ namespace PGCAPP_New.PGCMonitoring
                 return;
             }
 
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+            Label2.Text = "State / \u0CB0\u0CBE\u0C9C\u0CCD\u0CAF";
+            Label3.Text = "District / \u0C9C\u0CBF\u0CB2\u0CCD\u0CB2\u0CC6";
+
             lblReportScope.Text = userType == TpUserType
                 ? "TP monitoring: overdue records are limited to your assigned taluk."
                 : "ZP monitoring: overdue records cover the authenticated district across all operational taluks.";
@@ -317,7 +322,7 @@ namespace PGCAPP_New.PGCMonitoring
                 return;
             }
 
-            if (!IsReportReady())
+            if (!IsReportReady() || !IsReportScopeUnchanged())
             {
                 Cmd_Excel.Enabled = false;
                 ShowAlert(
@@ -326,19 +331,8 @@ namespace PGCAPP_New.PGCMonitoring
                 return;
             }
 
-            if (!IsReportScopeUnchanged())
-            {
-                ClearReportReadyState();
-                ClearReportGrid();
-                ShowAlert(
-                    "The authenticated report scope has changed. Select Show report again before exporting.",
-                    "overdueMonitoringExportScopeChanged");
-                return;
-            }
-
             try
             {
-                // Re-run the same session-scoped query immediately before export.
                 BindReport();
 
                 if (GridView1.Rows.Count == 0)
@@ -351,9 +345,7 @@ namespace PGCAPP_New.PGCMonitoring
                 }
 
                 Response.Clear();
-                Response.AddHeader(
-                    "content-disposition",
-                    "attachment;filename=Overdue_Monitoring.xls");
+                Response.AddHeader("content-disposition", "attachment;filename=Overdue.xls");
                 Response.Charset = "";
                 Response.ContentType = "application/vnd.ms-excel";
                 Response.ContentEncoding = Encoding.Unicode;
@@ -372,14 +364,12 @@ namespace PGCAPP_New.PGCMonitoring
             }
             catch (Exception ex)
             {
-                MyErrors errors = new MyErrors();
-                string details =
-                    "USER NAME: " + Convert.ToString(Session["loginid"]) +
-                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
-                    " EXCEPTION DESCRIPTION: " + ex;
-                Session["ErrNo"] = errors.Err_Insert(details);
-                Response.Redirect("~/ErrorPage.aspx", false);
-                Context.ApplicationInstance.CompleteRequest();
+                System.Diagnostics.Trace.TraceError(
+                    "Error exporting TP/ZP overdue report. User: {0}. Error: {1}",
+                    Convert.ToString(Session["loginid"]), ex);
+                ShowAlert(
+                    "The overdue report could not be exported. Please try again or contact the application administrator.",
+                    "overdueMonitoringExportError");
             }
         }
 
