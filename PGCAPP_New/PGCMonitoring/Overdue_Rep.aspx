@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="C#" MasterPageFile="~/PGCMonitoring/MonitoringSite.Master" AutoEventWireup="true" CodeBehind="Overdue_Rep.aspx.cs" Inherits="PGCAPP_New.PGCMonitoring.Overdue_Rep" %>
+<%@ Page Title="Overdue Grievance Details" Language="C#" MasterPageFile="~/PGCMonitoring/MonitoringSite.Master" AutoEventWireup="true" CodeBehind="Overdue_Rep.aspx.cs" Inherits="PGCAPP_New.PGCMonitoring.Overdue_Rep" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -54,108 +54,50 @@
             .overdue-buttons { width: 100%; }
             .overdue-buttons input { flex: 1 1 145px; }
         }
-        @media (max-width: 480px) {
-            .overdue-field { grid-column: span 12; }
-            .overdue-results-heading { align-items: flex-start; }
-        }
+        @media (max-width: 480px) { .overdue-field { grid-column: span 12; } .overdue-results-heading { align-items: flex-start; } }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
     <asp:ScriptManager ID="ScriptManager1" runat="server" ScriptMode="Release" />
-
     <asp:UpdateProgress ID="updProgress" AssociatedUpdatePanelID="UpdatePanel1" runat="server">
-        <ProgressTemplate>
-            <div class="overdue-progress-overlay">
-                <div class="overdue-progress-card">
-                    <img alt="" src="../Imgs/waiting.gif" />
-                    <span>Preparing overdue grievance details...</span>
-                </div>
-            </div>
-        </ProgressTemplate>
+        <ProgressTemplate><div class="overdue-progress-overlay"><div class="overdue-progress-card"><img alt="" src="../Imgs/waiting.gif" /><span>Preparing overdue grievance details...</span></div></div></ProgressTemplate>
     </asp:UpdateProgress>
-
     <asp:UpdatePanel ID="UpdatePanel1" runat="server">
         <ContentTemplate>
             <div class="container-fluid overdue-page">
                 <asp:Panel ID="Panel1" runat="server">
-                    <div class="overdue-heading">
-                        <div class="overdue-heading-mark" aria-hidden="true">&#9888;</div>
-                        <div>
-                            <div class="overdue-eyebrow">Application monitoring</div>
-                            <h1>Overdue Grievance Details</h1>
-                            <p>Review applications that have passed their prescribed time-bound period.</p>
-                        </div>
-                    </div>
-
+                    <div class="overdue-heading"><div class="overdue-heading-mark" aria-hidden="true">&#9888;</div><div><div class="overdue-eyebrow">Application monitoring</div><h1>Overdue Grievance Details</h1><p>Review applications that have passed their prescribed time-bound period.</p></div></div>
                     <section class="overdue-card overdue-filter-card" aria-labelledby="overdueFilterHeading">
-                        <div class="overdue-card-heading">
-                            <div>
-                                <h2 id="overdueFilterHeading">Authorized report scope</h2>
-                                <p>State and district are taken from your authenticated monitoring login.</p>
-                            </div>
-                        </div>
-
+                        <div class="overdue-card-heading"><div><h2 id="overdueFilterHeading">Authorized report scope</h2><p>State and district are taken from your authenticated monitoring login.</p></div></div>
                         <asp:HiddenField ID="hidCSRF" runat="server" />
                         <asp:Label ID="lblReportScope" runat="server" CssClass="overdue-scope-note" />
-
                         <div class="overdue-filter-grid">
                             <div class="overdue-field">
-                                <asp:Label ID="Label2" runat="server" CssClass="overdue-field-label"
-                                    AssociatedControlID="DDL_State" Text="State / ರಾಜ್ಯ" />
-                                <asp:DropDownList ID="DDL_State" CssClass="form-control" runat="server"
-                                    DataSourceID="SqlDataSource1" DataTextField="State_name_Eng"
-                                    DataValueField="State_code" Enabled="False" />
+                                <asp:Label ID="Label2" runat="server" CssClass="overdue-field-label" AssociatedControlID="DDL_State" Text="State /" />
+                                <asp:DropDownList ID="DDL_State" CssClass="form-control" runat="server" DataSourceID="SqlDataSource1" DataTextField="State_name_Eng" DataValueField="State_code" Enabled="False" />
                             </div>
                             <div class="overdue-field">
-                                <asp:Label ID="Label3" runat="server" CssClass="overdue-field-label"
-                                    AssociatedControlID="DDL_District" Text="District / ಜಿಲ್ಲೆ" />
-                                <asp:DropDownList ID="DDL_District" CssClass="form-control" runat="server"
-                                    DataSourceID="SqlDataSource2" DataTextField="district_name_Eng"
-                                    DataValueField="district_code" Enabled="False" />
+                                <asp:Label ID="Label3" runat="server" CssClass="overdue-field-label" AssociatedControlID="DDL_District" Text="District /" />
+                                <asp:DropDownList ID="DDL_District" CssClass="form-control" runat="server" DataSourceID="SqlDataSource2" DataTextField="district_name_Eng" DataValueField="district_code" Enabled="False" />
                             </div>
                         </div>
-
-                        <asp:SqlDataSource ID="SqlDataSource1" runat="server"
-                            ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                            SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure" />
-                        <asp:SqlDataSource ID="SqlDataSource2" runat="server"
-                            ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                            SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
-                            <SelectParameters>
-                                <asp:SessionParameter Name="Scode" SessionField="Statecode" Type="String" />
-                            </SelectParameters>
+                        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure" />
+                        <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
+                            <SelectParameters><asp:SessionParameter Name="Scode" SessionField="Statecode" Type="String" /></SelectParameters>
                         </asp:SqlDataSource>
-
                         <div class="overdue-filter-footer">
-                            <div class="overdue-filter-note">
-                                The monitoring role determines the geographic scope: TP is taluk-specific and ZP is district-wide.
-                            </div>
+                            <div class="overdue-filter-note">The monitoring role determines the geographic scope: TP is taluk-specific and ZP is district-wide.</div>
                             <div class="overdue-buttons">
-                                <asp:Button ID="Cmd_Show" CssClass="btn-overdue-primary" runat="server"
-                                    Text="Show report" OnClick="Cmd_Show_Click" />
-                                <asp:Button ID="Cmd_Excel" CssClass="btn-overdue-secondary" runat="server"
-                                    Text="Export to Excel" OnClick="Cmd_Excel_Click" />
+                                <asp:Button ID="Cmd_Show" CssClass="btn-overdue-primary" runat="server" Text="Show report" OnClick="Cmd_Show_Click" />
+                                <asp:Button ID="Cmd_Excel" CssClass="btn-overdue-secondary" runat="server" Text="Export to Excel" OnClick="Cmd_Excel_Click" />
                             </div>
                         </div>
                     </section>
-
                     <section class="overdue-card" aria-labelledby="overdueResultsHeading">
-                        <div class="overdue-results-heading">
-                            <div>
-                                <h2 id="overdueResultsHeading">Overdue applications</h2>
-                                <p>Records beyond their time-bound limit in your authorized geographic scope.</p>
-                            </div>
-                            <div class="overdue-results-hint">Scroll horizontally to view all columns.</div>
-                        </div>
-
+                        <div class="overdue-results-heading"><div><h2 id="overdueResultsHeading">Overdue applications</h2><p>Records beyond their time-bound limit in your authorized geographic scope.</p></div><div class="overdue-results-hint">Scroll horizontally to view all columns.</div></div>
                         <div class="overdue-table-wrap">
-                            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False"
-                                DataKeyNames="PGC NO" DataSourceID="SqlDataSource5"
-                                CssClass="overdue-grid" GridLines="None" CellPadding="0"
-                                UseAccessibleHeader="True" ShowHeaderWhenEmpty="True"
-                                OnRowDataBound="GridView1_RowDataBound"
-                                EmptyDataText="Select Show report to display overdue applications.">
+                            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataKeyNames="PGC NO" DataSourceID="SqlDataSource5" CssClass="overdue-grid" GridLines="None" CellPadding="0" UseAccessibleHeader="True" ShowHeaderWhenEmpty="True" OnRowDataBound="GridView1_RowDataBound" EmptyDataText="Select Show report to display overdue applications.">
                                 <Columns>
                                     <asp:BoundField DataField="PGC NO" HeaderText="PGC No" ReadOnly="True" />
                                     <asp:BoundField DataField="PGC Name" HeaderText="Applicant Name" />
@@ -167,11 +109,7 @@
                                     <asp:BoundField DataField="OverDue Days" HeaderText="Overdue Days" ReadOnly="True" />
                                 </Columns>
                             </asp:GridView>
-
-                            <asp:SqlDataSource ID="SqlDataSource5" runat="server"
-                                ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                                SelectCommand="dbo.OverDuePendency_Monitoring_Qry" SelectCommandType="StoredProcedure"
-                                OnSelecting="SqlDataSource5_Selecting">
+                            <asp:SqlDataSource ID="SqlDataSource5" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="dbo.OverDuePendency_Monitoring_Qry" SelectCommandType="StoredProcedure" OnSelecting="SqlDataSource5_Selecting">
                                 <SelectParameters>
                                     <asp:Parameter Name="Scode" Type="String" />
                                     <asp:Parameter Name="Dcode" Type="String" />
@@ -184,9 +122,6 @@
                 </asp:Panel>
             </div>
         </ContentTemplate>
-        <Triggers>
-            <asp:PostBackTrigger ControlID="Cmd_Show" />
-            <asp:PostBackTrigger ControlID="Cmd_Excel" />
-        </Triggers>
+        <Triggers><asp:PostBackTrigger ControlID="Cmd_Show" /><asp:PostBackTrigger ControlID="Cmd_Excel" /></Triggers>
     </asp:UpdatePanel>
 </asp:Content>
