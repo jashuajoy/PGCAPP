@@ -488,12 +488,6 @@
                                         <asp:BoundField DataField="WatsAppSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
                                         <asp:BoundField DataField="WatsAppPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
 
-                                        <!-- DC Priority is not present in dbo.Category_Mast; these columns are intentionally disabled.
-                                        <asp:BoundField DataField="DCPriortyTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
-                                        <asp:BoundField DataField="DCPriortySolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
-                                        <asp:BoundField DataField="DCPriortyPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
-                                        -->
-
                                         <asp:BoundField DataField="JanaspandanaTotal" HeaderText="Received" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
                                         <asp:BoundField DataField="JanaspandanaSolved" HeaderText="Disposed" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
                                         <asp:BoundField DataField="JanaspandanaPendency" HeaderText="Pending" DataFormatString="{0:N0}" ItemStyle-HorizontalAlign="Right" />
