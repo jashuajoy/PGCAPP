@@ -110,7 +110,6 @@
                                 <a class="dropdown-item" href="~/PGCReports/From_to_Date_Applications.aspx" runat="server">Application Between Dates</a>
                                 <a class="dropdown-item" href="~/PGCReports/CategoryWise_Rep.aspx" runat="server">Category Wise Reports</a>
                                 <a class="dropdown-item" href="~/PGCReports/Pendency_AllDept_Rep.aspx" runat="server">All Dept Reports</a>
-                                <a class="dropdown-item" href="~/PGCReports/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
                             </div>
                         </li>
                          <li class="nav-item">
