@@ -362,7 +362,7 @@
                         <div>
                             <h2>Pendency Abstract Dashboard</h2>
                             <div class="dashboard-subtitle">
-                                District-wise grievance summary across sources and offices.
+                                Office-wise grievance summary for your department and office.
                             </div>
                         </div>
                         <div class="dashboard-meta">
