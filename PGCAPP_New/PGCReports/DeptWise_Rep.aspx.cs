@@ -110,10 +110,16 @@ namespace PGCAPP_New.PGCReports
                 DDL_Year.DataSourceID = "SqlDataSource6";
                 DDL_Year.DataBind();
 
+                if (DDL_Category.Items.FindByValue("0") != null)
+                    DDL_Category.SelectedValue = "0";
+
                 if (pnlDepartment.Visible)
                 {
                     DDL_Department.DataSourceID = "SqlDataSource5";
                     DDL_Department.DataBind();
+
+                    if (DDL_Department.Items.FindByValue("0") != null)
+                        DDL_Department.SelectedValue = "0";
                 }
 
                 Cmd_Excel.Enabled = false;
