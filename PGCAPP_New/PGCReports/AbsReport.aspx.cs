@@ -131,7 +131,9 @@ namespace PGCAPP_New.PGCReports
         {
             new string[] { "Government", "GovernmentTotal", "GovernmentSolved", "GovernmentPendency" },
             new string[] { "DC Office", "DCOfficeTotal", "DCOfficeSolved", "DCOfficePendency" },
-            new string[] { "DC Priority", "DCPriortyTotal", "DCPriortySolved", "DCPriortyPendency" },
+            new string[] { "WatsApp", "WatsAppTotal", "WatsAppSolved", "WatsAppPendency" },
+            // DC Priority is not present in dbo.Category_Mast, so it is intentionally excluded.
+            // new string[] { "DC Priority", "DCPriortyTotal", "DCPriortySolved", "DCPriortyPendency" },
             new string[] { "Janaspandana", "JanaspandanaTotal", "JanaspandanaSolved", "JanaspandanaPendency" },
             new string[] { "PGC", "PGCTotal", "PGCSolved", "PGCPendency" },
             new string[] { "Phone in Programme", "PhoneinProgrammeTotal", "PhoneinProgrammeSolved", "PhoneinProgrammePendency" },
