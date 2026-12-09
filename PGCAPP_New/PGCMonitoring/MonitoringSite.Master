@@ -16,10 +16,10 @@
     
     
 
-    <link href="<%= ResolveUrl("~/PGCMonitoring/MonitoringSite.css") %>"
+    <link href="../PGCMonitoring/MonitoringSite.css"
           rel="stylesheet" />
 
-    <link href="<%= ResolveUrl("~/Content/bootstrap.min.css") %>"
+    <link href="../Content/bootstrap.min.css"
         rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
@@ -36,7 +36,7 @@
 
                 <div class="monitor-brand">
 
-                    <img src="<%= ResolveUrl("~/Imgs/goklogo-new.png") %>"
+                    <img src="../Imgs/goklogo-new.png"
                          alt="Government of Karnataka"
                          class="monitor-logo" />
 
@@ -90,6 +90,11 @@
                                    CssClass="monitor-nav-link">
                     </asp:HyperLink>
 
+                    <a href="../PGCMonitoring/DeptWise_Rep.aspx"
+                       class="monitor-nav-link">
+                        Department Wise Reports
+                    </a>
+
                     <asp:HyperLink ID="lnkChangePassword"
                                    runat="server"
                                    NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
@@ -99,7 +104,7 @@
 
                 </div>
 
-                <a href="<%= ResolveUrl("~/Logout.aspx") %>"
+                <a href="../Logout.aspx"
                    class="monitor-logout">
                     Logout
                 </a>
@@ -131,6 +136,6 @@
 
     </form>
 
-    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    <script src="../Scripts/bootstrap.bundle.min.js"></script>
 </body>
 </html>

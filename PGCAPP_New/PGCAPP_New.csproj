@@ -168,7 +168,7 @@
     <Content Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx" />
     <Content Include="PGCReports\CategoryWise_Rep.aspx" />
     <Content Include="PGCReports\CategoryWise_SMS_Details.aspx" />
-    <Content Include="PGCReports\DeptWise_Rep.aspx" />
+    <Content Include="PGCMonitoring\DeptWise_Rep.aspx" />
     <Content Include="PGCReports\From_to_Date_Applications.aspx" />
     <Content Include="PGCReports\Notices.aspx" />
     <Content Include="PGCReports\OfficeWise_Rep.aspx" />
@@ -519,11 +519,11 @@
     <Compile Include="PGCReports\CategoryWise_SMS_Details.aspx.designer.cs">
       <DependentUpon>CategoryWise_SMS_Details.aspx</DependentUpon>
     </Compile>
-    <Compile Include="PGCReports\DeptWise_Rep.aspx.cs">
+    <Compile Include="PGCMonitoring\DeptWise_Rep.aspx.cs">
       <DependentUpon>DeptWise_Rep.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="PGCReports\DeptWise_Rep.aspx.designer.cs">
+    <Compile Include="PGCMonitoring\DeptWise_Rep.aspx.designer.cs">
       <DependentUpon>DeptWise_Rep.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCReports\From_to_Date_Applications.aspx.cs">

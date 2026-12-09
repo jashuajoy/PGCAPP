@@ -21,6 +21,9 @@ namespace PGCAPP_New.PGCMonitoring
         private const string GrievanceDetailsPage =
             "~/PGCMonitoring/GrievanceDetails.aspx";
 
+        private const string DepartmentWiseReportPage =
+            "~/PGCMonitoring/DeptWise_Rep.aspx";
+
         private const string ChangePasswordPage =
             "~/PGCStateAdm/Password_Change.aspx";
 
@@ -252,6 +255,16 @@ namespace PGCAPP_New.PGCMonitoring
             if (string.Equals(
                     currentPage,
                     GrievanceDetailsPage,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // Both TP and ZP monitoring officers can open the department report.
+            // The report page independently verifies Utype 7/8 as well.
+            if (string.Equals(
+                    currentPage,
+                    DepartmentWiseReportPage,
                     StringComparison.OrdinalIgnoreCase))
             {
                 return true;
