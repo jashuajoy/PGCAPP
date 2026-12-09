@@ -7,15 +7,17 @@ SET QUOTED_IDENTIFIER ON
 GO
 
 /*
-    Department-wise grievance report
-    --------------------------------
-    Access:
-      TP / ZP only. The procedure intentionally returns no rows until the
-      taluk-level (TP) and district-level (ZP) access predicates are implemented.
+    Department-wise grievance report for TP and ZP monitoring officers.
 
-    The ASP.NET page authorizes only the dedicated TP (Utype 7) and
-    ZP (Utype 8) monitoring roles. @Talukcode and @OfficeLevel are retained
-    for the forthcoming geographic scope rules. No GP office scope is used.
+    Geographic scope is derived from the authenticated login:
+      Utype 7 (TP): only records whose pgc_Details.Taluk_code matches the
+                    logged-in TP's assigned Taluk_code.
+      Utype 8 (ZP): all taluks in the authenticated district; Taluk_code
+                    in the ZP login must be '0'.
+
+    Department, category, year and status remain report filters.
+    @Scode, @Dcode, @Talukcode and @UserType are populated from Session by
+    DeptWise_Rep.aspx.cs; they are never accepted from editable browser fields.
 */
 
 ALTER PROCEDURE [dbo].[Dept_Cat_Wise_Grid]
@@ -27,11 +29,37 @@ ALTER PROCEDURE [dbo].[Dept_Cat_Wise_Grid]
     @yr          VARCHAR(4),
     @pstatus     VARCHAR(2),
     @Talukcode   VARCHAR(7),
-    @OfficeLevel VARCHAR(12)
+    @UserType    INT
 )
 AS
 BEGIN
     SET NOCOUNT ON;
+
+    -- Do not execute this report for an invalid role, department or geographic scope.
+    IF @Deptcode IS NULL OR @Deptcode <= 0
+        RETURN;
+
+    IF @UserType NOT IN (7, 8)
+        RETURN;
+
+    IF @UserType = 7
+       AND @Talukcode NOT IN
+           ('1501001','1501002','1501003','1501004','1501005',
+            '1501006','1501007','1501008','1501009')
+        RETURN;
+
+    IF @UserType = 8
+       AND ISNULL(@Talukcode, '') <> '0'
+        RETURN;
+
+    IF @cat IS NULL OR @cat < 0
+        RETURN;
+
+    IF @pstatus NOT IN ('P', 'C', 'B')
+        RETURN;
+
+    IF @yr IS NULL OR (@yr <> '0' AND LEN(@yr) <> 4)
+        RETURN;
 
     SELECT
         b.state_name_eng AS [State Name],
@@ -46,7 +74,7 @@ BEGIN
         g.category_name_eng AS [Category],
         CASE
             WHEN a.pgc_status = 'P'
-                THEN CAST(DATEDIFF(DAY, a.PGC_Date, GETDATE()) AS VARCHAR(5))
+                THEN CAST(DATEDIFF(DAY, a.PGC_Date, GETDATE()) AS VARCHAR(10))
             ELSE ''
         END AS [Pendency Days],
         CASE
@@ -77,11 +105,12 @@ BEGIN
         AND a.district_code = @Dcode
         AND a.action_dept = @Deptcode
 
-        -- TP/ZP are deliberately fail-closed until their geographic
-        -- scope rules are implemented. Remove this guard only together with
-        -- the corresponding taluk-/district-level predicates.
-        AND @OfficeLevel IN ('TP', 'ZP')
-        AND 1 = 0
+        -- TP is taluk-restricted; ZP is district-wide.
+        AND
+        (
+            (@UserType = 7 AND a.taluk_code = @Talukcode)
+            OR @UserType = 8
+        )
 
         -- A category value of 0 means all categories.
         AND (@cat = 0 OR a.category_code = @cat)
@@ -89,6 +118,7 @@ BEGIN
         -- A status value of B means both pending and closed.
         AND (@pstatus = 'B' OR a.pgc_status = @pstatus)
 
+        -- The application's existing PGC number format stores the year at position 6.
         -- A year value of 0 means all years.
         AND (@yr = '0' OR SUBSTRING(a.pgc_no, 6, 4) = @yr)
     ORDER BY
