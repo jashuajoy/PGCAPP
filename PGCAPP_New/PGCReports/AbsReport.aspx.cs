@@ -131,7 +131,7 @@ namespace PGCAPP_New.PGCReports
         {
             new string[] { "Government", "GovernmentTotal", "GovernmentSolved", "GovernmentPendency" },
             new string[] { "DC Office", "DCOfficeTotal", "DCOfficeSolved", "DCOfficePendency" },
-            new string[] { "DC Priority", "DCPriortyTotal", "DCPriortySolved", "DCPriortyPendency" },
+            new string[] { "DC Priority", "DCPriorityTotal", "DCPrioritySolved", "DCPriorityPendency" },
             new string[] { "Janaspandana", "JanaspandanaTotal", "JanaspandanaSolved", "JanaspandanaPendency" },
             new string[] { "PGC", "PGCTotal", "PGCSolved", "PGCPendency" },
             new string[] { "Phone in Programme", "PhoneinProgrammeTotal", "PhoneinProgrammeSolved", "PhoneinProgrammePendency" },
