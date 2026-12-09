@@ -244,16 +244,29 @@ namespace PGCAPP_New.PGCReports
                 throw new InvalidOperationException(
                     "The abstract report did not return the expected office column.");
 
+            List<string> missingColumns = new List<string>();
+
             foreach (string[] source in ReportSources)
             {
                 for (int i = 1; i < source.Length; i++)
                 {
                     if (!data.Columns.Contains(source[i]))
-                    {
-                        throw new InvalidOperationException(
-                            "The abstract report is missing the expected field: " + source[i]);
-                    }
+                        missingColumns.Add(source[i]);
                 }
+            }
+
+            if (missingColumns.Count > 0)
+            {
+                string returnedColumns = string.Join(
+                    ", ",
+                    data.Columns.Cast<DataColumn>()
+                        .Select(column => "[" + column.ColumnName + "]"));
+
+                throw new InvalidOperationException(
+                    "The abstract report is missing expected fields: " +
+                    string.Join(", ", missingColumns) +
+                    ". Actual fields returned by AbsReport_Rep_Qry: " +
+                    returnedColumns);
             }
         }
 
