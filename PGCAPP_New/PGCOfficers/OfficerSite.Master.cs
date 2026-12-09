@@ -60,6 +60,9 @@ namespace PGCAPP_New.PGCOfficers
                 Response.Redirect("~/sessionexpires.aspx");
             }
 
+            string userType = Convert.ToString(Session["Utype"]);
+            phDeptWiseReport.Visible = userType == "7" || userType == "8";
+
             if (IsPostBack == false)
             {
                 Session.LCID = 2057;
