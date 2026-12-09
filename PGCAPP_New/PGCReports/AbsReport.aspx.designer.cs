@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace PGCAPP_New.PGCReports {
-    
-    
-    public partial class AbsReport {
-        
+namespace PGCAPP_New.PGCReports
+{
+
+
+    public partial class AbsReport
+    {
+
         /// <summary>
         /// ScriptManager1 control.
         /// </summary>
@@ -20,7 +22,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager ScriptManager1;
-        
+
         /// <summary>
         /// updProgress control.
         /// </summary>
@@ -29,7 +31,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdateProgress updProgress;
-        
+
         /// <summary>
         /// UpdatePanel1 control.
         /// </summary>
@@ -38,7 +40,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.UpdatePanel UpdatePanel1;
-        
+
         /// <summary>
         /// Panel1 control.
         /// </summary>
@@ -47,7 +49,34 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel Panel1;
-        
+
+        /// <summary>
+        /// lblReportPeriod control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblReportPeriod;
+
+        /// <summary>
+        /// pnlError control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlError;
+
+        /// <summary>
+        /// lblError control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblError;
+
         /// <summary>
         /// hidCSRF control.
         /// </summary>
@@ -56,7 +85,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hidCSRF;
-        
+
         /// <summary>
         /// Label2 control.
         /// </summary>
@@ -65,7 +94,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label2;
-        
+
         /// <summary>
         /// DDL_State control.
         /// </summary>
@@ -74,7 +103,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_State;
-        
+
         /// <summary>
         /// SqlDataSource1 control.
         /// </summary>
@@ -83,7 +112,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource1;
-        
+
         /// <summary>
         /// RequiredFieldValidator4 control.
         /// </summary>
@@ -92,7 +121,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator4;
-        
+
         /// <summary>
         /// RequiredFieldValidator4_ValidatorCalloutExtender control.
         /// </summary>
@@ -101,7 +130,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator4_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label3 control.
         /// </summary>
@@ -110,7 +139,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label3;
-        
+
         /// <summary>
         /// DDL_District control.
         /// </summary>
@@ -119,7 +148,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_District;
-        
+
         /// <summary>
         /// SqlDataSource2 control.
         /// </summary>
@@ -128,7 +157,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource2;
-        
+
         /// <summary>
         /// RequiredFieldValidator5 control.
         /// </summary>
@@ -137,7 +166,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator5;
-        
+
         /// <summary>
         /// RequiredFieldValidator5_ValidatorCalloutExtender control.
         /// </summary>
@@ -146,7 +175,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::AjaxControlToolkit.ValidatorCalloutExtender RequiredFieldValidator5_ValidatorCalloutExtender;
-        
+
         /// <summary>
         /// Label16 control.
         /// </summary>
@@ -155,7 +184,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label16;
-        
+
         /// <summary>
         /// RBL_All control.
         /// </summary>
@@ -164,7 +193,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RadioButtonList RBL_All;
-        
+
         /// <summary>
         /// Label4 control.
         /// </summary>
@@ -173,7 +202,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label Label4;
-        
+
         /// <summary>
         /// DDL_Year control.
         /// </summary>
@@ -182,7 +211,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList DDL_Year;
-        
+
         /// <summary>
         /// SqlDataSource3 control.
         /// </summary>
@@ -191,9 +220,7 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource3;
-        
 
-        
         /// <summary>
         /// Cmd_Show control.
         /// </summary>
@@ -202,63 +229,77 @@ namespace PGCAPP_New.PGCReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button Cmd_Show;
-        
-
-        /// <summary>
-        /// lblReportPeriod control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Label lblReportPeriod;
-
-        /// <summary>
-        /// pnlError control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Panel pnlError;
-
-        /// <summary>
-        /// lblError control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Label lblError;
 
         /// <summary>
         /// pnlDashboard control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDashboard;
 
         /// <summary>
         /// litTotalReceived control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litTotalReceived;
 
         /// <summary>
         /// litTotalDisposed control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litTotalDisposed;
 
         /// <summary>
         /// litDisposalRate control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litDisposalRate;
 
         /// <summary>
         /// litTotalPending control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litTotalPending;
 
         /// <summary>
         /// litOfficeCount control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litOfficeCount;
 
         /// <summary>
         /// gvSourceSummary control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvSourceSummary;
 
         /// <summary>
         /// gvOfficeDetails control.
         /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvOfficeDetails;
-
-
     }
 }
