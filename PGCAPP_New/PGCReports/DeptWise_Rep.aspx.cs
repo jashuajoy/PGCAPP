@@ -14,6 +14,7 @@ namespace PGCAPP_New.PGCReports
         private const string OfficeLevelOffice = "OFFICE";
         private const string OfficeLevelTalukPanchayat = "TP";
         private const string OfficeLevelZillaPanchayat = "ZP";
+        private const string OfficeLevelOther = "OTHER";
         private const string OfficeLevelUnclassified = "UNCLASSIFIED";
 
         private void AssignCSRFToken()
