@@ -504,7 +504,7 @@
                             </div>
                         </div>
                         <div class="applications-heading-meta">
-                            <strong>Report scope</strong> &nbsp; Your assigned state and district
+                            <strong>Report scope</strong> &nbsp; Your assigned office only
                         </div>
                     </div>
 
@@ -512,7 +512,7 @@
                         <div class="applications-card-heading">
                             <div>
                                 <h2 id="applicationsFilterHeading">Report filters</h2>
-                                <p>Select a date range, category and application status to retrieve records.</p>
+                                <p>Results are restricted to the department and office associated with your login.</p>
                             </div>
                             <div class="applications-required-note">
                                 <span class="applications-required-mark">*</span> Required fields
@@ -654,6 +654,9 @@
                                     <asp:ControlParameter ControlID="tdate" Type="String" DefaultValue="0" Name="tdate" />
                                     <asp:ControlParameter ControlID="DDL_Category" DefaultValue="0" Name="cat" Type="Int16" />
                                     <asp:ControlParameter ControlID="rbl_status" DefaultValue="P" Name="pstatus" PropertyName="SelectedValue" Type="String" />
+                                    <%-- Office scope comes from the authenticated server session, never from a user-editable control. --%>
+                                    <asp:SessionParameter Name="Deptcode" SessionField="Deptcode" Type="Int16" />
+                                    <asp:SessionParameter Name="Offcode" SessionField="Offcode" Type="Int16" />
                                 </SelectParameters>
                             </asp:SqlDataSource>
                         </div>
