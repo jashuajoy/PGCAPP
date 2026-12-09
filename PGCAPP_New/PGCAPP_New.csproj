@@ -176,6 +176,7 @@
     <Content Include="Database\StoredProcedures\Office_Cat_Wise_Grid.sql" />
     <Content Include="Database\StoredProcedures\Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Monitoring_Qry.sql" />
+    <Content Include="Database\StoredProcedures\OverDuePendency_Office_Qry.sql" />
     <Content Include="PGCReports\Overdue_Rep.aspx" />
     <Content Include="PGCReports\Pendency_AllDept_Rep.aspx" />
     <Content Include="PGCReports\Print.aspx" />
