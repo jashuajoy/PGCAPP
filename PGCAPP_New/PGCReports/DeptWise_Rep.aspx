@@ -316,7 +316,7 @@
             border-bottom: 0;
         }
 
-        .deptwise-grid td:nth-child(8) {
+        .deptwise-grid td:nth-child(5) {
             min-width: 260px;
             max-width: 440px;
             white-space: normal;
@@ -542,7 +542,7 @@
 
                             <div class="deptwise-field">
                                 <asp:Label ID="Label6" runat="server" CssClass="deptwise-field-label"
-                                    AssociatedControlID="rbl_status" Text="Application status" />
+                                    Text="Application status" />
                                 <asp:RadioButtonList ID="rbl_status" runat="server" CssClass="deptwise-status-list"
                                     RepeatDirection="Horizontal" RepeatLayout="Flow" ValidationGroup="VGroup3">
                                     <asp:ListItem Value="P" Selected="True">Pending</asp:ListItem>
