@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
+using System;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Web;
 using System.Web.UI;
@@ -11,195 +7,269 @@ using System.Web.UI.WebControls;
 
 namespace PGCAPP_New.PGCReports
 {
-    public partial class Overdue_Rep : System.Web.UI.Page
+    public partial class Overdue_Rep : Page
     {
-        string Page_Token = "";
+        private string Page_Token = "";
+
         private void AssignCSRFToken()
         {
-            //Create a unique and random string
-            string CSRF_Token = System.Guid.NewGuid().ToString();
-
-            //First get the current page name
-            string page_name = System.IO.Path.GetFileName(System.
-                Web.HttpContext.Current.Request.Url.AbsolutePath);
-
-            //Create the name of the session variable for the current page
-            //string page_token = page_name + "_ID";
-            Page_Token = page_name + "_ID";
-
-            // Assign the CSRF token  to the session variable.
-            Session[Page_Token] = CSRF_Token;
-
-            //Finally assign the CSRF token to a hidden field
-            hidCSRF.Value = CSRF_Token;
+            string csrfToken = Guid.NewGuid().ToString();
+            Page_Token = Path.GetFileName(Request.Url.AbsolutePath) + "_ID";
+            Session[Page_Token] = csrfToken;
+            hidCSRF.Value = csrfToken;
         }
 
-        protected void Page_PreInit(object sender, EventArgs e)
+        private bool IsPdoUser()
         {
-            if (Session["MasterPage"] == null)
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            else
-            {
-                this.MasterPageFile = Session["MasterPage"].ToString();
-            }
+            return Session["Utype"] != null &&
+                   string.Equals(
+                       Convert.ToString(Session["Utype"]),
+                       "2",
+                       StringComparison.Ordinal);
         }
+
+        private bool HasValidAuthenticatedSession()
+        {
+            return Session["loginid"] != null &&
+                   Session["AuthToken"] != null &&
+                   Request.Cookies["AuthToken"] != null &&
+                   string.Equals(
+                       Convert.ToString(Session["AuthToken"]),
+                       Request.Cookies["AuthToken"].Value,
+                       StringComparison.Ordinal);
+        }
+
+        private bool ValidateParentUrl()
+        {
+            string sessionHost = Convert.ToString(Session["ParentURL"]).Trim();
+            if (string.IsNullOrWhiteSpace(sessionHost) || Request.Url == null ||
+                !string.Equals(sessionHost, Request.Url.Host, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            string configuredHosts =
+                System.Configuration.ConfigurationManager.AppSettings["ParentURL"];
+            if (string.IsNullOrWhiteSpace(configuredHosts))
+                return false;
+
+            string[] allowedHosts = configuredHosts.Split(
+                new[] { ' ', '\t', '\r', '\n', ',', ';' },
+                StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (string host in allowedHosts)
+            {
+                if (string.Equals(host.Trim(), Request.Url.Host, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private void RedirectUnauthorizedUser()
+        {
+            string mainPage = Convert.ToString(Session["MainPage"]);
+            if (string.IsNullOrWhiteSpace(mainPage))
+                mainPage = "~/Login.aspx";
+
+            Response.Redirect(mainPage, false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+        private void RedirectToSessionExpiry()
+        {
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("~/sessionexpires.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+        private bool EnsurePdoAccess()
+        {
+            if (!HasValidAuthenticatedSession())
+            {
+                RedirectToSessionExpiry();
+                return false;
+            }
+
+            if (!IsPdoUser())
+            {
+                RedirectUnauthorizedUser();
+                return false;
+            }
+
+            return true;
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["loginid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null
-               || !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            if (Session["Statecode"] == null || Session["Distcode"] == null)
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            //if (Session["Utype"].ToString() == "3" || Session["Utype"].ToString() == "4" || Session["Utype"].ToString() == "5" || Session["Utype"].ToString() == "6")
-            //{
-            //    Session.Clear();
-            //    Response.Redirect("~/sessionexpires.aspx");
-            //}
+            if (!EnsurePdoAccess())
+                return;
 
-            //CSRF Checking
-            if (Session["ParentURL"] == null)
+            if (Session["Statecode"] == null ||
+                Session["Distcode"] == null ||
+                !ValidateParentUrl())
             {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
+                RedirectToSessionExpiry();
+                return;
             }
 
-            if (!(System.Configuration.ConfigurationManager.AppSettings["ParentURL"].ToString().Contains(Session["ParentURL"].ToString())))
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-
-            if (IsPostBack == false)
+            if (!IsPostBack)
             {
                 Session.LCID = 2057;
+
                 DDL_State.DataSourceID = "SqlDataSource1";
                 DDL_State.DataBind();
-                DDL_State.SelectedValue = Server.HtmlEncode(Session["Statecode"].ToString());
+                DDL_State.SelectedValue = Convert.ToString(Session["Statecode"]);
                 DDL_State.Enabled = false;
+
                 DDL_District.DataSourceID = "SqlDataSource2";
                 DDL_District.DataBind();
-                DDL_District.SelectedValue = Server.HtmlEncode(Session["Distcode"].ToString());
+                DDL_District.SelectedValue = Convert.ToString(Session["Distcode"]);
                 DDL_District.Enabled = false;
-                Cmd_Excel.Enabled = false;
 
+                ClearReportReadyState();
                 GridView1.DataSourceID = "";
                 GridView1.DataBind();
                 AssignCSRFToken();
             }
-            else if (IsPostBack == true) { AssignCSRFToken(); }
             else
             {
-                if (hidCSRF.Value.ToString() != Session[Page_Token].ToString())
-                {
-                    Session.Clear();
-                    Response.Redirect("~/sessionexpires.aspx");
-                }
-                else
-                {
-                    AssignCSRFToken();
-                }
+                Cmd_Excel.Enabled = IsReportReady();
+                AssignCSRFToken();
             }
+        }
+
+        private bool IsReportReady()
+        {
+            return ViewState["PdoOverdueReportReady"] != null &&
+                   Convert.ToBoolean(ViewState["PdoOverdueReportReady"]);
+        }
+
+        private void SetReportReadyState()
+        {
+            ViewState["PdoOverdueReportReady"] = true;
+            Cmd_Excel.Enabled = true;
+        }
+
+        private void ClearReportReadyState()
+        {
+            ViewState["PdoOverdueReportReady"] = false;
+            Cmd_Excel.Enabled = false;
         }
 
         protected void Cmd_Show_Click(object sender, EventArgs e)
         {
+            if (!EnsurePdoAccess())
+                return;
+
             if (DDL_District.SelectedValue == "0" || DDL_State.SelectedValue == "0")
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select State/District ....')", true);
+                ScriptManager.RegisterStartupScript(
+                    this, GetType(), "pdoOverdueMissingLocation",
+                    "alert('State and district could not be identified for this login.');", true);
                 return;
             }
+
             try
             {
+                ClearReportReadyState();
                 GridView1.DataSourceID = "SqlDataSource5";
                 GridView1.DataBind();
-                if (GridView1.Rows.Count != 0)
-                { Cmd_Excel.Enabled = true; }
+
+                if (GridView1.Rows.Count > 0)
+                    SetReportReadyState();
                 else
                 {
-                    Cmd_Excel.Enabled = false;
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Data Not Available ....')", true);
+                    ClearReportReadyState();
+                    ScriptManager.RegisterStartupScript(
+                        this, GetType(), "pdoOverdueNoData",
+                        "alert('No overdue applications were found.');", true);
                 }
             }
             catch (Exception ex)
             {
+                ClearReportReadyState();
                 MyErrors err1 = new MyErrors();
-                string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                string errno = err1.Err_Insert(a);
-                Session["ErrNo"] = errno;
-                Response.Redirect("~/ErrorPage.aspx");
+                string details = "USER NAME: " + Convert.ToString(Session["loginid"]) +
+                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
+                    " EXCEPTION DESCRIPTION: " + ex;
+                Session["ErrNo"] = err1.Err_Insert(details);
+                Response.Redirect("~/ErrorPage.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
 
         public override void VerifyRenderingInServerForm(Control control)
         {
-            // its required to be overriden because we are rendering server control at client side for export to excel operation
+            // Required for server-side GridView rendering during Excel export.
         }
+
         protected void Cmd_Excel_Click(object sender, EventArgs e)
         {
+            if (!EnsurePdoAccess())
+                return;
+
+            if (!IsReportReady())
+            {
+                Cmd_Excel.Enabled = false;
+                ScriptManager.RegisterStartupScript(
+                    this, GetType(), "pdoOverdueExportNotReady",
+                    "alert('Select Show report and wait for the results before exporting.');", true);
+                return;
+            }
+
             try
             {
+                // Re-query on export so the workbook reflects the current district filter.
+                GridView1.DataSourceID = "SqlDataSource5";
+                GridView1.DataBind();
+
+                if (GridView1.Rows.Count == 0)
+                {
+                    ClearReportReadyState();
+                    ScriptManager.RegisterStartupScript(
+                        this, GetType(), "pdoOverdueExportNoData",
+                        "alert('There are no overdue records to export.');", true);
+                    return;
+                }
+
                 Response.Clear();
                 Response.AddHeader("content-disposition", "attachment;filename=Overdue.xls");
                 Response.Charset = "";
-                Response.ContentType = "application/vnd.xls";
+                Response.ContentType = "application/vnd.ms-excel";
                 Response.ContentEncoding = Encoding.Unicode;
                 Response.BinaryWrite(Encoding.Unicode.GetPreamble());
-                StringWriter StringWriter = new System.IO.StringWriter();
-                HtmlTextWriter HtmlTextWriter = new HtmlTextWriter(StringWriter);
-                GridView1.RenderControl(HtmlTextWriter);
-                Response.Write(StringWriter.ToString());
 
-                HttpContext.Current.Response.Flush(); // Sends all currently buffered output to the client.
-                HttpContext.Current.Response.SuppressContent = true;  // Gets or sets a value indicating whether to send HTTP content to the client.
-                HttpContext.Current.ApplicationInstance.CompleteRequest(); // Causes ASP.NET to bypass all events and filtering in the HTTP pipeline chain of execution and directly execute the EndRequest event.
+                using (StringWriter writer = new StringWriter())
+                using (HtmlTextWriter htmlWriter = new HtmlTextWriter(writer))
+                {
+                    GridView1.RenderControl(htmlWriter);
+                    Response.Write(writer.ToString());
+                }
+
+                HttpContext.Current.Response.Flush();
+                HttpContext.Current.Response.SuppressContent = true;
+                HttpContext.Current.ApplicationInstance.CompleteRequest();
             }
             catch (Exception ex)
             {
                 MyErrors err1 = new MyErrors();
-                string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                string errno = err1.Err_Insert(a);
-                Session["ErrNo"] = errno;
-                Response.Redirect("~/ErrorPage.aspx");
+                string details = "USER NAME: " + Convert.ToString(Session["loginid"]) +
+                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
+                    " EXCEPTION DESCRIPTION: " + ex;
+                Session["ErrNo"] = err1.Err_Insert(details);
+                Response.Redirect("~/ErrorPage.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
 
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[0].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[1].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[2].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[3].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[4].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[5].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[6].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[7].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[4].Width = 200;
-            }
+            if (e.Row.RowType != DataControlRowType.Header &&
+                e.Row.RowType != DataControlRowType.DataRow)
+                return;
 
-            else if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                e.Row.Cells[0].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[1].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[2].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[3].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[4].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[5].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[6].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[7].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[4].Width = 200;
-            }
-
+            for (int i = 0; i < e.Row.Cells.Count; i++)
+                e.Row.Cells[i].HorizontalAlign = HorizontalAlign.Left;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/PGC/PGCSite.Master" AutoEventWireup="true" CodeBehind="Overdue_Rep.aspx.cs" Inherits="PGCAPP_New.PGCReports.Overdue_Rep" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/PGCOfficers/OfficerSite.Master" AutoEventWireup="true" CodeBehind="Overdue_Rep.aspx.cs" Inherits="PGCAPP_New.PGCReports.Overdue_Rep" %>
 
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
