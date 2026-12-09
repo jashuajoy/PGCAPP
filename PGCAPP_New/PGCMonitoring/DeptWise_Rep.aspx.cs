@@ -34,7 +34,13 @@ namespace PGCAPP_New.PGCMonitoring
                 return;
             }
 
-            MasterPageFile = Session["MasterPage"].ToString();
+            // TP/ZP monitoring pages use the dedicated MonitoringSite master.
+            // Other roles are rejected in Page_Load before report data is exposed.
+            string userType = Convert.ToString(Session["Utype"]).Trim();
+            if (userType == "7" || userType == "8")
+                MasterPageFile = "~/PGCMonitoring/MonitoringSite.Master";
+            else
+                MasterPageFile = Session["MasterPage"].ToString();
         }
 
         protected void Page_Load(object sender, EventArgs e)
