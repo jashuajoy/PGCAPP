@@ -627,8 +627,8 @@
                                         PropertyName="SelectedValue" Type="String" />
                                     <asp:SessionParameter Name="Talukcode" SessionField="Talukcode"
                                         Type="String" DefaultValue="0" />
-                                    <asp:SessionParameter Name="OfficeLevel" SessionField="DeptWiseReportLevel"
-                                        Type="String" />
+                                    <asp:SessionParameter Name="UserType" SessionField="Utype"
+                                        Type="Int32" />
                                 </SelectParameters>
                             </asp:SqlDataSource>
                         </div>
