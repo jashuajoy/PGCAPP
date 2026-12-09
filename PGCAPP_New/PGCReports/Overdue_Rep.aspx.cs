@@ -261,6 +261,11 @@ namespace PGCAPP_New.PGCReports
             if (!EnsurePdoOfficeAccess())
                 return;
 
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+            Label2.Text = "State / \u0CB0\u0CBE\u0C9C\u0CCD\u0CAF";
+            Label3.Text = "District / \u0C9C\u0CBF\u0CB2\u0CCD\u0CB2\u0CC6";
+
             string stateCode;
             string districtCode;
             string talukCode;
