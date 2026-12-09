@@ -419,7 +419,7 @@
                             </div>
 
                             <div class="col-12 col-md-6 col-xl-3">
-                                <asp:Button ID="Cmd_Show" CssClass="btn btn-generate-report" runat="server" Text="Generate Dashboard" ValidationGroup="VGroup3" OnClick="Cmd_Show_Click" />
+                                <asp:Button ID="Cmd_Show" CssClass="btn-generate-report" runat="server" Text="Generate Report" ValidationGroup="VGroup3" OnClick="Cmd_Show_Click" />
                             </div>
                         </div>
                     </div>
