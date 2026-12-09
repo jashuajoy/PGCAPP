@@ -617,16 +617,18 @@
                                 <SelectParameters>
                                     <asp:SessionParameter Name="Scode" SessionField="Statecode" Type="String" />
                                     <asp:SessionParameter Name="Dcode" SessionField="Distcode" Type="String" />
-                                    <asp:Parameter Name="Deptcode" Type="Int16" DefaultValue="0" />
+                                    <asp:ControlParameter ControlID="DDL_Department" Name="Deptcode"
+                                        PropertyName="SelectedValue" Type="Int16" DefaultValue="0" />
                                     <asp:ControlParameter ControlID="DDL_Category" DefaultValue="0" Name="cat"
                                         PropertyName="SelectedValue" Type="Int16" />
                                     <asp:ControlParameter ControlID="Hyear" DefaultValue="0" Name="yr"
                                         PropertyName="Value" Type="String" />
                                     <asp:ControlParameter ControlID="rbl_status" DefaultValue="P" Name="pstatus"
                                         PropertyName="SelectedValue" Type="String" />
-                                    <asp:Parameter Name="Offcode" Type="Int16" DefaultValue="0" />
-                                    <asp:Parameter Name="Talukcode" Type="String" DefaultValue="0" />
-                                    <asp:Parameter Name="OfficeLevel" Type="String" DefaultValue="OTHER" />
+                                    <asp:SessionParameter Name="Talukcode" SessionField="Talukcode"
+                                        Type="String" DefaultValue="0" />
+                                    <asp:SessionParameter Name="OfficeLevel" SessionField="DeptWiseReportLevel"
+                                        Type="String" />
                                 </SelectParameters>
                             </asp:SqlDataSource>
                         </div>
