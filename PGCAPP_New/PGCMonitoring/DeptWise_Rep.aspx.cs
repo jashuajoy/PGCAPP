@@ -11,8 +11,8 @@ namespace PGCAPP_New.PGCMonitoring
     {
         private string Page_Token = "";
 
-        private const string TpUserType = "7";
-        private const string ZpUserType = "8";
+        private const int TpUserType = 7;
+        private const int ZpUserType = 8;
 
         private void AssignCSRFToken()
         {
@@ -64,7 +64,7 @@ namespace PGCAPP_New.PGCMonitoring
                 return;
             }
 
-            ApplyOfficeLevelUi(userType, talukCode);
+            ApplyOfficeLevelUi(userType);
 
             if (!IsPostBack)
             {
@@ -115,7 +115,7 @@ namespace PGCAPP_New.PGCMonitoring
             }
         }
 
-        private void ApplyOfficeLevelUi(int userType, string talukCode)
+        private void ApplyOfficeLevelUi(int userType)
         {
             // Only the dedicated TP/ZP roles can reach this page.
             pnlDepartment.Visible = true;
@@ -127,7 +127,7 @@ namespace PGCAPP_New.PGCMonitoring
             Cmd_Show.Enabled = true;
             Cmd_Excel.Enabled = IsReportReady();
 
-            if (userType == 7)
+            if (userType == TpUserType)
             {
                 lblReportScope.Text =
                     "TP monitoring: results are restricted to applications registered under your assigned taluk.";
@@ -153,10 +153,10 @@ namespace PGCAPP_New.PGCMonitoring
 
             talukCode = Convert.ToString(Session["Talukcode"]).Trim();
 
-            if (userType == 7)
+            if (userType == TpUserType)
                 return IsValidTpTalukCode(talukCode);
 
-            if (userType == 8)
+            if (userType == ZpUserType)
                 return talukCode == "0";
 
             return false;
