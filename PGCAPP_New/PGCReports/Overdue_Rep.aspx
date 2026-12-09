@@ -42,9 +42,7 @@
         .pdo-overdue-progress-overlay { position: fixed; z-index: 2000; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(45,31,23,.28); }
         .pdo-overdue-progress-card { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border: 1px solid #eee4dd; border-radius: 12px; background: #fff; color: #531f00; box-shadow: 0 12px 36px rgba(40,24,14,.16); font-size: 13px; font-weight: 700; }
         .pdo-overdue-progress-card img { width: 34px; height: 34px; }
-        @media (max-width: 991px) {
-            .pdo-overdue-field { grid-column: span 6; }
-        }
+        @media (max-width: 991px) { .pdo-overdue-field { grid-column: span 6; } }
         @media (max-width: 767px) {
             .pdo-overdue-page { padding: 15px 10px 25px; }
             .pdo-overdue-heading { margin-bottom: 16px; }
@@ -55,120 +53,63 @@
             .pdo-overdue-buttons { width: 100%; }
             .pdo-overdue-buttons input { flex: 1 1 145px; }
         }
-        @media (max-width: 480px) {
-            .pdo-overdue-field { grid-column: span 12; }
-            .pdo-overdue-results-heading { align-items: flex-start; }
-        }
+        @media (max-width: 480px) { .pdo-overdue-field { grid-column: span 12; } .pdo-overdue-results-heading { align-items: flex-start; } }
     </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <asp:ScriptManager ID="ScriptManager1" runat="server" ScriptMode="Release" />
-
     <asp:UpdateProgress ID="updProgress" AssociatedUpdatePanelID="UpdatePanel1" runat="server">
         <ProgressTemplate>
-            <div class="pdo-overdue-progress-overlay">
-                <div class="pdo-overdue-progress-card">
-                    <img alt="" src="../Imgs/waiting.gif" />
-                    <span>Preparing your office overdue report...</span>
-                </div>
-            </div>
+            <div class="pdo-overdue-progress-overlay"><div class="pdo-overdue-progress-card"><img alt="" src="../Imgs/waiting.gif" /><span>Preparing your office overdue report...</span></div></div>
         </ProgressTemplate>
     </asp:UpdateProgress>
-
     <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <div class="container-fluid pdo-overdue-page">
                 <asp:Panel ID="Panel1" runat="server">
                     <div class="pdo-overdue-heading">
                         <div class="pdo-overdue-heading-mark" aria-hidden="true">&#9888;</div>
-                        <div>
-                            <div class="pdo-overdue-eyebrow">Department officer reports</div>
-                            <h1>Overdue Grievance Details</h1>
-                            <p>Review grievances that have crossed their prescribed time-bound period.</p>
-                        </div>
+                        <div><div class="pdo-overdue-eyebrow">Department officer reports</div><h1>Overdue Grievance Details</h1><p>Review grievances that have crossed their prescribed time-bound period.</p></div>
                     </div>
-
                     <section class="pdo-overdue-card pdo-overdue-filter-card" aria-labelledby="pdoOverdueScopeHeading">
-                        <div class="pdo-overdue-card-heading">
-                            <div>
-                                <h2 id="pdoOverdueScopeHeading">Your authorized office scope</h2>
-                                <p>These values come from your authenticated login and cannot be changed here.</p>
-                            </div>
-                        </div>
-
+                        <div class="pdo-overdue-card-heading"><div><h2 id="pdoOverdueScopeHeading">Your authorized office scope</h2><p>These values come from your authenticated login and cannot be changed here.</p></div></div>
                         <asp:HiddenField ID="hidCSRF" runat="server" />
                         <asp:Label ID="lblReportScope" runat="server" CssClass="pdo-overdue-scope-note" />
-
                         <div class="pdo-overdue-filter-grid">
                             <div class="pdo-overdue-field">
-                                <asp:Label ID="Label2" runat="server" CssClass="pdo-overdue-field-label"
-                                    AssociatedControlID="DDL_State" Text="State / ರಾಜ್ಯ" />
-                                <asp:DropDownList ID="DDL_State" CssClass="form-control" runat="server"
-                                    DataSourceID="SqlDataSource1" DataTextField="State_name_Eng"
-                                    DataValueField="State_code" Enabled="False" />
+                                <asp:Label ID="Label2" runat="server" CssClass="pdo-overdue-field-label" AssociatedControlID="DDL_State" Text="State /" />
+                                <asp:DropDownList ID="DDL_State" CssClass="form-control" runat="server" DataSourceID="SqlDataSource1" DataTextField="State_name_Eng" DataValueField="State_code" Enabled="False" />
                             </div>
                             <div class="pdo-overdue-field">
-                                <asp:Label ID="Label3" runat="server" CssClass="pdo-overdue-field-label"
-                                    AssociatedControlID="DDL_District" Text="District / ಜಿಲ್ಲೆ" />
-                                <asp:DropDownList ID="DDL_District" CssClass="form-control" runat="server"
-                                    DataSourceID="SqlDataSource2" DataTextField="district_name_Eng"
-                                    DataValueField="district_code" Enabled="False" />
+                                <asp:Label ID="Label3" runat="server" CssClass="pdo-overdue-field-label" AssociatedControlID="DDL_District" Text="District /" />
+                                <asp:DropDownList ID="DDL_District" CssClass="form-control" runat="server" DataSourceID="SqlDataSource2" DataTextField="district_name_Eng" DataValueField="district_code" Enabled="False" />
                             </div>
                             <div class="pdo-overdue-field">
-                                <asp:Label ID="Label4" runat="server" CssClass="pdo-overdue-field-label"
-                                    AssociatedControlID="txtDepartment" Text="Department" />
-                                <asp:TextBox ID="txtDepartment" CssClass="form-control" runat="server"
-                                    ReadOnly="True" />
+                                <asp:Label ID="Label4" runat="server" CssClass="pdo-overdue-field-label" AssociatedControlID="txtDepartment" Text="Department" />
+                                <asp:TextBox ID="txtDepartment" CssClass="form-control" runat="server" ReadOnly="True" />
                             </div>
                             <div class="pdo-overdue-field">
-                                <asp:Label ID="Label5" runat="server" CssClass="pdo-overdue-field-label"
-                                    AssociatedControlID="txtOffice" Text="Office" />
-                                <asp:TextBox ID="txtOffice" CssClass="form-control" runat="server"
-                                    ReadOnly="True" />
+                                <asp:Label ID="Label5" runat="server" CssClass="pdo-overdue-field-label" AssociatedControlID="txtOffice" Text="Office" />
+                                <asp:TextBox ID="txtOffice" CssClass="form-control" runat="server" ReadOnly="True" />
                             </div>
                         </div>
-
-                        <asp:SqlDataSource ID="SqlDataSource1" runat="server"
-                            ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                            SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure" />
-                        <asp:SqlDataSource ID="SqlDataSource2" runat="server"
-                            ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                            SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
-                            <SelectParameters>
-                                <asp:SessionParameter Name="Scode" SessionField="Statecode" Type="String" />
-                            </SelectParameters>
+                        <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure" />
+                        <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
+                            <SelectParameters><asp:SessionParameter Name="Scode" SessionField="Statecode" Type="String" /></SelectParameters>
                         </asp:SqlDataSource>
-
                         <div class="pdo-overdue-filter-footer">
-                            <div class="pdo-overdue-filter-note">
-                                Both the on-screen report and Excel export are restricted to this login's department and office.
-                            </div>
+                            <div class="pdo-overdue-filter-note">Both the on-screen report and Excel export are restricted to this login's department and office.</div>
                             <div class="pdo-overdue-buttons">
-                                <asp:Button ID="Cmd_Show" CssClass="btn-pdo-overdue-primary" runat="server"
-                                    Text="Show report" OnClick="Cmd_Show_Click" />
-                                <asp:Button ID="Cmd_Excel" CssClass="btn-pdo-overdue-secondary" runat="server"
-                                    Text="Export to Excel" OnClick="Cmd_Excel_Click" Enabled="False" />
+                                <asp:Button ID="Cmd_Show" CssClass="btn-pdo-overdue-primary" runat="server" Text="Show report" OnClick="Cmd_Show_Click" />
+                                <asp:Button ID="Cmd_Excel" CssClass="btn-pdo-overdue-secondary" runat="server" Text="Export to Excel" OnClick="Cmd_Excel_Click" Enabled="False" />
                             </div>
                         </div>
                     </section>
-
                     <section class="pdo-overdue-card" aria-labelledby="pdoOverdueResultsHeading">
-                        <div class="pdo-overdue-results-heading">
-                            <div>
-                                <h2 id="pdoOverdueResultsHeading">Overdue applications</h2>
-                                <p>Only records assigned to your authenticated office are included.</p>
-                            </div>
-                            <div class="pdo-overdue-results-hint">Scroll horizontally to view all columns.</div>
-                        </div>
-
+                        <div class="pdo-overdue-results-heading"><div><h2 id="pdoOverdueResultsHeading">Overdue applications</h2><p>Only records assigned to your authenticated office are included.</p></div><div class="pdo-overdue-results-hint">Scroll horizontally to view all columns.</div></div>
                         <div class="pdo-overdue-table-wrap">
-                            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False"
-                                DataKeyNames="PGC NO" DataSourceID="SqlDataSource5"
-                                CssClass="pdo-overdue-grid" GridLines="None" CellPadding="0"
-                                UseAccessibleHeader="True" ShowHeaderWhenEmpty="True"
-                                OnRowDataBound="GridView1_RowDataBound"
-                                EmptyDataText="Select Show report to display overdue grievances.">
+                            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataKeyNames="PGC NO" DataSourceID="SqlDataSource5" CssClass="pdo-overdue-grid" GridLines="None" CellPadding="0" UseAccessibleHeader="True" ShowHeaderWhenEmpty="True" OnRowDataBound="GridView1_RowDataBound" EmptyDataText="Select Show report to display overdue grievances.">
                                 <Columns>
                                     <asp:BoundField DataField="PGC NO" HeaderText="PGC No" ReadOnly="True" />
                                     <asp:BoundField DataField="PGC Name" HeaderText="Applicant Name" />
@@ -180,11 +121,7 @@
                                     <asp:BoundField DataField="OverDue Days" HeaderText="Overdue Days" ReadOnly="True" />
                                 </Columns>
                             </asp:GridView>
-
-                            <asp:SqlDataSource ID="SqlDataSource5" runat="server"
-                                ConnectionString="<%$ ConnectionStrings:PGCCon %>"
-                                SelectCommand="dbo.OverDuePendency_Office_Qry" SelectCommandType="StoredProcedure"
-                                OnSelecting="SqlDataSource5_Selecting">
+                            <asp:SqlDataSource ID="SqlDataSource5" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="dbo.OverDuePendency_Office_Qry" SelectCommandType="StoredProcedure" OnSelecting="SqlDataSource5_Selecting">
                                 <SelectParameters>
                                     <asp:Parameter Name="Scode" Type="String" />
                                     <asp:Parameter Name="Dcode" Type="String" />
@@ -198,8 +135,6 @@
                 </asp:Panel>
             </div>
         </ContentTemplate>
-        <Triggers>
-            <asp:PostBackTrigger ControlID="Cmd_Excel" />
-        </Triggers>
+        <Triggers><asp:PostBackTrigger ControlID="Cmd_Excel" /></Triggers>
     </asp:UpdatePanel>
 </asp:Content>
