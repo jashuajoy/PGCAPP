@@ -92,8 +92,9 @@ BEGIN
             SET @ColumnPrefix = N'DCOffice';
         ELSE IF @NormalizedCategoryName = N'WATSAPP'
             SET @ColumnPrefix = N'WatsApp';
-        ELSE IF @NormalizedCategoryName LIKE N'DCPRIOR%'
-            SET @ColumnPrefix = N'DCPriorty';
+        -- DC Priority is not configured in dbo.Category_Mast; keep its old mapping disabled.
+        -- ELSE IF @NormalizedCategoryName LIKE N'DCPRIOR%'
+        --     SET @ColumnPrefix = N'DCPriorty';
         ELSE IF @NormalizedCategoryName = N'JANASPANDANA'
             SET @ColumnPrefix = N'Janaspandana';
         ELSE IF @NormalizedCategoryName = N'PGC'
