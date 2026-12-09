@@ -216,7 +216,12 @@
                                 <a class="dropdown-item" href="~/PGCReports/AbsReport.aspx" runat="server">Abstract Reports</a>
                                 <a class="dropdown-item" href="~/PGCReports/Telephone_Details.aspx" runat="server">Telephone List</a>
                                 <a class="dropdown-item" href="~/PGCReports/From_to_Date_Applications.aspx" runat="server">Application Between Dates</a>
+                                <% if (Session["Utype"] != null &&
+                                       (Session["Utype"].ToString() == "7" ||
+                                        Session["Utype"].ToString() == "8"))
+                                   { %>
                                 <a class="dropdown-item" href="~/PGCReports/DeptWise_Rep.aspx" runat="server">Department Wise Reports</a>
+                                <% } %>
                                 <a class="dropdown-item" href="~/PGCReports/OfficeWise_Rep.aspx" runat="server">Office Wise Reports</a>
                                 <a class="dropdown-item" href="~/PGCReports/CategoryWise_Rep.aspx" runat="server">Category Wise Reports</a>
                                 <a class="dropdown-item" href="~/PGCReports/Pendency_AllDept_Rep.aspx" runat="server">All Dept Reports</a>
