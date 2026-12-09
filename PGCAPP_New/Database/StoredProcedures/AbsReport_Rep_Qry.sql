@@ -26,7 +26,8 @@ BEGIN
     DECLARE
         @Sql NVARCHAR(MAX),
         @CategoryCode SMALLINT,
-        @CategoryName NVARCHAR(256);
+        @CategoryName NVARCHAR(256),
+        @ColumnPrefix NVARCHAR(256);
 
     SET @Sql =
         N'SELECT
@@ -53,6 +54,11 @@ BEGIN
 
     WHILE @@FETCH_STATUS = 0
     BEGIN
+        -- Match the stable field names expected by AbsReport.aspx.cs.
+        -- Category_mast stores display names such as 'DC Office'; the report
+        -- contract uses the compact alias 'DCOffice'.
+        SET @ColumnPrefix = REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N'');
+
         SET @Sql = @Sql +
             N',
               SUM(CASE
@@ -60,7 +66,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' AND a.pgc_status = ''C'' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Solved') +
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Solved') +
 
             N',
               SUM(CASE
@@ -68,7 +74,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' AND a.pgc_status = ''P'' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Pendency') +
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Pendency') +
 
             N',
               SUM(CASE
@@ -76,7 +82,7 @@ BEGIN
                       CONVERT(NVARCHAR(10), @CategoryCode) +
                       N' THEN 1
                       ELSE 0
-                  END) AS ' + QUOTENAME(@CategoryName + N'Total');
+                  END) AS ' + QUOTENAME(@ColumnPrefix + N'Total');
 
         FETCH NEXT FROM CategoryCursor
             INTO @CategoryCode, @CategoryName;
