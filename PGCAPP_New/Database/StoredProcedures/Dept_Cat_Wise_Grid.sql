@@ -36,10 +36,11 @@ BEGIN
     SET NOCOUNT ON;
 
     -- Do not execute this report for an invalid role, department or geographic scope.
-    IF @Deptcode IS NULL OR @Deptcode <= 0
+    IF @Scode IS NULL OR @Dcode IS NULL
+       OR @Deptcode IS NULL OR @Deptcode <= 0
         RETURN;
 
-    IF @UserType NOT IN (7, 8)
+    IF @UserType IS NULL OR @UserType NOT IN (7, 8)
         RETURN;
 
     IF @UserType = 7
@@ -58,7 +59,9 @@ BEGIN
     IF @pstatus NOT IN ('P', 'C', 'B')
         RETURN;
 
-    IF @yr IS NULL OR (@yr <> '0' AND LEN(@yr) <> 4)
+    IF @yr IS NULL
+       OR (@yr <> '0' AND
+           (LEN(@yr) <> 4 OR @yr LIKE '%[^0-9]%'))
         RETURN;
 
     SELECT
