@@ -90,6 +90,11 @@
                                    CssClass="monitor-nav-link">
                     </asp:HyperLink>
 
+                    <a href="<%= ResolveUrl("~/PGCMonitoring/DeptWise_Rep.aspx") %>"
+                       class="monitor-nav-link">
+                        Department Wise Reports
+                    </a>
+
                     <asp:HyperLink ID="lnkChangePassword"
                                    runat="server"
                                    NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
