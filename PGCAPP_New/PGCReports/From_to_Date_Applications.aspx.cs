@@ -58,6 +58,22 @@ namespace PGCAPP_New.PGCReports
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
+                return;
+            }
+
+            // This report is strictly limited to the logged-in user's assigned office.
+            // Refuse to run if the authenticated office context is missing or invalid.
+            short sessionDeptCode;
+            short sessionOffCode;
+
+            if (Session["Deptcode"] == null ||
+                Session["Offcode"] == null ||
+                !short.TryParse(Convert.ToString(Session["Deptcode"]), out sessionDeptCode) ||
+                !short.TryParse(Convert.ToString(Session["Offcode"]), out sessionOffCode))
+            {
+                Session.Clear();
+                Response.Redirect("~/sessionexpires.aspx");
+                return;
             }
             //if (Session["Utype"].ToString() == "3" || Session["Utype"].ToString() == "4" || Session["Utype"].ToString() == "5" || Session["Utype"].ToString() == "6")
             //{
