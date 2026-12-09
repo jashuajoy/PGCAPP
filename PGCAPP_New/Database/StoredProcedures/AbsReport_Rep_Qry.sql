@@ -90,6 +90,8 @@ BEGIN
             SET @ColumnPrefix = N'Government';
         ELSE IF @NormalizedCategoryName = N'DCOFFICE'
             SET @ColumnPrefix = N'DCOffice';
+        ELSE IF @NormalizedCategoryName = N'WATSAPP'
+            SET @ColumnPrefix = N'WatsApp';
         ELSE IF @NormalizedCategoryName LIKE N'DCPRIOR%'
             SET @ColumnPrefix = N'DCPriorty';
         ELSE IF @NormalizedCategoryName = N'JANASPANDANA'
@@ -163,7 +165,9 @@ BEGIN
     VALUES
         (N'GovernmentTotal'), (N'GovernmentSolved'), (N'GovernmentPendency'),
         (N'DCOfficeTotal'), (N'DCOfficeSolved'), (N'DCOfficePendency'),
-        (N'DCPriortyTotal'), (N'DCPriortySolved'), (N'DCPriortyPendency'),
+        (N'WatsAppTotal'), (N'WatsAppSolved'), (N'WatsAppPendency'),
+        -- DC Priority is not configured in dbo.Category_Mast.
+        -- (N'DCPriortyTotal'), (N'DCPriortySolved'), (N'DCPriortyPendency'),
         (N'JanaspandanaTotal'), (N'JanaspandanaSolved'), (N'JanaspandanaPendency'),
         (N'PGCTotal'), (N'PGCSolved'), (N'PGCPendency'),
         (N'PhoneinProgrammeTotal'), (N'PhoneinProgrammeSolved'), (N'PhoneinProgrammePendency'),
