@@ -57,7 +57,22 @@ BEGIN
         -- Match the stable field names expected by AbsReport.aspx.cs.
         -- Category_mast stores display names such as 'DC Office'; the report
         -- contract uses the compact alias 'DCOffice'.
-        SET @ColumnPrefix = REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N'');
+        SET @ColumnPrefix =
+            REPLACE(
+                REPLACE(
+                    REPLACE(
+                        REPLACE(LTRIM(RTRIM(@CategoryName)), N' ', N''),
+                        NCHAR(9), N''
+                    ),
+                    NCHAR(10), N''
+                ),
+                NCHAR(13), N''
+            );
+
+        -- Keep the legacy report field spelling used by AbsReport_DataSet.xsd
+        -- and AbsReport.rdlc, while accepting either category-master spelling.
+        IF UPPER(@ColumnPrefix) IN (N'DCPRIORITY', N'DCPRIORTY')
+            SET @ColumnPrefix = N'DCPriorty';
 
         SET @Sql = @Sql +
             N',
