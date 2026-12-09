@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace PGCAPP_New.PGCReports {
+namespace PGCAPP_New.PGCMonitoring {
     
     
     public partial class OfficeWise_Rep {

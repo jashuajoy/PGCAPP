@@ -24,6 +24,9 @@ namespace PGCAPP_New.PGCMonitoring
         private const string DepartmentWiseReportPage =
             "~/PGCMonitoring/DeptWise_Rep.aspx";
 
+        private const string OfficeWiseReportPage =
+            "~/PGCMonitoring/OfficeWise_Rep.aspx";
+
         private const string ChangePasswordPage =
             "~/PGCStateAdm/Password_Change.aspx";
 
@@ -265,6 +268,16 @@ namespace PGCAPP_New.PGCMonitoring
             if (string.Equals(
                     currentPage,
                     DepartmentWiseReportPage,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // Both TP and ZP monitoring officers can open the office report.
+            // The report page and SQL procedures independently enforce geographic scope.
+            if (string.Equals(
+                    currentPage,
+                    OfficeWiseReportPage,
                     StringComparison.OrdinalIgnoreCase))
             {
                 return true;

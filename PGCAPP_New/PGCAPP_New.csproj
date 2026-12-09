@@ -171,7 +171,9 @@
     <Content Include="PGCMonitoring\DeptWise_Rep.aspx" />
     <Content Include="PGCReports\From_to_Date_Applications.aspx" />
     <Content Include="PGCReports\Notices.aspx" />
-    <Content Include="PGCReports\OfficeWise_Rep.aspx" />
+    <Content Include="PGCMonitoring\OfficeWise_Rep.aspx" />
+    <Content Include="Database\StoredProcedures\Office_Cat_Wise_Grid.sql" />
+    <Content Include="Database\StoredProcedures\Office_Combo_Qry.sql" />
     <Content Include="PGCReports\Overdue_Rep.aspx" />
     <Content Include="PGCReports\Pendency_AllDept_Rep.aspx" />
     <Content Include="PGCReports\Print.aspx" />
@@ -540,11 +542,11 @@
     <Compile Include="PGCReports\Notices.aspx.designer.cs">
       <DependentUpon>Notices.aspx</DependentUpon>
     </Compile>
-    <Compile Include="PGCReports\OfficeWise_Rep.aspx.cs">
+    <Compile Include="PGCMonitoring\OfficeWise_Rep.aspx.cs">
       <DependentUpon>OfficeWise_Rep.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="PGCReports\OfficeWise_Rep.aspx.designer.cs">
+    <Compile Include="PGCMonitoring\OfficeWise_Rep.aspx.designer.cs">
       <DependentUpon>OfficeWise_Rep.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCReports\Overdue_Rep.aspx.cs">
