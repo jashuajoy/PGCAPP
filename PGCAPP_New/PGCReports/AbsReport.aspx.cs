@@ -344,9 +344,9 @@ namespace PGCAPP_New.PGCReports
 
         private void BindOfficeDetails(
             DataTable source,
-            long districtReceived,
-            long districtDisposed,
-            long districtPending)
+            long officeReceived,
+            long officeDisposed,
+            long officePending)
         {
             DataTable officeData = source.Copy();
 
@@ -407,9 +407,9 @@ namespace PGCAPP_New.PGCReports
                         SumReportColumn(source, item[3]).ToString("N0");
                 }
 
-                footer.Cells[cellIndex++].Text = districtReceived.ToString("N0");
-                footer.Cells[cellIndex++].Text = districtDisposed.ToString("N0");
-                footer.Cells[cellIndex].Text = districtPending.ToString("N0");
+                footer.Cells[cellIndex++].Text = officeReceived.ToString("N0");
+                footer.Cells[cellIndex++].Text = officeDisposed.ToString("N0");
+                footer.Cells[cellIndex].Text = officePending.ToString("N0");
             }
         }
 
