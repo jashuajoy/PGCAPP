@@ -246,20 +246,20 @@ namespace PGCAPP_New.PGCMonitoring
 
         private DataTable GetActionHistory(SqlConnection con, string pgcNo)
         {
-            const string sql = @"
-                SELECT
-                    PGC_no,
-                    Slno,
-                    Action_Date,
-                    Action_Taken,
-                    Created_By
-                FROM dbo.Action_Details
-                WHERE PGC_no = @PgcNo
-                ORDER BY Action_Date DESC, Slno DESC;";
-
-            using (SqlCommand cmd = new SqlCommand(sql, con))
+            using (SqlCommand cmd = new SqlCommand("PGC_ActionHistory_Grid", con))
             {
-                cmd.Parameters.Add("@PgcNo", SqlDbType.VarChar, 14).Value = pgcNo;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@Pgcno", SqlDbType.VarChar, 14).Value = pgcNo;
+                cmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value = StateCode;
+                cmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value = DistrictCode;
+                cmd.Parameters.Add("@Deptcode", SqlDbType.SmallInt).Value =
+                    Convert.ToInt16(DepartmentCode);
+
+                SqlParameter talukParameter =
+                    cmd.Parameters.Add("@Talukcode", SqlDbType.VarChar, 7);
+                talukParameter.Value = CurrentUserType == TpUserType
+                    ? (object)CurrentTalukCode
+                    : DBNull.Value;
 
                 DataTable table = new DataTable();
 
