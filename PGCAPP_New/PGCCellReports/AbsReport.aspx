@@ -1,7 +1,8 @@
-<%@ Page Title="PGC Cell Abstract Report" Language="C#" MasterPageFile="~/PGC/PGCSite.Master" AutoEventWireup="true" CodeBehind="AbsReport.aspx.cs" Inherits="PGCAPP_New.PGCCellReports.AbsReport" %>
+<%@ Page Title="PGC Cell Abstract Report" Language="C#" MasterPageFile="~/PGC/PGCSite.Master" AutoEventWireup="true" CodePage="65001" CodeBehind="AbsReport.aspx.cs" Inherits="PGCAPP_New.PGCCellReports.AbsReport" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <meta charset="utf-8" />
     <style>
         .abstract-report-page {
             max-width: 1700px;
