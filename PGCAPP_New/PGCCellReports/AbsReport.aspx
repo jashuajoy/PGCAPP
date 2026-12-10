@@ -534,7 +534,7 @@
                     </asp:Panel>
 
                     <div class="abstract-report-note">
-                        Source categories and their totals are retained from the existing abstract-report data procedure. The detailed taluk table can be scrolled horizontally on smaller screens.
+                        Source categories and totals follow the existing abstract-report structure; this PGC Cell report groups them by Taluk. The detailed taluk table can be scrolled horizontally on smaller screens.
                     </div>
                 </asp:Panel>
             </div>
