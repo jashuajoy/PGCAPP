@@ -278,6 +278,7 @@
                                                         <asp:HyperLink ID="HyperLink2" runat="server"></asp:HyperLink>
                                                       </ItemTemplate>
                                                    </asp:TemplateField>
+                                                    <asp:BoundField DataField="Action_By" HeaderText="Action By" ReadOnly="True" />
                                                 </Columns>
                                                 <EditRowStyle BackColor="#7C6F57" />
                                                 <FooterStyle BackColor="#1C5E55" Font-Bold="True" ForeColor="White" />
@@ -290,7 +291,7 @@
                                                 <SortedDescendingCellStyle BackColor="#D4DFE1" />
                                                 <SortedDescendingHeaderStyle BackColor="#15524A" />
                                             </asp:GridView>   
-                                            <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Officer_ActionTaken_Grid" SelectCommandType="StoredProcedure">
+                                            <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="PGC_ActionHistory_Grid" SelectCommandType="StoredProcedure">
                                                 <SelectParameters>
                                                     <asp:ControlParameter ControlID="txt_PGCNo" DefaultValue="0" Name="Pgcno" PropertyName="Text" Type="String" />
                                                 </SelectParameters>

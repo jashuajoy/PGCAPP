@@ -68,12 +68,16 @@ namespace PGCAPP_New
                 {
                     DetailsView1.DataSourceID = "";
                     DetailsView1.DataBind();
+                    GridViewActionHistory.DataSourceID = "";
+                    GridViewActionHistory.DataBind();
                 }
                 else
                 {
                     DetailsView1.DataSourceID = "SqlDataSource1";
                     DetailsView1.DataBind();
 
+                    GridViewActionHistory.DataSourceID = "SqlDataSourceActionHistory";
+                    GridViewActionHistory.DataBind();
                 }
                 AssignCSRFToken();
             }
