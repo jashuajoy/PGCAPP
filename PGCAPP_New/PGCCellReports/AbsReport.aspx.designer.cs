@@ -300,13 +300,13 @@ namespace PGCAPP_New.PGCCellReports
         protected global::System.Web.UI.WebControls.Literal litTotalPending;
 
         /// <summary>
-        /// litOfficeCount control.
+        /// litTalukCount control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litOfficeCount;
+        protected global::System.Web.UI.WebControls.Literal litTalukCount;
 
         /// <summary>
         /// gvSourceSummary control.
@@ -318,12 +318,12 @@ namespace PGCAPP_New.PGCCellReports
         protected global::System.Web.UI.WebControls.GridView gvSourceSummary;
 
         /// <summary>
-        /// gvOfficeDetails control.
+        /// gvTalukDetails control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvOfficeDetails;
+        protected global::System.Web.UI.WebControls.GridView gvTalukDetails;
     }
 }
