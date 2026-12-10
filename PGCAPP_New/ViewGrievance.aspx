@@ -257,12 +257,144 @@
                 padding: 8px;
             }
         }
-        .action-history-card { margin-top: 22px; }
-        .action-history-table { width: 100%; margin-bottom: 0; color: #352a24; }
-        .action-history-table th { background: #f7eee8; color: #531f00; font-size: 12px; white-space: nowrap; }
-        .action-history-table td { vertical-align: top; font-size: 13px; white-space: pre-wrap; }
+        .action-history-card {
+            margin-top: 22px;
+        }
+
+        .action-history-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+        }
+
+        .action-history-table {
+            width: 100%;
+            min-width: 760px;
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+            color: #352a24;
+            font-size: 13px;
+        }
+
+        .action-history-table th {
+            padding: 14px 16px;
+            border: 0;
+            border-bottom: 2px solid #531f00;
+            background: #762b00;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: .045em;
+            text-align: left;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .action-history-table td {
+            padding: 14px 16px;
+            border: 0;
+            border-bottom: 1px solid #eee7e2;
+            background: #fff;
+            color: #42362f;
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: top;
+        }
+
+        .action-history-table .action-history-row-alt td {
+            background: #fcf8f5;
+        }
+
+        .action-history-table tbody tr:hover td {
+            background: #f7eee8;
+        }
+
+        .action-history-table th:first-child,
+        .action-history-table td:first-child {
+            width: 145px;
+            white-space: nowrap;
+        }
+
+        .action-history-table th:nth-child(2),
+        .action-history-table td:nth-child(2) {
+            width: 105px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .action-history-table th:nth-child(3),
+        .action-history-table td:nth-child(3) {
+            min-width: 350px;
+        }
+
         .action-history-table th:last-child,
-        .action-history-table td:last-child { min-width: 190px; }
+        .action-history-table td:last-child {
+            min-width: 190px;
+        }
+
+        .action-history-text {
+            min-width: 300px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .action-history-actor {
+            display: inline-block;
+            max-width: 260px;
+            border: 1px solid #ead8cc;
+            border-radius: 7px;
+            padding: 5px 9px;
+            background: #fbf6f2;
+            color: #65351b;
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .action-history-empty td {
+            padding: 28px !important;
+            background: #fcf8f5 !important;
+            color: #786b62 !important;
+            text-align: center;
+        }
+
+        @media (max-width: 767px) {
+            .action-history-card {
+                margin-top: 16px;
+            }
+
+            .action-history-table {
+                min-width: 700px;
+            }
+
+            .action-history-table th,
+            .action-history-table td {
+                padding: 11px 12px;
+            }
+        }
+
+        @media print {
+            .action-history-table {
+                min-width: 0;
+                font-size: 11px;
+            }
+
+            .action-history-table th,
+            .action-history-table td {
+                padding: 7px;
+                color: #222 !important;
+                background: #fff !important;
+                border: 1px solid #bbb;
+            }
+
+            .action-history-actor {
+                border: 0;
+                padding: 0;
+                background: transparent;
+                color: #222;
+            }
+        }
 
     </style>
 </asp:Content>
@@ -350,25 +482,42 @@
 
                     <asp:HiddenField ID="HPGCno" runat="server" />
 
-                    <section class="grievance-card action-history-card">
+                    <section class="grievance-card action-history-card" aria-labelledby="actionHistoryHeading">
                         <div class="grievance-card-heading">
-                            <h2>Action History</h2>
-                            <p>Actions recorded by the public and concerned officers.</p>
+                            <h2 id="actionHistoryHeading">Action History</h2>
+                            <p>A chronological record of actions submitted by the public and the concerned officers.</p>
                         </div>
-                        <div class="grievance-details-wrap">
+                        <div class="action-history-table-wrap" role="region" aria-label="Grievance action history" tabindex="0">
                             <asp:GridView ID="GridViewActionHistory" runat="server"
                                 AutoGenerateColumns="False"
                                 DataSourceID="SqlDataSourceActionHistory"
-                                CssClass="table table-striped table-bordered action-history-table"
+                                CssClass="table action-history-table"
                                 GridLines="None"
+                                CellPadding="0"
+                                UseAccessibleHeader="True"
                                 EmptyDataText="No action history is available for this grievance."
                                 ShowHeaderWhenEmpty="False">
+                                <HeaderStyle CssClass="action-history-header" />
+                                <RowStyle CssClass="action-history-row" />
+                                <AlternatingRowStyle CssClass="action-history-row-alt" />
+                                <EmptyDataRowStyle CssClass="action-history-empty" />
                                 <Columns>
                                     <asp:BoundField DataField="Action_Date" HeaderText="Action Date"
-                                        DataFormatString="{0:dd-MM-yyyy}" HtmlEncode="False" />
+                                        DataFormatString="{0:dd MMM yyyy}" HtmlEncode="False" />
                                     <asp:BoundField DataField="SLNo" HeaderText="Action No." />
-                                    <asp:BoundField DataField="Action_Taken" HeaderText="Action Taken" />
-                                    <asp:BoundField DataField="Action_By" HeaderText="Action By" />
+                                    <asp:TemplateField HeaderText="Action Taken">
+                                        <ItemTemplate>
+                                            <div class="action-history-text">
+                                                <asp:Literal ID="litHistoryAction" runat="server" Mode="Encode"
+                                                    Text='<%# Eval("Action_Taken") %>' />
+                                            </div>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Action By">
+                                        <ItemTemplate>
+                                            <span class="action-history-actor"><%#: Eval("Action_By") %></span>
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
                                 </Columns>
                             </asp:GridView>
                         </div>
