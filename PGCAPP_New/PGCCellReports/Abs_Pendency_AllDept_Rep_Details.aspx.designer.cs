@@ -20,6 +20,11 @@ namespace PGCAPP_New.PGCCellReports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager ScriptManager1;
+
+        /// <summary>
+        /// updProgress control.
+        /// </summary>
+        protected global::System.Web.UI.UpdateProgress updProgress;
         
         /// <summary>
         /// UpdatePanel1 control.
