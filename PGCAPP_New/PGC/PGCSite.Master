@@ -7,6 +7,16 @@
     <title></title>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <style type="text/css">
+        /* Open PGC navigation dropdowns on hover for desktop; retain click on touch screens. */
+        @media (min-width: 992px) {
+            .navbar .nav-item.dropdown:hover > .dropdown-menu,
+            .navbar .nav-item.dropdown:focus-within > .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+        }
+    </style>
 
     <link href="../Content/bootstrap.min.css" rel="stylesheet" />
     <link href="../css/CustomStylesheet.css" rel="stylesheet" />
