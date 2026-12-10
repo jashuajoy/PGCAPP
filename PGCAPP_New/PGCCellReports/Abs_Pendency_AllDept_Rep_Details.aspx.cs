@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+using System;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -9,27 +7,16 @@ namespace PGCAPP_New.PGCCellReports
 {
     public partial class Abs_Pendency_AllDept_Rep_Details : System.Web.UI.Page
     {
-        string Page_Token = "";
+        private string Page_Token = String.Empty;
+
         private void AssignCSRFToken()
         {
-            //Create a unique and random string
-            string CSRF_Token = System.Guid.NewGuid().ToString();
-
-            //First get the current page name
-            string page_name = System.IO.Path.GetFileName(System.
-                Web.HttpContext.Current.Request.Url.AbsolutePath);
-
-            //Create the name of the session variable for the current page
-            //string page_token = page_name + "_ID";
-            Page_Token = "PGCCell_" + page_name + "_ID";
-
-            // Assign the CSRF token  to the session variable.
-            Session[Page_Token] = CSRF_Token;
-
-            //Finally assign the CSRF token to a hidden field
-            hidCSRF.Value = CSRF_Token;
+            string csrfToken = Guid.NewGuid().ToString();
+            string pageName = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
+            Page_Token = "PGCCell_" + pageName + "_ID";
+            Session[Page_Token] = csrfToken;
+            hidCSRF.Value = csrfToken;
         }
-
 
         protected void Page_PreInit(object sender, EventArgs e)
         {
@@ -40,22 +27,33 @@ namespace PGCAPP_New.PGCCellReports
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
+                return;
             }
-            else
-            {
-                this.MasterPageFile = Session["MasterPage"].ToString();
-            }
+
+            MasterPageFile = Session["MasterPage"].ToString();
         }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["loginid"] == null || Session["AuthToken"] == null ||
+            if (Session["loginid"] == null ||
+                Session["AuthToken"] == null ||
                 Request.Cookies["AuthToken"] == null ||
-                !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value) ||
-                Session["Statecode"] == null || Session["Distcode"] == null ||
-                Session["Utype"] == null || Session["Utype"].ToString() != "3" ||
-                Session["ParentURL"] == null ||
-                !System.Configuration.ConfigurationManager.AppSettings["ParentURL"].ToString()
-                    .Contains(Convert.ToString(Session["ParentURL"])))
+                !String.Equals(Convert.ToString(Session["AuthToken"]),
+                    Request.Cookies["AuthToken"].Value, StringComparison.Ordinal) ||
+                Session["Statecode"] == null ||
+                Session["Distcode"] == null ||
+                Session["Utype"] == null ||
+                Convert.ToString(Session["Utype"]) != "3" ||
+                Session["ParentURL"] == null)
+            {
+                Session.Clear();
+                Response.Redirect("~/sessionexpires.aspx");
+                return;
+            }
+
+            string allowedParentUrls = System.Configuration.ConfigurationManager.AppSettings["ParentURL"];
+            if (String.IsNullOrEmpty(allowedParentUrls) ||
+                !allowedParentUrls.Contains(Convert.ToString(Session["ParentURL"])))
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
@@ -66,7 +64,6 @@ namespace PGCAPP_New.PGCCellReports
             {
                 Session.LCID = 2057;
 
-                // Never trust the state/district supplied by the link.
                 string sessionState = Convert.ToString(Session["Statecode"]);
                 string sessionDistrict = Convert.ToString(Session["Distcode"]);
                 string requestedState = Request.QueryString["scode"];
@@ -126,27 +123,27 @@ namespace PGCAPP_New.PGCCellReports
 
         protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[0].Visible = false;
-                e.Row.Cells[1].Visible = false;
-                e.Row.Cells[5].Visible = false;
-            }
-            else if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                e.Row.Cells[0].Visible = false;
-                e.Row.Cells[1].Visible = false;
-                e.Row.Cells[5].Visible = false;
+            if (e.Row.RowType != DataControlRowType.DataRow)
+                return;
 
-            }
+            int statusColumnIndex = e.Row.Cells.Count - 1;
+            string status = Convert.ToString(DataBinder.Eval(e.Row.DataItem, "Status"));
+
+            e.Row.Cells[statusColumnIndex].CssClass = "pgc-status-cell";
+            if (String.Equals(status, "Pending", StringComparison.OrdinalIgnoreCase))
+                e.Row.Cells[statusColumnIndex].CssClass += " pgc-status-pending";
+            else if (String.Equals(status, "Closed", StringComparison.OrdinalIgnoreCase))
+                e.Row.Cells[statusColumnIndex].CssClass += " pgc-status-closed";
         }
 
         protected void Link_Print_Click(object sender, EventArgs e)
         {
-            //System.Threading.Thread.Sleep(3000);
             Session["ctrl"] = GridView1;
-            ClientScript.RegisterStartupScript(this.GetType(), "onclick", "<script language=javascript>window.open('Print.aspx','PrintMe','width=500px,scrollbars=1');</script>");
-            //ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:window.close('PrintAck.aspx')", true);
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "printPendencyDetails",
+                "window.open('Print.aspx','PrintMe','width=1100,height=800,scrollbars=1');",
+                true);
         }
 
         protected void Cmd_Back_Click(object sender, EventArgs e)
