@@ -297,8 +297,7 @@
                                 AutoGenerateRows="False" DataKeyNames="PGC NO"
                                 DataSourceID="SqlDataSource1" GridLines="None"
                                 CssClass="grievance-details"
-                                EmptyDataText="No grievance details were found for this reference number."
-                                UseAccessibleHeader="True">
+                                EmptyDataText="No grievance details were found for this reference number.">
                                 <Fields>
                                     <asp:BoundField DataField="State Name" HeaderText="State" SortExpression="State Name" />
                                     <asp:BoundField DataField="District Name" HeaderText="District" SortExpression="District Name" />
