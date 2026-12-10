@@ -90,7 +90,7 @@ namespace PGCAPP_New.PGCCellReports
                     !short.TryParse(deptCode, out parsedDept) ||
                     !short.TryParse(officeCode, out parsedOffice) ||
                     !short.TryParse(category, out parsedCategory) ||
-                    parsedCategory < 1 || parsedCategory > 8)
+                    parsedCategory < 1)
                 {
                     Response.Redirect("~/PGCCellReports/Pendency_AllDept_Rep.aspx");
                     return;
