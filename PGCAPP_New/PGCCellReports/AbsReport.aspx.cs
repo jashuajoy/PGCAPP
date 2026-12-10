@@ -441,9 +441,9 @@ namespace PGCAPP_New.PGCCellReports
                         SumReportColumn(source, item[3]).ToString("N0");
                 }
 
-                footer.Cells[cellIndex++].Text = talukReceived.ToString("N0");
-                footer.Cells[cellIndex++].Text = talukDisposed.ToString("N0");
-                footer.Cells[cellIndex].Text = talukPending.ToString("N0");
+                footer.Cells[cellIndex++].Text = districtReceived.ToString("N0");
+                footer.Cells[cellIndex++].Text = districtDisposed.ToString("N0");
+                footer.Cells[cellIndex].Text = districtPending.ToString("N0");
             }
         }
 
