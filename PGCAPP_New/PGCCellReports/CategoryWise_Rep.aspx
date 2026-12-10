@@ -457,7 +457,7 @@
                                 CssClass="category-grid" DataKeyNames="PGC NO" DataSourceID="SqlDataSource4"
                                 OnRowDataBound="GridView1_RowDataBound"
                                 EmptyDataText="Run the report to view results."
-                                EmptyDataRowStyle-CssClass="category-grid-empty"
+                                <EmptyDataRowStyle CssClass="category-grid-empty" />
                                 UseAccessibleHeader="True">
                                 <Columns>
                                     <asp:BoundField DataField="State Name" HeaderText="State" SortExpression="State Name" />
