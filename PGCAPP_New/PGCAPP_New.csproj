@@ -1,4 +1,4 @@
-﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')" />
   <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -165,6 +165,7 @@
     <Content Include="PGCOfficers\PGCRemainder_details.aspx" />
     <Content Include="PGCOfficers\RemainderImgLetter.aspx" />
     <Content Include="PGCReports\AbsReport.aspx" />
+    <Content Include="PGCCellReports\AbsReport.aspx" />
     <Content Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx" />
     <Content Include="PGCReports\CategoryWise_Rep.aspx" />
     <Content Include="PGCReports\CategoryWise_SMS_Details.aspx" />
@@ -174,6 +175,7 @@
     <Content Include="PGCMonitoring\OfficeWise_Rep.aspx" />
     <Content Include="PGCMonitoring\Overdue_Rep.aspx" />
     <Content Include="Database\StoredProcedures\Office_Cat_Wise_Grid.sql" />
+    <Content Include="Database\StoredProcedures\PGCCell_AbsReport_Rep_Qry.sql" />
     <Content Include="Database\StoredProcedures\Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGC_Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCDetails_Insert.sql" />
@@ -503,6 +505,13 @@
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="PGCReports\AbsReport.aspx.designer.cs">
+      <DependentUpon>AbsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCCellReports\AbsReport.aspx.cs">
+      <DependentUpon>AbsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCCellReports\AbsReport.aspx.designer.cs">
       <DependentUpon>AbsReport.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx.cs">
