@@ -90,19 +90,23 @@ namespace PGCAPP_New.PGCOfficers
             if (IsPostBack == false)
             {
                 AssignCSRFToken();
+
+                // Display the one-time success message after the save redirect.
+                // The browser is now on a GET request, so refreshing cannot repeat the POST.
+                if (Session["PGCActionDetails_SaveSuccess"] != null)
+                {
+                    Session.Remove("PGCActionDetails_SaveSuccess");
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        this.GetType(),
+                        "PGCActionDetails_SaveSuccess",
+                        "alert('Action Details updated Successfully. ...');",
+                        true);
+                }
             }
-            else if (IsPostBack == true) { AssignCSRFToken(); }
             else
             {
-                if (hidCSRF.Value.ToString() != Session[Page_Token].ToString())
-                {
-                    Session.Clear();
-                    Response.Redirect("~/sessionexpires.aspx");
-                }
-                else
-                {
-                    AssignCSRFToken();
-                }
+                AssignCSRFToken();
             }
         }
 
@@ -286,14 +290,12 @@ namespace PGCAPP_New.PGCOfficers
                     gen.LoginActivityInsert(Session["loginid"].ToString(), 10, strActionOn);
 
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Action Details updated Successfully. ...')", true);
-                    GridView1.DataSourceID = "SqlDataSource6";
-                    GridView1.DataBind();
-                    PGCno.Value = "0";
-                    txt_Subject.Text = "";
-                    txt_ActionDetails.Text = "";
-                    GridView2.DataSourceID = "SqlDataSource8";
-                    GridView2.DataBind();
+                    // Post/Redirect/Get: store a one-time success message and redirect
+                    // so refreshing the page issues a GET instead of resubmitting this POST.
+                    Session["PGCActionDetails_SaveSuccess"] = true;
+                    Response.Redirect(Request.RawUrl, false);
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
 
                 }
                 catch (Exception ex)
