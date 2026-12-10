@@ -190,6 +190,7 @@
     <Content Include="Database\StoredProcedures\PGC_Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCDetails_Insert.sql" />
     <Content Include="Database\StoredProcedures\TP_PGC_Action_Procedures.sql" />
+    <Content Include="Database\StoredProcedures\PGC_ActionHistory_Grid.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Monitoring_Qry.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Office_Qry.sql" />
     <Content Include="PGCReports\Overdue_Rep.aspx" />
