@@ -87,7 +87,7 @@ namespace PGCAPP_New.PGCCellReports
             }
             else
             {
-                Page_Token = Path.GetFileName(Request.Url.AbsolutePath) + "_ID";
+                Page_Token = "PGCCell_" + Path.GetFileName(Request.Url.AbsolutePath) + "_ID";
                 object expectedToken = Session[Page_Token];
 
                 if (expectedToken == null ||
