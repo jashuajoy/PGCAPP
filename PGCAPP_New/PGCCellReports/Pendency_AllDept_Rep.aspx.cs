@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Web;
 using System.Web.UI;
@@ -13,109 +12,212 @@ namespace PGCAPP_New.PGCCellReports
 {
     public partial class Pendency_AllDept_Rep : System.Web.UI.Page
     {
-        string Page_Token = "";
+        private string Page_Token = String.Empty;
+        private Exception _categoryLoadException;
+        private readonly List<ReportCategory> _reportCategories = new List<ReportCategory>();
+
+        private sealed class ReportCategory
+        {
+            public int Code { get; set; }
+            public string Name { get; set; }
+        }
+
+        protected override void OnInit(EventArgs e)
+        {
+            base.OnInit(e);
+            ConfigureGridColumns();
+        }
+
+        private void ConfigureGridColumns()
+        {
+            GridView1.Columns.Clear();
+
+            AddHiddenColumn("Scode");
+            AddHiddenColumn("Dcode");
+            AddHiddenColumn("Year");
+            AddHiddenColumn("action_dept");
+            AddHiddenColumn("office_code");
+            AddHiddenColumn("Talukcode");
+
+            GridView1.Columns.Add(new BoundField
+            {
+                DataField = "Department",
+                HeaderText = "Department",
+                SortExpression = "Department"
+            });
+
+            GridView1.Columns.Add(new BoundField
+            {
+                DataField = "Office Name",
+                HeaderText = "Office",
+                SortExpression = "Office Name"
+            });
+
+            try
+            {
+                string connectionString = System.Configuration.ConfigurationManager
+                    .ConnectionStrings["PGCCon"].ConnectionString;
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                using (SqlCommand command = new SqlCommand(
+                    "SELECT category_code, category_name_eng FROM dbo.Category_mast ORDER BY category_code",
+                    connection))
+                {
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string categoryName = Convert.ToString(reader["category_name_eng"]);
+                            if (String.IsNullOrWhiteSpace(categoryName))
+                                continue;
+
+                            int categoryCode = Convert.ToInt32(reader["category_code"]);
+                            _reportCategories.Add(new ReportCategory
+                            {
+                                Code = categoryCode,
+                                Name = categoryName
+                            });
+
+                            string detailUrl = "~/PGCCellReports/Abs_Pendency_AllDept_Rep_Details.aspx" +
+                                "?scode={0}&dcode={1}&yr={2}&deptcode={3}&officecode={4}" +
+                                "&cat=" + categoryCode + "&talukcode={5}";
+
+                            GridView1.Columns.Add(new HyperLinkField
+                            {
+                                HeaderText = categoryName,
+                                DataTextField = categoryName,
+                                DataNavigateUrlFields = "Scode,Dcode,Year,action_dept,office_code,Talukcode",
+                                DataNavigateUrlFormatString = detailUrl,
+                                Target = "_blank",
+                                NullDisplayText = "0"
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Keep the page available so the error can be logged through the normal report error handler.
+                _categoryLoadException = ex;
+            }
+
+            GridView1.Columns.Add(new BoundField
+            {
+                DataField = "Total",
+                HeaderText = "Total",
+                DataFormatString = "{0:N0}",
+                ItemStyle = { HorizontalAlign = HorizontalAlign.Right },
+                HeaderStyle = { HorizontalAlign = HorizontalAlign.Right }
+            });
+        }
+
+        private void AddHiddenColumn(string dataField)
+        {
+            GridView1.Columns.Add(new BoundField
+            {
+                DataField = dataField,
+                Visible = false
+            });
+        }
+
         private void AssignCSRFToken()
         {
-            //Create a unique and random string
-            string CSRF_Token = System.Guid.NewGuid().ToString();
-
-            //First get the current page name
-            string page_name = System.IO.Path.GetFileName(System.
-                Web.HttpContext.Current.Request.Url.AbsolutePath);
-
-            //Create the name of the session variable for the current page
-            //string page_token = page_name + "_ID";
-            Page_Token = "PGCCell_" + page_name + "_ID";
-
-            // Assign the CSRF token  to the session variable.
-            Session[Page_Token] = CSRF_Token;
-
-            //Finally assign the CSRF token to a hidden field
-            hidCSRF.Value = CSRF_Token;
+            string csrfToken = Guid.NewGuid().ToString();
+            string pageName = Path.GetFileName(Request.Url.AbsolutePath);
+            Page_Token = "PGCCell_" + pageName + "_ID";
+            Session[Page_Token] = csrfToken;
+            hidCSRF.Value = csrfToken;
         }
 
         protected void Page_PreInit(object sender, EventArgs e)
         {
-            Response.ContentEncoding = new System.Text.UTF8Encoding(false);
+            Response.ContentEncoding = new UTF8Encoding(false);
             Response.Charset = "utf-8";
 
             if (Session["MasterPage"] == null)
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
+                return;
             }
-            else
-            {
-                this.MasterPageFile = Session["MasterPage"].ToString();
-            }
+
+            MasterPageFile = Session["MasterPage"].ToString();
         }
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["loginid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null
-                || !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            if (Session["Statecode"] == null || Session["Distcode"] == null ||
-                Session["Utype"] == null || Session["Utype"].ToString() != "3")
+            if (Session["loginid"] == null ||
+                Session["AuthToken"] == null ||
+                Request.Cookies["AuthToken"] == null ||
+                !String.Equals(
+                    Convert.ToString(Session["AuthToken"]),
+                    Request.Cookies["AuthToken"].Value,
+                    StringComparison.Ordinal))
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
                 return;
             }
-            //if (Session["Utype"].ToString() == "3" || Session["Utype"].ToString() == "4" || Session["Utype"].ToString() == "5" || Session["Utype"].ToString() == "6")
-            //{
-            //    Session.Clear();
-            //    Response.Redirect("~/sessionexpires.aspx");
-            //}
 
-            //CSRF Checking
+            if (Session["Statecode"] == null ||
+                Session["Distcode"] == null ||
+                Session["Utype"] == null ||
+                Convert.ToString(Session["Utype"]) != "3")
+            {
+                Session.Clear();
+                Response.Redirect("~/sessionexpires.aspx");
+                return;
+            }
+
             if (Session["ParentURL"] == null)
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
+                return;
             }
 
-            if (!(System.Configuration.ConfigurationManager.AppSettings["ParentURL"].ToString().Contains(Session["ParentURL"].ToString())))
+            string allowedParentUrls = System.Configuration.ConfigurationManager.AppSettings["ParentURL"];
+            if (String.IsNullOrEmpty(allowedParentUrls) ||
+                !allowedParentUrls.Contains(Convert.ToString(Session["ParentURL"])))
             {
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
+                return;
             }
 
-            if (IsPostBack == false)
+            if (!IsPostBack)
             {
                 Session.LCID = 2057;
+
                 DDL_State.DataSourceID = "SqlDataSource1";
                 DDL_State.DataBind();
-                DDL_State.SelectedValue = Server.HtmlEncode(Session["Statecode"].ToString());
+                SelectSessionValue(DDL_State, "Statecode");
                 DDL_State.Enabled = false;
+
                 DDL_District.DataSourceID = "SqlDataSource2";
                 DDL_District.DataBind();
-                DDL_District.SelectedValue = Server.HtmlEncode(Session["Distcode"].ToString());
+                SelectSessionValue(DDL_District, "Distcode");
                 DDL_District.Enabled = false;
+
                 DDL_Taluk.DataSourceID = "SqlDataSource5";
                 DDL_Taluk.DataBind();
-                Cmd_Excel.Enabled = false;
-                Session.LCID = 2057;
 
-                GridView1.DataSourceID = "";
-                GridView1.DataBind();
-                AssignCSRFToken();
+                DDL_Year.DataSourceID = "SqlDataSource6";
+                DDL_Year.DataBind();
+
+                Cmd_Excel.Enabled = false;
             }
-            else if (IsPostBack == true) { AssignCSRFToken(); }
-            else
-            {
-                if (hidCSRF.Value.ToString() != Session[Page_Token].ToString())
-                {
-                    Session.Clear();
-                    Response.Redirect("~/sessionexpires.aspx");
-                }
-                else
-                {
-                    AssignCSRFToken();
-                }
-            }
+
+            AssignCSRFToken();
+        }
+
+        private void SelectSessionValue(DropDownList list, string sessionKey)
+        {
+            string value = Convert.ToString(Session[sessionKey]);
+            if (!String.IsNullOrEmpty(value) && list.Items.FindByValue(value) != null)
+                list.SelectedValue = value;
         }
 
         protected void DDL_Taluk_DataBound(object sender, EventArgs e)
@@ -132,115 +234,157 @@ namespace PGCAPP_New.PGCCellReports
 
         protected void Cmd_Show_Click(object sender, EventArgs e)
         {
+            if (!ValidateFilters())
+                return;
 
-            if (DDL_District.SelectedValue == "0" || DDL_State.SelectedValue == "0")
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select State/District ....')", true);
-                return;
-            }
-            
-            if (DDL_Year.SelectedValue == "-- Select Year --" )
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Select Year ....')", true);
-                return;
-            }
             try
             {
-                GridView1.DataSourceID = "SqlDataSource4";
-                GridView1.DataBind();
-                if (GridView1.Rows.Count != 0)
-                { Cmd_Excel.Enabled = true; }
-                else
-                {
-                    Cmd_Excel.Enabled = false;
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Data Not Available ....')", true);
-                }
+                BindPendencyReport();
+                Cmd_Excel.Enabled = GridView1.Rows.Count > 0;
+
+                if (GridView1.Rows.Count == 0)
+                    ShowAlert("No pending applications were found for the selected filters.");
             }
             catch (Exception ex)
             {
-                MyErrors err1 = new MyErrors();
-                string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                string errno = err1.Err_Insert(a);
-                Session["ErrNo"] = errno;
-                Response.Redirect("~/ErrorPage.aspx");
+                LogReportError(ex);
             }
         }
 
+        private bool ValidateFilters()
+        {
+            if (String.IsNullOrWhiteSpace(DDL_State.SelectedValue) ||
+                DDL_State.SelectedValue == "0" ||
+                String.IsNullOrWhiteSpace(DDL_District.SelectedValue) ||
+                DDL_District.SelectedValue == "0")
+            {
+                ShowAlert("State and district details are required.");
+                return false;
+            }
+
+            if (String.IsNullOrWhiteSpace(DDL_Year.SelectedValue) ||
+                DDL_Year.SelectedValue == "-- Select Year --")
+            {
+                ShowAlert("Please select a year.");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void BindPendencyReport()
+        {
+            if (_categoryLoadException != null)
+                throw new InvalidOperationException(
+                    "Unable to load the category list used by the pendency report.",
+                    _categoryLoadException);
+
+            string connectionString = System.Configuration.ConfigurationManager
+                .ConnectionStrings["PGCCon"].ConnectionString;
+
+            DataTable reportData = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlCommand command = new SqlCommand("PGCCell_Pendency_AllDept_Rep", connection))
+            {
+                command.CommandType = CommandType.StoredProcedure;
+                command.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value = DDL_State.SelectedValue;
+                command.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value = DDL_District.SelectedValue;
+                command.Parameters.Add("@yr", SqlDbType.VarChar, 4).Value = DDL_Year.SelectedValue;
+                command.Parameters.Add("@Talukcode", SqlDbType.VarChar, 7).Value =
+                    String.IsNullOrWhiteSpace(DDL_Taluk.SelectedValue) ? "0" : DDL_Taluk.SelectedValue;
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    adapter.Fill(reportData);
+            }
+
+            foreach (ReportCategory category in _reportCategories)
+            {
+                if (!reportData.Columns.Contains(category.Name))
+                {
+                    throw new InvalidOperationException(
+                        "The pendency procedure did not return the expected category column: " +
+                        category.Name + ".");
+                }
+            }
+
+            GridView1.DataSource = reportData;
+            GridView1.DataBind();
+        }
+
+        private void ShowAlert(string message)
+        {
+            string encodedMessage = HttpUtility.JavaScriptStringEncode(message);
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "reportAlert",
+                "alert('" + encodedMessage + "');",
+                true);
+        }
+
+        private void LogReportError(Exception ex)
+        {
+            try
+            {
+                MyErrors errors = new MyErrors();
+                string description =
+                    "USER NAME: " + Convert.ToString(Session["loginid"]) +
+                    " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path) +
+                    " EXCEPTION DESCRIPTION: " + ex;
+                Session["ErrNo"] = errors.Err_Insert(description);
+            }
+            finally
+            {
+                Response.Redirect("~/ErrorPage.aspx");
+            }
+        }
 
         public override void VerifyRenderingInServerForm(Control control)
         {
-            // its required to be overriden because we are rendering server control at client side for export to excel operation
+            // Required for rendering the GridView as an Excel-compatible HTML table.
         }
+
         protected void Cmd_Excel_Click(object sender, EventArgs e)
         {
+            if (!ValidateFilters())
+                return;
+
             try
             {
+                BindPendencyReport();
+
+                if (GridView1.Rows.Count == 0)
+                {
+                    Cmd_Excel.Enabled = false;
+                    ShowAlert("No data is available to export.");
+                    return;
+                }
+
                 Response.Clear();
-                Response.AddHeader("content-disposition", "attachment;filename=PGCCell_PendencyAbs.xls");
-                Response.Charset = "";
-                Response.ContentType = "application/vnd.xls";
+                Response.Buffer = true;
+                Response.AddHeader(
+                    "content-disposition",
+                    "attachment;filename=PGCCell_PendencyByDepartment.xls");
+                Response.Charset = String.Empty;
+                Response.ContentType = "application/vnd.ms-excel";
                 Response.ContentEncoding = Encoding.Unicode;
                 Response.BinaryWrite(Encoding.Unicode.GetPreamble());
-                StringWriter StringWriter = new System.IO.StringWriter();
-                HtmlTextWriter HtmlTextWriter = new HtmlTextWriter(StringWriter);
-                GridView1.RenderControl(HtmlTextWriter);
-                Response.Write(StringWriter.ToString());
 
-                HttpContext.Current.Response.Flush(); // Sends all currently buffered output to the client.
-                HttpContext.Current.Response.SuppressContent = true;  // Gets or sets a value indicating whether to send HTTP content to the client.
-                HttpContext.Current.ApplicationInstance.CompleteRequest(); // Causes ASP.NET to bypass all events and filtering in the HTTP pipeline chain of execution and directly execute the EndRequest event.
+                using (StringWriter writer = new StringWriter())
+                using (HtmlTextWriter htmlWriter = new HtmlTextWriter(writer))
+                {
+                    GridView1.RenderControl(htmlWriter);
+                    Response.Write(writer.ToString());
+                }
+
+                HttpContext.Current.Response.Flush();
+                HttpContext.Current.Response.SuppressContent = true;
+                HttpContext.Current.ApplicationInstance.CompleteRequest();
             }
             catch (Exception ex)
             {
-                MyErrors err1 = new MyErrors();
-                string a = "USER NAME: " + Session["loginid"].ToString() + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                string errno = err1.Err_Insert(a);
-                Session["ErrNo"] = errno;
-                Response.Redirect("~/ErrorPage.aspx");
-            }
-
-        }
-
-        protected void GridView1_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (e.Row.RowType == DataControlRowType.Header)
-            {
-                e.Row.Cells[0].Visible = false;
-                e.Row.Cells[1].Visible = false;
-                e.Row.Cells[2].Visible = false;
-                e.Row.Cells[3].Visible = false;
-                e.Row.Cells[4].Visible = false;
-                e.Row.Cells[8].Visible = false;
-                e.Row.Cells[10].Visible = false;
-                e.Row.Cells[12].Visible = false;
-                e.Row.Cells[14].Visible = false;
-                e.Row.Cells[16].Visible = false;
-                e.Row.Cells[18].Visible = false;
-                e.Row.Cells[20].Visible = false;
-                e.Row.Cells[22].Visible = false;
-                e.Row.Cells[5].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[6].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[23].HorizontalAlign = HorizontalAlign.Right;
-
-            }
-            else if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                e.Row.Cells[0].Visible = false;
-                e.Row.Cells[1].Visible = false;
-                e.Row.Cells[2].Visible = false;
-                e.Row.Cells[3].Visible = false;
-                e.Row.Cells[4].Visible = false;
-                e.Row.Cells[8].Visible = false;
-                e.Row.Cells[10].Visible = false;
-                e.Row.Cells[12].Visible = false;
-                e.Row.Cells[14].Visible = false;
-                e.Row.Cells[16].Visible = false;
-                e.Row.Cells[18].Visible = false;
-                e.Row.Cells[20].Visible = false;
-                e.Row.Cells[22].Visible = false;
-                e.Row.Cells[5].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[6].HorizontalAlign = HorizontalAlign.Left;
-                e.Row.Cells[23].HorizontalAlign = HorizontalAlign.Right;
+                LogReportError(ex);
             }
         }
     }
