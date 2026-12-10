@@ -91,7 +91,6 @@ namespace PGCAPP_New.PGCCellReports
                                 DataNavigateUrlFields = "Scode,Dcode,Year,action_dept,office_code,Talukcode",
                                 DataNavigateUrlFormatString = detailUrl,
                                 Target = "_blank",
-                                NullDisplayText = "0"
                             });
                         }
                     }
