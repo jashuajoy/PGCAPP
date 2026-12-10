@@ -184,6 +184,7 @@
     <Content Include="Database\StoredProcedures\PGCCell_Category_Wise_Grid.sql" />
     <Content Include="Database\StoredProcedures\PGCCell_Pendency_AllDept_Rep.sql" />
     <Content Include="Database\StoredProcedures\Office_Combo_Qry.sql" />
+    <Content Include="Database\StoredProcedures\Telephone_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGC_Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCDetails_Insert.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Monitoring_Qry.sql" />
@@ -959,7 +960,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="PGCReports\AbsReport.rdlc" />
-    <EmbeddedResource Include="PGCReports\Telephone_Details.rdlc" />
   </ItemGroup>
   <ItemGroup />
   <PropertyGroup>
