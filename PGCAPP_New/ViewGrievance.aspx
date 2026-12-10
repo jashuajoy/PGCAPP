@@ -72,7 +72,7 @@
         }
 
         .grievance-actions .btn {
-            min-height: 40px;
+            min-height: 20px;
             border-radius: 8px;
             padding: 9px 17px;
             font-size: 12px;
@@ -96,6 +96,7 @@
             border: 1px solid #762b00;
             background: #762b00;
             color: #fff;
+            width: auto;
         }
 
         .grievance-actions .btn-close:hover,
