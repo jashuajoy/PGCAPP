@@ -158,6 +158,7 @@
     <Content Include="nofile.htm" />
     <Content Include="PGCDistrictAdm\AdmMainpage.aspx" />
     <Content Include="PGCMonitoring\GrievanceDetails.aspx" />
+    <Content Include="PGCMonitoring\PGCAction_Details.aspx" />
     <Content Include="PGCMonitoring\MonitoringSite.css" />
     <Content Include="PGCOfficers\ImgLetter.aspx" />
     <Content Include="PGCOfficers\OfficerMainPage.aspx" />
@@ -188,6 +189,7 @@
     <Content Include="Database\StoredProcedures\Telephone_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGC_Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCDetails_Insert.sql" />
+    <Content Include="Database\StoredProcedures\TP_PGC_Action_Procedures.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Monitoring_Qry.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Office_Qry.sql" />
     <Content Include="PGCReports\Overdue_Rep.aspx" />
@@ -374,6 +376,13 @@
     </Compile>
     <Compile Include="PGCMonitoring\GrievanceDetails.aspx.designer.cs">
       <DependentUpon>GrievanceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCMonitoring\PGCAction_Details.aspx.cs">
+      <DependentUpon>PGCAction_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCMonitoring\PGCAction_Details.aspx.designer.cs">
+      <DependentUpon>PGCAction_Details.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCMonitoring\MonitoringSite.Master.cs">
       <DependentUpon>MonitoringSite.Master</DependentUpon>

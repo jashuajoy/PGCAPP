@@ -90,6 +90,14 @@
                                    CssClass="monitor-nav-link">
                     </asp:HyperLink>
 
+                    <asp:HyperLink ID="lnkActionTaken"
+                                   runat="server"
+                                   NavigateUrl="~/PGCMonitoring/PGCAction_Details.aspx"
+                                   CssClass="monitor-nav-link"
+                                   Visible="False">
+                        Action Taken
+                    </asp:HyperLink>
+
                     <a href="../PGCMonitoring/DeptWise_Rep.aspx"
                        class="monitor-nav-link">
                         Department Wise Reports
