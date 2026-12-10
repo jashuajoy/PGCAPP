@@ -1,11 +1,16 @@
 USE [bidarpgc]
 GO
+
+IF OBJECT_ID(N'dbo.PGCCell_AbsReport_Rep_Qry', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE dbo.PGCCell_AbsReport_Rep_Qry AS BEGIN SET NOCOUNT ON; END');
+GO
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE PROCEDURE [dbo].[PGCCell_AbsReport_Rep_Qry]
+ALTER PROCEDURE [dbo].[PGCCell_AbsReport_Rep_Qry]
 (
     @Scode VARCHAR(2),
     @Dcode VARCHAR(4),
