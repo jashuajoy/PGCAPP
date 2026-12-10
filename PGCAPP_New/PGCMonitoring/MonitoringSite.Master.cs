@@ -16,6 +16,7 @@ namespace PGCAPP_New.PGCMonitoring
         private const string ZpUserType = "8";
 
         private const string TpDashboard = "~/PGCTP/TPMainPage.aspx";
+        private const string TpActionPage = "~/PGCMonitoring/PGCAction_Details.aspx";
         private const string ZpDashboard = "~/PGCZP/ZPMainPage.aspx";
 
         private const string GrievanceDetailsPage =
@@ -296,6 +297,15 @@ namespace PGCAPP_New.PGCMonitoring
                 return true;
             }
 
+            // Only TP users may open the action-taking page.
+            if (string.Equals(
+                    currentPage,
+                    TpActionPage,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return _userType == TpUserType;
+            }
+
             // TP users can access only the TP dashboard.
             if (_userType == TpUserType)
             {
@@ -324,6 +334,11 @@ namespace PGCAPP_New.PGCMonitoring
         private void LoadUserDetails()
         {
             string userType = GetSessionValue("Utype");
+
+            // Action taking is available only to TP monitoring logins.
+            lnkActionTaken.Visible = userType == TpUserType;
+            if (lnkActionTaken.Visible)
+                lnkActionTaken.NavigateUrl = ResolveUrl(TpActionPage);
 
             // Display login ID.
             litLoginId.Text = GetSessionValue("loginid");
