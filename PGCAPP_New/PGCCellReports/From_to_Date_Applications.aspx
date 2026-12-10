@@ -126,7 +126,7 @@
 
         .applications-filter-grid {
             display: grid;
-            grid-template-columns: repeat(12, minmax(0, 1fr));
+            grid-template-columns: repeat(14, minmax(0, 1fr));
             gap: 17px 15px;
         }
 
@@ -410,8 +410,12 @@
         }
 
         @media (max-width: 1199px) {
+            .applications-filter-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
             .applications-field {
-                grid-column: span 4;
+                grid-column: span 1;
             }
         }
 
@@ -444,8 +448,12 @@
                 gap: 14px;
             }
 
+            .applications-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .applications-field {
-                grid-column: span 6;
+                grid-column: span 1;
             }
 
             .applications-filter-footer {
@@ -462,8 +470,12 @@
         }
 
         @media (max-width: 480px) {
+            .applications-filter-grid {
+                grid-template-columns: 1fr;
+            }
+
             .applications-field {
-                grid-column: span 12;
+                grid-column: span 1;
             }
 
             .applications-heading-meta {
