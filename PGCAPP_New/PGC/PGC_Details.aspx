@@ -77,18 +77,18 @@
                                             </div>
                                         </div>
                                         <div class="col-6">
-                                            <asp:Label ID="Label6" runat="server" Text="Hobli/ ಹೊಬ್ಲಿ:"></asp:Label>
+                                            <asp:Label ID="Label6" runat="server" Text="Gram Panchayat/ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ:"></asp:Label>
                                             <span style="font-size: 15pt; font-family: Arial; color: red">*</span>
                                             <div class="form-group">
-                                                <asp:DropDownList ID="DDL_Hobli" CssClass="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource4" DataTextField="Hobli_name_eng" DataValueField="Hobli_code" ValidationGroup="VGroup3"></asp:DropDownList>
-                                                <asp:SqlDataSource ID="SqlDataSource4" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Hobli_Combo_Qry" SelectCommandType="StoredProcedure">
+                                                <asp:DropDownList ID="DDL_Panchayat" CssClass="form-control" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource4" DataTextField="Panchayat_name_eng" DataValueField="Panchayat_code" ValidationGroup="VGroup3"></asp:DropDownList>
+                                                <asp:SqlDataSource ID="SqlDataSource4" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Panchayat_Combo_Qry" SelectCommandType="StoredProcedure">
                                                     <SelectParameters>
                                                         <asp:ControlParameter ControlID="DDL_State" DefaultValue="0" Name="Scode" PropertyName="SelectedValue" Type="String" />
                                                         <asp:ControlParameter ControlID="DDL_District" DefaultValue="0" Name="Dcode" PropertyName="SelectedValue" Type="String" />
                                                         <asp:ControlParameter ControlID="DDL_Taluk" DefaultValue="0" Name="Tcode" PropertyName="SelectedValue" Type="String" />
                                                     </SelectParameters>
                                                 </asp:SqlDataSource>
-                                                <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ControlToValidate="DDL_Hobli" Display="None" ErrorMessage="Select Hobli" ForeColor="Red" InitialValue="0" SetFocusOnError="True" ValidationGroup="VGroup3"></asp:RequiredFieldValidator>
+                                                <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ControlToValidate="DDL_Panchayat" Display="None" ErrorMessage="Select Gram Panchayat" ForeColor="Red" InitialValue="0" SetFocusOnError="True" ValidationGroup="VGroup3"></asp:RequiredFieldValidator>
                                                 <ajaxToolkit:ValidatorCalloutExtender ID="RequiredFieldValidator7_ValidatorCalloutExtender" runat="server" BehaviorID="RequiredFieldValidator7_ValidatorCalloutExtender" TargetControlID="RequiredFieldValidator7">
                                                 </ajaxToolkit:ValidatorCalloutExtender>
                                             </div>
@@ -101,12 +101,12 @@
                                             <span style="font-size: 15pt; font-family: Arial; color: red">*</span>
                                             <div class="form-group">
                                                 <asp:DropDownList ID="DDL_Village" CssClass="form-control" runat="server" DataSourceID="SqlDataSource5" DataTextField="Village_name_eng" DataValueField="Village_code" ValidationGroup="VGroup3"></asp:DropDownList>
-                                                <asp:SqlDataSource ID="SqlDataSource5" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="HobliVillage_Combo_Qry" SelectCommandType="StoredProcedure">
+                                                <asp:SqlDataSource ID="SqlDataSource5" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="PanchayatVillage_Combo_Qry" SelectCommandType="StoredProcedure">
                                                     <SelectParameters>
                                                         <asp:ControlParameter ControlID="DDL_State" DefaultValue="0" Name="Scode" PropertyName="SelectedValue" Type="String" />
                                                         <asp:ControlParameter ControlID="DDL_District" DefaultValue="0" Name="Dcode" PropertyName="SelectedValue" Type="String" />
                                                         <asp:ControlParameter ControlID="DDL_Taluk" DefaultValue="0" Name="Tcode" PropertyName="SelectedValue" Type="String" />
-                                                        <asp:ControlParameter ControlID="DDL_Hobli" DefaultValue="0" Name="Hcode" PropertyName="SelectedValue" Type="String" />
+                                                        <asp:ControlParameter ControlID="DDL_Panchayat" DefaultValue="0" Name="Pcode" PropertyName="SelectedValue" Type="String" />
                                                     </SelectParameters>
                                                 </asp:SqlDataSource>
                                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator8" runat="server" ControlToValidate="DDL_Village" Display="None" ErrorMessage="Select Village" ForeColor="Red" InitialValue="0" SetFocusOnError="True" ValidationGroup="VGroup3"></asp:RequiredFieldValidator>
@@ -126,6 +126,38 @@
                                                 </ajaxToolkit:ValidatorCalloutExtender>
                                                 
                                             </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <asp:Label ID="Label18" runat="server" Text="Scheme/ ಯೋಜನೆ:"></asp:Label>
+                                            <span style="font-size: 15pt; font-family: Arial; color: red">*</span>
+                                            <div class="form-group">
+                                                <asp:DropDownList ID="DDL_Scheme" CssClass="form-control" runat="server"
+                                                    DataSourceID="SqlDataSource10" DataTextField="Scheme_Name" DataValueField="Scheme_ID"
+                                                    AutoPostBack="True" OnSelectedIndexChanged="DDL_Scheme_SelectedIndexChanged"
+                                                    OnDataBound="DDL_Scheme_DataBound" ValidationGroup="VGroup3">
+                                                </asp:DropDownList>
+                                                <asp:SqlDataSource ID="SqlDataSource10" runat="server"
+                                                    ConnectionString="<%$ ConnectionStrings:PGCCon %>"
+                                                    SelectCommand="SELECT Scheme_ID, Scheme_Name FROM dbo.Scheme_Mast WHERE State_Code = @Scode AND District_Code = @Dcode AND Is_Active = 1 ORDER BY Display_Order, Scheme_Name">
+                                                    <SelectParameters>
+                                                        <asp:ControlParameter ControlID="DDL_State" Name="Scode" PropertyName="SelectedValue" Type="String" />
+                                                        <asp:ControlParameter ControlID="DDL_District" Name="Dcode" PropertyName="SelectedValue" Type="String" />
+                                                    </SelectParameters>
+                                                </asp:SqlDataSource>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <asp:Panel ID="pnlSchemeIssue" runat="server" Visible="false">
+                                                <asp:Label ID="Label19" runat="server" Text="Related Issue/ ಸಂಬಂಧಿತ ಸಮಸ್ಯೆ:"></asp:Label>
+                                                <div class="form-group">
+                                                    <asp:DropDownList ID="DDL_SchemeIssue" runat="server" CssClass="form-control" Enabled="false">
+                                                        <asp:ListItem Value="0">-- Select Related Issue --</asp:ListItem>
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </asp:Panel>
                                         </div>
                                     </div>
 
