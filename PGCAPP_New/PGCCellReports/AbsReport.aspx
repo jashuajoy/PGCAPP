@@ -384,7 +384,7 @@
 
                         <div class="row g-3 align-items-end">
                             <div class="col-12 col-md-6 col-xl-2">
-                                <asp:Label ID="Label2" runat="server" CssClass="form-label" AssociatedControlID="DDL_State" Text="State / ರಾಜ್ಯ" />
+                                <asp:Label ID="Label2" runat="server" CssClass="form-label" AssociatedControlID="DDL_State" Text="State / &#xCB0;&#xCBE;&#xC9C;&#xCCD;&#xCAF;" />
                                 <span class="report-required-mark">*</span>
                                 <asp:DropDownList ID="DDL_State" CssClass="form-select" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource1" DataTextField="State_name_Eng" DataValueField="State_code" ValidationGroup="VGroup3" Enabled="False" />
                                 <asp:SqlDataSource ID="SqlDataSource1" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="State_Combo_Qry" SelectCommandType="StoredProcedure" />
@@ -393,7 +393,7 @@
                             </div>
 
                             <div class="col-12 col-md-6 col-xl-2">
-                                <asp:Label ID="Label3" runat="server" CssClass="form-label" AssociatedControlID="DDL_District" Text="District / ಜಿಲ್ಲೆ" />
+                                <asp:Label ID="Label3" runat="server" CssClass="form-label" AssociatedControlID="DDL_District" Text="District / &#xC9C;&#xCBF;&#xCB2;&#xCCD;&#xCB2;&#xCC6;" />
                                 <span class="report-required-mark">*</span>
                                 <asp:DropDownList ID="DDL_District" CssClass="form-select" runat="server" AutoPostBack="True" DataSourceID="SqlDataSource2" DataTextField="district_name_Eng" DataValueField="district_code" ValidationGroup="VGroup3" Enabled="False" />
                                 <asp:SqlDataSource ID="SqlDataSource2" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="District_Combo_Qry" SelectCommandType="StoredProcedure">
@@ -406,7 +406,7 @@
                             </div>
 
                             <div class="col-12 col-md-6 col-xl-2">
-                                <asp:Label ID="Label17" runat="server" CssClass="form-label" AssociatedControlID="DDL_Taluk" Text="Taluk / ತಾಲ್ಲೂಕು" />
+                                <asp:Label ID="Label17" runat="server" CssClass="form-label" AssociatedControlID="DDL_Taluk" Text="Taluk / &#xCA4;&#xCBE;&#xCB2;&#xCCD;&#xCB2;&#xCC2;&#xC95;&#xCC1;" />
                                 <asp:DropDownList ID="DDL_Taluk" CssClass="form-select" runat="server"
                                     DataSourceID="SqlDataSource4" DataTextField="taluk_name_eng" DataValueField="taluk_code"
                                     OnDataBound="DDL_Taluk_DataBound">
