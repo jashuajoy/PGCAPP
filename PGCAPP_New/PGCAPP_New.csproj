@@ -167,6 +167,9 @@
     <Content Include="PGCReports\AbsReport.aspx" />
     <Content Include="PGCCellReports\AbsReport.aspx" />
     <Content Include="PGCCellReports\From_to_Date_Applications.aspx" />
+    <Content Include="PGCCellReports\CategoryWise_Rep.aspx" />
+    <Content Include="PGCCellReports\Pendency_AllDept_Rep.aspx" />
+    <Content Include="PGCCellReports\Abs_Pendency_AllDept_Rep_Details.aspx" />
     <Content Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx" />
     <Content Include="PGCReports\CategoryWise_Rep.aspx" />
     <Content Include="PGCReports\CategoryWise_SMS_Details.aspx" />
@@ -178,6 +181,8 @@
     <Content Include="Database\StoredProcedures\Office_Cat_Wise_Grid.sql" />
     <Content Include="Database\StoredProcedures\PGCCell_AbsReport_Rep_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCCell_From_To_Date_Applications_Grid.sql" />
+    <Content Include="Database\StoredProcedures\PGCCell_Category_Wise_Grid.sql" />
+    <Content Include="Database\StoredProcedures\PGCCell_Pendency_AllDept_Rep.sql" />
     <Content Include="Database\StoredProcedures\Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGC_Office_Combo_Qry.sql" />
     <Content Include="Database\StoredProcedures\PGCDetails_Insert.sql" />
@@ -522,6 +527,27 @@
     </Compile>
     <Compile Include="PGCCellReports\From_to_Date_Applications.aspx.designer.cs">
       <DependentUpon>From_to_Date_Applications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCCellReports\CategoryWise_Rep.aspx.cs">
+      <DependentUpon>CategoryWise_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCCellReports\CategoryWise_Rep.aspx.designer.cs">
+      <DependentUpon>CategoryWise_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCCellReports\Pendency_AllDept_Rep.aspx.cs">
+      <DependentUpon>Pendency_AllDept_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCCellReports\Pendency_AllDept_Rep.aspx.designer.cs">
+      <DependentUpon>Pendency_AllDept_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCCellReports\Abs_Pendency_AllDept_Rep_Details.aspx.cs">
+      <DependentUpon>Abs_Pendency_AllDept_Rep_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCCellReports\Abs_Pendency_AllDept_Rep_Details.aspx.designer.cs">
+      <DependentUpon>Abs_Pendency_AllDept_Rep_Details.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCReports\Abs_Pendency_AllDept_Rep_Details.aspx.cs">
       <DependentUpon>Abs_Pendency_AllDept_Rep_Details.aspx</DependentUpon>
