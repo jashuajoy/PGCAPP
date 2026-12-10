@@ -266,7 +266,7 @@
                             </div>
 
                             <div class="small text-muted mt-2">
-                                Recorded by: <%#: Eval("Created_By") %>
+                                Action By: <%#: Eval("Action_By") %>
                             </div>
                         </div>
                     </ItemTemplate>
