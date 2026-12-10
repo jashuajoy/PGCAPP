@@ -373,10 +373,9 @@ namespace PGCAPP_New.PGC
                             cmd.Parameters.Add("@PGstat", SqlDbType.VarChar, 2).Value = "P";
                             cmd.Parameters.Add("@createdby", SqlDbType.VarChar, 50).Value = Session["loginid"].ToString();
                             cmd.Parameters.Add("@Actdet", SqlDbType.NVarChar, 3000).Value = "Forwarded from " + Session["Deptname"].ToString() + " - " + Session["Officename"].ToString() + " on " + DateTime.Now.ToString();
+                            cmd.Parameters.Add("@NewNum", SqlDbType.VarChar, 14).Direction = ParameterDirection.Output;
                             cmd.Parameters.Add("@Scheme_ID", SqlDbType.Int).Value = schemeIdValue;
                             cmd.Parameters.Add("@Scheme_Issue_ID", SqlDbType.Int).Value = schemeIssueIdValue;
-
-                            cmd.Parameters.Add("@NewNum", SqlDbType.VarChar, 14).Direction = ParameterDirection.Output;
 
                             con.Open();
                             cmd.ExecuteNonQuery();
