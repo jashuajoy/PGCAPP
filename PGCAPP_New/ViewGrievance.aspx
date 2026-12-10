@@ -1,4 +1,4 @@
-<%@ Page Title="View Grievance" Language="C#" MasterPageFile="~/MainSite.Master" AutoEventWireup="true" CodeBehind="ViewGrievance.aspx.cs" Inherits="PGCAPP_New.ViewGrievance" %>
+<%@ Page Title="View Grievance" Language="C#" MasterPageFile="~/MainSite.Master" AutoEventWireup="true" CodePage="65001" CodeBehind="ViewGrievance.aspx.cs" Inherits="PGCAPP_New.ViewGrievance" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
