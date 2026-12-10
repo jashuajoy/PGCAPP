@@ -402,9 +402,8 @@
                             </div>
 
                             <div class="category-field">
-                                <asp:Label ID="Label4" runat="server" AssociatedControlID="DDL_Category" CssClass="category-field-label" Text="Category">
-                                    <span class="category-required-mark">*</span>
-                                </asp:Label>
+                                <asp:Label ID="Label4" runat="server" AssociatedControlID="DDL_Category" CssClass="category-field-label" Text="Category" />
+                                <span class="category-required-mark">*</span>
                                 <asp:DropDownList ID="DDL_Category" runat="server" CssClass="form-control"
                                     DataSourceID="SqlDataSource3" DataTextField="Category_name_eng" DataValueField="Category_code" />
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator6" runat="server" ControlToValidate="DDL_Category"
