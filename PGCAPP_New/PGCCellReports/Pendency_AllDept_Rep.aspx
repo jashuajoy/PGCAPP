@@ -399,7 +399,7 @@
                             <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False"
                                 CssClass="pendency-grid" GridLines="None" CellPadding="0"
                                 EmptyDataText="Run the report to view results."
-                                EmptyDataRowStyle-CssClass="pendency-empty"
+                                <EmptyDataRowStyle CssClass="pendency-empty" />
                                 UseAccessibleHeader="True" />
                         </div>
                     </section>
