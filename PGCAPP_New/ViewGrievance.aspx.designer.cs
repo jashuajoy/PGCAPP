@@ -87,6 +87,16 @@ namespace PGCAPP_New
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource1;
 
         /// <summary>
+        /// GridViewActionHistory control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.GridView GridViewActionHistory;
+
+        /// <summary>
+        /// SqlDataSourceActionHistory control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSourceActionHistory;
+
+        /// <summary>
         /// HPGCno control.
         /// </summary>
         /// <remarks>
