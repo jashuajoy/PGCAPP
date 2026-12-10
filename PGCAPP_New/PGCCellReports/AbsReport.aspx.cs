@@ -36,6 +36,10 @@ namespace PGCAPP_New.PGCCellReports
 
         protected void Page_PreInit(object sender, EventArgs e)
         {
+            // Ensure Kannada labels are emitted using UTF-8, independent of IIS defaults.
+            Response.ContentEncoding = new System.Text.UTF8Encoding(false);
+            Response.Charset = "utf-8";
+
             if (Session["MasterPage"] == null)
             {
                 Session.Clear();
