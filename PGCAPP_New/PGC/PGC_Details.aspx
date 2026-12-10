@@ -244,7 +244,7 @@
                                             <span style="font-size: 15pt; font-family: Arial; color: red">*</span>
                                             <div class="form-group">
                                                 <asp:DropDownList ID="DDL_Office" CssClass="form-control" runat="server" ValidationGroup="VGroup3" DataSourceID="SqlDataSource9" DataTextField="Office_name_eng" DataValueField="office_code" OnSelectedIndexChanged="DDL_Office_SelectedIndexChanged" AutoPostBack="True"></asp:DropDownList>
-                                                <asp:SqlDataSource ID="SqlDataSource9" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Office_Combo_Qry" SelectCommandType="StoredProcedure">
+                                                <asp:SqlDataSource ID="SqlDataSource9" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="PGC_Office_Combo_Qry" SelectCommandType="StoredProcedure">
                                                     <SelectParameters>
                                                         <asp:ControlParameter ControlID="DDL_State" DefaultValue="0" Name="Scode" PropertyName="SelectedValue" Type="String" />
                                                         <asp:ControlParameter ControlID="DDL_District" DefaultValue="0" Name="Dcode" PropertyName="SelectedValue" Type="String" />
