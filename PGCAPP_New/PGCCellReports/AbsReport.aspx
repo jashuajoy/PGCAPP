@@ -67,7 +67,7 @@
         .card-total { border-left: 4px solid #762b00; }
         .card-disposed { border-left: 4px solid #198754; }
         .card-pending { border-left: 4px solid #d28a16; }
-        .card-offices { border-left: 4px solid #64748b; }
+        .card-taluks { border-left: 4px solid #64748b; }
 
         .summary-grid {
             display: grid;
@@ -156,7 +156,7 @@
             overflow-x: auto;
         }
 
-        .office-detail-table {
+        .taluk-detail-table {
             min-width: 2200px;
         }
 
@@ -457,9 +457,9 @@
                                 <div class="card-value"><asp:Literal ID="litTotalPending" runat="server" /></div>
                                 <div class="card-description">Awaiting disposal</div>
                             </div>
-                            <div class="dashboard-card card-offices">
+                            <div class="dashboard-card card-taluks">
                                 <div class="card-label">Taluks Covered</div>
-                                <div class="card-value"><asp:Literal ID="litOfficeCount" runat="server" /></div>
+                                <div class="card-value"><asp:Literal ID="litTalukCount" runat="server" /></div>
                                 <div class="card-description">Taluks included in this abstract</div>
                             </div>
                         </div>
@@ -487,7 +487,7 @@
                                 Received (R), Disposed (D) and Pending (P) counts are shown for every source, with overall totals for each taluk.
                             </div>
                             <div class="table-responsive">
-                                <asp:GridView ID="gvOfficeDetails" runat="server" AutoGenerateColumns="false" CssClass="dashboard-grid office-detail-table" GridLines="None" ShowFooter="true" UseAccessibleHeader="true" OnRowCreated="gvOfficeDetails_RowCreated">
+                                <asp:GridView ID="gvTalukDetails" runat="server" AutoGenerateColumns="false" CssClass="dashboard-grid taluk-detail-table" GridLines="None" ShowFooter="true" UseAccessibleHeader="true" OnRowCreated="gvTalukDetails_RowCreated">
                                     <Columns>
                                         <asp:BoundField DataField="SlNo" HeaderText="Sl. No." />
                                         <asp:BoundField DataField="talukName" HeaderText="Taluk" />
