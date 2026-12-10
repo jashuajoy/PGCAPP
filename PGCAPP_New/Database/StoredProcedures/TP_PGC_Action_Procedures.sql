@@ -91,7 +91,7 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
 
-    IF @PGstat NOT IN ('C', 'P')
+    IF @PGstat IS NULL OR @PGstat NOT IN ('C', 'P')
     BEGIN
         RAISERROR('Invalid grievance status.', 16, 1);
         RETURN;
