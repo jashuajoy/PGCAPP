@@ -34,6 +34,8 @@ namespace PGCAPP_New
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            Response.ContentEncoding = new System.Text.UTF8Encoding(false);
+            Response.Charset = "utf-8";
 
             //CSRF Checking
             if (Session["ParentURL"] == null)
