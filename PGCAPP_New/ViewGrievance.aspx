@@ -257,6 +257,13 @@
                 padding: 8px;
             }
         }
+        .action-history-card { margin-top: 22px; }
+        .action-history-table { width: 100%; margin-bottom: 0; color: #352a24; }
+        .action-history-table th { background: #f7eee8; color: #531f00; font-size: 12px; white-space: nowrap; }
+        .action-history-table td { vertical-align: top; font-size: 13px; white-space: pre-wrap; }
+        .action-history-table th:last-child,
+        .action-history-table td:last-child { min-width: 190px; }
+
     </style>
 </asp:Content>
 
@@ -342,6 +349,39 @@
                     </asp:SqlDataSource>
 
                     <asp:HiddenField ID="HPGCno" runat="server" />
+
+                    <section class="grievance-card action-history-card">
+                        <div class="grievance-card-heading">
+                            <h2>Action History</h2>
+                            <p>Actions recorded by the public and concerned officers.</p>
+                        </div>
+                        <div class="grievance-details-wrap">
+                            <asp:GridView ID="GridViewActionHistory" runat="server"
+                                AutoGenerateColumns="False"
+                                DataSourceID="SqlDataSourceActionHistory"
+                                CssClass="table table-striped table-bordered action-history-table"
+                                GridLines="None"
+                                EmptyDataText="No action history is available for this grievance."
+                                ShowHeaderWhenEmpty="False">
+                                <Columns>
+                                    <asp:BoundField DataField="Action_Date" HeaderText="Action Date"
+                                        DataFormatString="{0:dd-MM-yyyy}" HtmlEncode="False" />
+                                    <asp:BoundField DataField="SLNo" HeaderText="Action No." />
+                                    <asp:BoundField DataField="Action_Taken" HeaderText="Action Taken" />
+                                    <asp:BoundField DataField="Action_By" HeaderText="Action By" />
+                                </Columns>
+                            </asp:GridView>
+                        </div>
+                    </section>
+
+                    <asp:SqlDataSource ID="SqlDataSourceActionHistory" runat="server"
+                        ConnectionString="<%$ ConnectionStrings:PGCCon %>"
+                        SelectCommand="PGC_ActionHistory_Grid" SelectCommandType="StoredProcedure">
+                        <SelectParameters>
+                            <asp:ControlParameter ControlID="HPGCno" DefaultValue="0"
+                                Name="Pgcno" PropertyName="Value" Type="String" />
+                        </SelectParameters>
+                    </asp:SqlDataSource>
 
                     <div class="grievance-note">
                         <strong>Note:</strong> The details displayed above are retrieved from the official grievance record.
