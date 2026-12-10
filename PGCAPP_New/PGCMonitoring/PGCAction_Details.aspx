@@ -257,7 +257,7 @@
                                     <asp:HiddenField ID="hidCSRF" runat="server" />
                                     <div>
                                         <h1 class="h4 mb-1">PGC Action Taken Details</h1>
-                                        <p>Review pending grievances, view application details and record the action taken by your office.</p>
+                                        <p>Review pending grievances in your taluka, view application details and record the action taken by your Taluka Panchayat.</p>
                                     </div>
                                     <span class="action-page-header-tag">Action Entry</span>
                                 </div>
