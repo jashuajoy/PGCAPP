@@ -434,7 +434,7 @@
                                 <asp:SqlDataSource ID="SqlDataSource3" runat="server" ConnectionString="<%$ ConnectionStrings:PGCCon %>" SelectCommand="Year_Combo_Qry" SelectCommandType="StoredProcedure" />
                             </div>
 
-                            <div class="col-12 col-md-6 col-xl-3">
+                            <div class="col-12 col-md-6 col-xl-2">
                                 <asp:Button ID="Cmd_Show" CssClass="btn-generate-report" runat="server" Text="Generate Report" ValidationGroup="VGroup3" OnClick="Cmd_Show_Click" />
                             </div>
                         </div>
