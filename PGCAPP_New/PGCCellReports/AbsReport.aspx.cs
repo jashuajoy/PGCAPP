@@ -166,7 +166,7 @@ namespace PGCAPP_New.PGCCellReports
             new string[] { "By Public", "ByPublicTotal", "ByPublicSolved", "ByPublicPendency" }
         };
 
-        protected void gvOfficeDetails_RowCreated(object sender, GridViewRowEventArgs e)
+        protected void gvTalukDetails_RowCreated(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType != DataControlRowType.Header)
                 return;
@@ -186,10 +186,10 @@ namespace PGCAPP_New.PGCCellReports
             serialCell.HorizontalAlign = HorizontalAlign.Center;
             groupHeader.Cells.Add(serialCell);
 
-            TableHeaderCell officeCell = new TableHeaderCell();
-            officeCell.Text = "Taluk";
-            officeCell.RowSpan = 2;
-            groupHeader.Cells.Add(officeCell);
+            TableHeaderCell talukCell = new TableHeaderCell();
+            talukCell.Text = "Taluk";
+            talukCell.RowSpan = 2;
+            groupHeader.Cells.Add(talukCell);
 
             foreach (string[] source in ReportSources)
             {
@@ -210,8 +210,8 @@ namespace PGCAPP_New.PGCCellReports
             e.Row.Cells[0].Visible = false;
             e.Row.Cells[1].Visible = false;
 
-            if (gvOfficeDetails.Controls.Count > 0)
-                gvOfficeDetails.Controls[0].Controls.AddAt(0, groupHeader);
+            if (gvTalukDetails.Controls.Count > 0)
+                gvTalukDetails.Controls[0].Controls.AddAt(0, groupHeader);
         }
 
         private void AddReportParameters(SqlCommand cmd)
@@ -350,7 +350,7 @@ namespace PGCAPP_New.PGCCellReports
             litTotalReceived.Text = totalReceived.ToString("N0");
             litTotalDisposed.Text = totalDisposed.ToString("N0");
             litTotalPending.Text = totalPending.ToString("N0");
-            litOfficeCount.Text = data.Rows.Count.ToString("N0");
+            litTalukCount.Text = data.Rows.Count.ToString("N0");
 
             double disposalRate = totalReceived == 0
                 ? 0
@@ -373,32 +373,32 @@ namespace PGCAPP_New.PGCCellReports
                 gvSourceSummary.FooterRow.Cells[3].HorizontalAlign = HorizontalAlign.Right;
             }
 
-            BindOfficeDetails(data, totalReceived, totalDisposed, totalPending);
+            BindTalukDetails(data, totalReceived, totalDisposed, totalPending);
         }
 
-        private void BindOfficeDetails(
+        private void BindTalukDetails(
             DataTable source,
             long districtReceived,
             long districtDisposed,
             long districtPending)
         {
-            DataTable officeData = source.Copy();
+            DataTable talukData = source.Copy();
 
-            if (!officeData.Columns.Contains("SlNo"))
-                officeData.Columns.Add("SlNo", typeof(int));
+            if (!talukData.Columns.Contains("SlNo"))
+                talukData.Columns.Add("SlNo", typeof(int));
 
-            if (!officeData.Columns.Contains("OverallReceived"))
-                officeData.Columns.Add("OverallReceived", typeof(long));
+            if (!talukData.Columns.Contains("OverallReceived"))
+                talukData.Columns.Add("OverallReceived", typeof(long));
 
-            if (!officeData.Columns.Contains("OverallDisposed"))
-                officeData.Columns.Add("OverallDisposed", typeof(long));
+            if (!talukData.Columns.Contains("OverallDisposed"))
+                talukData.Columns.Add("OverallDisposed", typeof(long));
 
-            if (!officeData.Columns.Contains("OverallPending"))
-                officeData.Columns.Add("OverallPending", typeof(long));
+            if (!talukData.Columns.Contains("OverallPending"))
+                talukData.Columns.Add("OverallPending", typeof(long));
 
             int serialNumber = 1;
 
-            foreach (DataRow row in officeData.Rows)
+            foreach (DataRow row in talukData.Rows)
             {
                 long received = 0;
                 long disposed = 0;
@@ -417,15 +417,15 @@ namespace PGCAPP_New.PGCCellReports
                 row["OverallPending"] = pending;
             }
 
-            gvOfficeDetails.DataSource = officeData;
-            gvOfficeDetails.DataBind();
+            gvTalukDetails.DataSource = talukData;
+            gvTalukDetails.DataBind();
 
-            if (gvOfficeDetails.FooterRow != null)
+            if (gvTalukDetails.FooterRow != null)
             {
-                GridViewRow footer = gvOfficeDetails.FooterRow;
+                GridViewRow footer = gvTalukDetails.FooterRow;
                 footer.CssClass = "footer-row";
                 footer.Cells[0].Text = string.Empty;
-                footer.Cells[1].Text = "Office Total";
+                footer.Cells[1].Text = "District Total";
 
                 int cellIndex = 2;
 
@@ -441,9 +441,9 @@ namespace PGCAPP_New.PGCCellReports
                         SumReportColumn(source, item[3]).ToString("N0");
                 }
 
-                footer.Cells[cellIndex++].Text = officeReceived.ToString("N0");
-                footer.Cells[cellIndex++].Text = officeDisposed.ToString("N0");
-                footer.Cells[cellIndex].Text = officePending.ToString("N0");
+                footer.Cells[cellIndex++].Text = talukReceived.ToString("N0");
+                footer.Cells[cellIndex++].Text = talukDisposed.ToString("N0");
+                footer.Cells[cellIndex].Text = talukPending.ToString("N0");
             }
         }
 
