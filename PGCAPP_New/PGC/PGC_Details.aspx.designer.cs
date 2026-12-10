@@ -202,13 +202,13 @@ namespace PGCAPP_New.PGC {
         protected global::System.Web.UI.WebControls.Label Label6;
         
         /// <summary>
-        /// DDL_Hobli control.
+        /// DDL_Panchayat control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList DDL_Hobli;
+        protected global::System.Web.UI.WebControls.DropDownList DDL_Panchayat;
         
         /// <summary>
         /// SqlDataSource4 control.
@@ -263,6 +263,36 @@ namespace PGCAPP_New.PGC {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource5;
+
+        /// <summary>
+        /// DDL_Scheme control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList DDL_Scheme;
+
+        /// <summary>
+        /// SqlDataSource10 control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource10;
+
+        /// <summary>
+        /// pnlSchemeIssue control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Panel pnlSchemeIssue;
+
+        /// <summary>
+        /// DDL_SchemeIssue control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList DDL_SchemeIssue;
+
+        /// <summary>
+        /// Label18 control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label Label18;
+
+        /// <summary>
+        /// Label19 control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label Label19;
         
         /// <summary>
         /// RequiredFieldValidator8 control.
