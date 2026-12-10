@@ -290,7 +290,6 @@
                                                                             <asp:HyperLink ID="HyperLink1" runat="server" Target="_blank"></asp:HyperLink>
                                                                         </itemtemplate>
                                                                     </asp:TemplateField>
-                                                                    <asp:BoundField DataField="Action_By" HeaderText="Action By" ReadOnly="True" />
                                                                 </columns>
                                                                 <editrowstyle backcolor="#7C6F57" />
                                                                 <footerstyle backcolor="#1C5E55" font-bold="True" forecolor="White" />
@@ -349,6 +348,7 @@
                                                                             <asp:HyperLink ID="HyperLink2" runat="server"></asp:HyperLink>
                                                                         </itemtemplate>
                                                                     </asp:TemplateField>
+                                                                                                                                    <asp:BoundField DataField="Action_By" HeaderText="Action By" ReadOnly="True" />
                                                                 </columns>
                                                                 <editrowstyle backcolor="#7C6F57" />
                                                                 <footerstyle backcolor="#1C5E55" font-bold="True" forecolor="White" />
