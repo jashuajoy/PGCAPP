@@ -1,84 +1,66 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Configuration;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace PGCAPP_New.PGC
 {
-    public partial class PGCMainpage : System.Web.UI.Page
+    public partial class PGCMainpage : Page
     {
-        string Page_Token = "";
         private void AssignCSRFToken()
         {
-            //Create a unique and random string
-            string CSRF_Token = System.Guid.NewGuid().ToString();
+            string csrfToken = Guid.NewGuid().ToString("N");
+            string pageName = System.IO.Path.GetFileName(Request.Url.AbsolutePath);
+            string sessionKey = pageName + "_ID";
 
-            //First get the current page name
-            string page_name = System.IO.Path.GetFileName(System.
-                Web.HttpContext.Current.Request.Url.AbsolutePath);
+            Session[sessionKey] = csrfToken;
+            hidCSRF.Value = csrfToken;
+        }
 
-            //Create the name of the session variable for the current page
-            //string page_token = page_name + "_ID";
-            Page_Token = page_name + "_ID";
-
-            // Assign the CSRF token  to the session variable.
-            Session[Page_Token] = CSRF_Token;
-
-            //Finally assign the CSRF token to a hidden field
-            hidCSRF.Value = CSRF_Token;
+        private void RedirectToSessionExpired()
+        {
+            Session.Clear();
+            Response.Redirect("~/sessionexpires.aspx", false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["loginid"] == null || Session["AuthToken"] == null || Request.Cookies["AuthToken"] == null
-                || !Session["AuthToken"].ToString().Equals(Request.Cookies["AuthToken"].Value))
+            bool isAuthenticated = Session["isAuthenticated"] != null &&
+                String.Equals(Convert.ToString(Session["isAuthenticated"]), "True", StringComparison.OrdinalIgnoreCase);
+            HttpCookie authCookie = Request.Cookies["AuthToken"];
+
+            if (!isAuthenticated || Session["loginid"] == null || Session["AuthToken"] == null ||
+                authCookie == null ||
+                !String.Equals(Convert.ToString(Session["AuthToken"]), authCookie.Value, StringComparison.Ordinal))
             {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            if (Session["Statecode"] == null || Session["Distcode"] == null)
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
-            }
-            if (Session["Utype"].ToString() == "2" || Session["Utype"].ToString() == "4" || Session["Utype"].ToString() == "5" || Session["Utype"].ToString() == "6")
-            {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
+                RedirectToSessionExpired();
+                return;
             }
 
-            //CSRF Checking
-            if (Session["ParentURL"] == null)
+            if (Session["Statecode"] == null || Session["Distcode"] == null || Session["Utype"] == null)
             {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
+                RedirectToSessionExpired();
+                return;
             }
 
-            if (!(System.Configuration.ConfigurationManager.AppSettings["ParentURL"].ToString().Contains(Session["ParentURL"].ToString())))
+            // This landing page is reserved for the PGC user role (Utype 3).
+            if (!String.Equals(Convert.ToString(Session["Utype"]), "3", StringComparison.Ordinal))
             {
-                Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
+                RedirectToSessionExpired();
+                return;
             }
-            
-            if(IsPostBack==false)
+
+            string parentUrl = Convert.ToString(Session["ParentURL"]);
+            string configuredParentUrls = ConfigurationManager.AppSettings["ParentURL"];
+
+            if (String.IsNullOrWhiteSpace(parentUrl) || String.IsNullOrWhiteSpace(configuredParentUrls) ||
+                configuredParentUrls.IndexOf(parentUrl, StringComparison.OrdinalIgnoreCase) < 0)
             {
-                AssignCSRFToken();
+                RedirectToSessionExpired();
+                return;
             }
-            else if (IsPostBack == true) { AssignCSRFToken(); }
-            else
-            {
-                if (hidCSRF.Value.ToString() != Session[Page_Token].ToString())
-                {
-                    Session.Clear();
-                    Response.Redirect("~/sessionexpires.aspx");
-                }
-                else
-                {
-                    AssignCSRFToken();
-                }
-            }
+
+            AssignCSRFToken();
         }
     }
 }
