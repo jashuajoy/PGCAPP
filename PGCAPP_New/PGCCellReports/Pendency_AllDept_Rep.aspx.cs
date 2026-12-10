@@ -88,7 +88,7 @@ namespace PGCAPP_New.PGCCellReports
                             {
                                 HeaderText = categoryName,
                                 DataTextField = categoryName,
-                                DataNavigateUrlFields = "Scode,Dcode,Year,action_dept,office_code,Talukcode",
+                                DataNavigateUrlFields = new[] { "Scode", "Dcode", "Year", "action_dept", "office_code", "Talukcode" },
                                 DataNavigateUrlFormatString = detailUrl,
                                 Target = "_blank",
                             });
