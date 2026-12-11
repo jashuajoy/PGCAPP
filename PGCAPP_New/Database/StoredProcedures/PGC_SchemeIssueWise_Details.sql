@@ -30,7 +30,7 @@ BEGIN
         RETURN;
     END;
 
-    IF @UserType NOT IN (2, 3, 7, 8)
+    IF @UserType IS NULL OR @UserType NOT IN (2, 3, 7, 8)
     BEGIN
         RAISERROR('This login is not authorized to view the Scheme and Issue Wise Report.', 16, 1);
         RETURN;
