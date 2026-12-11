@@ -93,6 +93,9 @@
                                         <a class="dropdown-item" href="~/PGCMonitoring/OfficeWise_Rep.aspx" runat="server">Office Wise Reports</a>
                                     </li>
                                     <li>
+                                        <a class="dropdown-item" href="~/PGCReports/SchemeIssueWise_Rep.aspx" runat="server">Scheme and Issue Wise Report</a>
+                                    </li>
+                                    <li>
                                         <a class="dropdown-item" href="~/PGCMonitoring/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
                                     </li>
                                 </ul>
