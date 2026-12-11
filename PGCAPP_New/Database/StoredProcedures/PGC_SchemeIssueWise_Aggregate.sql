@@ -48,6 +48,12 @@ BEGIN
         RETURN;
     END;
 
+    IF @UserType = 8 AND ISNULL(@LoginTalukCode, '') <> '0'
+    BEGIN
+        RAISERROR('The authenticated ZP login must be district-level.', 16, 1);
+        RETURN;
+    END;
+
     IF @UserType = 7
     BEGIN
         IF @LoginTalukCode NOT IN
