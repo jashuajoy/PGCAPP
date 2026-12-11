@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true"
+<%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="MonitoringSite.Master.cs"
     Inherits="PGCAPP_New.PGCMonitoring.MonitoringSite" %>
 
@@ -7,153 +7,126 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <meta name="theme-color" content="#762b00" />
     <title>
         <asp:ContentPlaceHolder ID="PageTitle" runat="server">
             Public Grievance Monitoring
         </asp:ContentPlaceHolder>
     </title>
-    
-    
-
-    <link href="../PGCMonitoring/MonitoringSite.css"
-          rel="stylesheet" />
-
-    <link href="../Content/bootstrap.min.css"
-        rel="stylesheet" />
-
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="../PGC/PGCLoginShell.css" rel="stylesheet" />
+    <script src="../Scripts/bootstrap.bundle.min.js"></script>
 </head>
+<body class="pgc-shell">
+    <a class="pgc-skip-link" href="#mainContent">Skip to main content</a>
 
-<body>
     <form id="form1" runat="server">
-
-        <div class="monitor-layout">
-
-            <!-- Header -->
-            <header class="monitor-header">
-
-                <div class="monitor-brand">
-
-                    <img src="../Imgs/goklogo-new.png"
-                         alt="Government of Karnataka"
-                         class="monitor-logo" />
-
-                    <div class="monitor-brand-text">
-                        <div class="monitor-government">
-                            Government of Karnataka
-                        </div>
-
-                        <div class="monitor-title">
-                            Public Grievance Monitoring System
-                        </div>
-
-                        <div class="monitor-district">
-                            Bagalkot District
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="monitor-user">
-
-                    <div class="monitor-user-name">
-                        <asp:Literal ID="litLoginId"
-                                     runat="server"
-                                     Mode="Encode" />
-                    </div>
-
-                    <div class="monitor-user-role">
-                        <asp:Literal ID="litRole"
-                                     runat="server"
-                                     Mode="Encode" />
-                    </div>
-
-                    <div class="monitor-user-office">
-                        <asp:Literal ID="litOffice"
-                                     runat="server"
-                                     Mode="Encode" />
-                    </div>
-
-                </div>
-
-            </header>
-
-            <!-- Navigation -->
-            <nav class="monitor-navigation">
-
-                <div class="monitor-nav-links">
-
-                    <asp:HyperLink ID="lnkDashboard"
-                                   runat="server"
-                                   CssClass="monitor-nav-link">
-                    </asp:HyperLink>
-
-                    <asp:HyperLink ID="lnkActionTaken"
-                                   runat="server"
-                                   NavigateUrl="~/PGCMonitoring/PGCAction_Details.aspx"
-                                   CssClass="monitor-nav-link"
-                                   Visible="False">
-                        Action Taken
-                    </asp:HyperLink>
-
-                    <a href="../PGCMonitoring/DeptWise_Rep.aspx"
-                       class="monitor-nav-link">
-                        Department Wise Reports
+        <header>
+            <div class="pgc-masthead">
+                <div class="container-fluid pgc-masthead-inner">
+                    <a class="pgc-brand-link" href="~/Login.aspx" runat="server"
+                        aria-label="Public Grievance System home">
+                        <img class="pgc-brand-logo" src="../Imgs/goklogo-new.png"
+                            alt="Government of Karnataka emblem" width="68" height="68" />
+                        <span class="pgc-brand-copy">
+                            <span class="pgc-brand-kicker">Government of Karnataka</span>
+                            <span class="pgc-brand-title">Public Grievance System</span>
+                            <span class="pgc-brand-subtitle">Public Grievance Monitoring Portal</span>
+                        </span>
                     </a>
-
-                    <a href="../PGCMonitoring/OfficeWise_Rep.aspx"
-                       class="monitor-nav-link">
-                        Office Wise Reports
-                    </a>
-
-                    <a href="../PGCMonitoring/Overdue_Rep.aspx"
-                       class="monitor-nav-link">
-                        Overdue Grievance Details
-                    </a>
-
-                    <asp:HyperLink ID="lnkChangePassword"
-                                   runat="server"
-                                   NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
-                                   CssClass="monitor-nav-link">
-                        Change Password
-                    </asp:HyperLink>
-
                 </div>
+            </div>
 
-                <a href="../Logout.aspx"
-                   class="monitor-logout">
-                    Logout
-                </a>
+            <div class="pgc-user-strip">
+                <div class="container-fluid pgc-user-strip-inner">
+                    <p class="pgc-user-info">
+                        <asp:Literal ID="litRole" runat="server" Mode="Encode" />
+                    </p>
+                    <p class="pgc-user-info">
+                        <asp:Literal ID="litOffice" runat="server" Mode="Encode" />
+                    </p>
+                    <p class="pgc-user-info pgc-user-login-id">
+                        <asp:Literal ID="litLoginId" runat="server" Mode="Encode" />
+                    </p>
+                </div>
+            </div>
+        </header>
 
+        <div class="pgc-navigation">
+            <nav class="navbar navbar-expand-lg" aria-label="Monitoring navigation">
+                <div class="container-fluid">
+                    <a class="navbar-brand d-lg-none" href="#" style="color: #762b00; font-size: 13px; font-weight: 700;">
+                        Monitoring Portal
+                    </a>
+                    <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#monitoringMainNavigation"
+                        aria-controls="monitoringMainNavigation" aria-expanded="false"
+                        aria-label="Toggle monitoring navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="monitoringMainNavigation">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkDashboard" runat="server" CssClass="nav-link">
+                                </asp:HyperLink>
+                            </li>
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkActionTaken" runat="server"
+                                    NavigateUrl="~/PGCMonitoring/PGCAction_Details.aspx"
+                                    CssClass="nav-link" Visible="False">
+                                    Take Action
+                                </asp:HyperLink>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="monitoringReportsDropdown"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Reports
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="monitoringReportsDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="~/PGCMonitoring/DeptWise_Rep.aspx" runat="server">Department Wise Reports</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="~/PGCMonitoring/OfficeWise_Rep.aspx" runat="server">Office Wise Reports</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="~/PGCMonitoring/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <ul class="navbar-nav ms-lg-auto">
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkChangePassword" runat="server"
+                                    NavigateUrl="~/PGCStateAdm/Password_Change.aspx"
+                                    CssClass="nav-link">
+                                    Change Password
+                                </asp:HyperLink>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="../Logout.aspx" runat="server">Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </nav>
-
-            <!-- Main Content -->
-            <main class="monitor-main">
-
-                <asp:ContentPlaceHolder ID="MainContent"
-                                        runat="server">
-                </asp:ContentPlaceHolder>
-
-            </main>
-
-            <!-- Footer -->
-            <footer class="monitor-footer">
-                <div>
-                    &copy; Government of Karnataka.
-                    All rights reserved.
-                </div>
-
-                <div>
-                    Public Grievance Monitoring System
-                </div>
-            </footer>
-
         </div>
 
-    </form>
+        <main id="mainContent" class="pgc-main-content" tabindex="-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
 
-    <script src="../Scripts/bootstrap.bundle.min.js"></script>
+        <footer class="pgc-footer">
+            <div class="container-fluid pgc-footer-inner">
+                <p>&copy; Public Grievance System</p>
+                <p class="pgc-footer-credit">Designed and developed by National Informatics Centre, Bidar.</p>
+            </div>
+        </footer>
+    </form>
 </body>
 </html>
