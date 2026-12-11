@@ -425,8 +425,9 @@ namespace PGCAPP_New
 
                         // District-level ZP logins can have Office_Code = 0.
                         // In that case Office_Qry may not return the district office.
-                        // Resolve the configured ZP office from office_mast using
-                        // the district, department, and district-level Taluk_Code.
+                        // Resolve the exact office assigned to the ZP login.
+                        // Do not filter by Taluk_Code: the office master row may
+                        // retain a taluka code even for a district-level login.
                         if (Session["Utype"].ToString() == "8" &&
                             string.IsNullOrWhiteSpace(Convert.ToString(Session["Officename"])))
                         {
@@ -440,10 +441,7 @@ namespace PGCAPP_New
                                     WHERE State_code = @Scode
                                       AND District_code = @Dcode
                                       AND Dept_code = @Deptcode
-                                      AND Taluk_Code = '0'
-                                    ORDER BY
-                                        CASE WHEN office_code = @Officecode THEN 0 ELSE 1 END,
-                                        office_code;", fallbackCon))
+                                      AND office_code = @Officecode;", fallbackCon))
                                 {
                                     fallbackCmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value =
                                         Session["Statecode"].ToString();
