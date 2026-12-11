@@ -141,6 +141,9 @@
                                     <li>
                                         <a class="dropdown-item" href="~/PGCCellReports/Pendency_AllDept_Rep.aspx" runat="server">All Department Pendency</a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" href="~/PGCReports/SchemeIssueWise_Rep.aspx" runat="server">Scheme and Issue Wise Report</a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
