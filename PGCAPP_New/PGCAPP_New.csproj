@@ -178,6 +178,8 @@
     <Content Include="PGCReports\CategoryWise_SMS_Details.aspx" />
     <Content Include="PGCMonitoring\DeptWise_Rep.aspx" />
     <Content Include="PGCReports\From_to_Date_Applications.aspx" />
+    <Content Include="PGCReports\SchemeIssueWise_Rep.aspx" />
+    <Content Include="PGCReports\SchemeIssueWise_Details.aspx" />
     <Content Include="PGCReports\Notices.aspx" />
     <Content Include="PGCMonitoring\OfficeWise_Rep.aspx" />
     <Content Include="PGCMonitoring\Overdue_Rep.aspx" />
@@ -194,6 +196,8 @@
     <Content Include="Database\StoredProcedures\PGC_ActionHistory_Grid.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Monitoring_Qry.sql" />
     <Content Include="Database\StoredProcedures\OverDuePendency_Office_Qry.sql" />
+    <Content Include="Database\StoredProcedures\PGC_SchemeIssueWise_Aggregate.sql" />
+    <Content Include="Database\StoredProcedures\PGC_SchemeIssueWise_Details.sql" />
     <Content Include="PGCReports\Overdue_Rep.aspx" />
     <Content Include="PGCReports\Pendency_AllDept_Rep.aspx" />
     <Content Include="PGCReports\Print.aspx" />
@@ -603,6 +607,20 @@
     </Compile>
     <Compile Include="PGCReports\From_to_Date_Applications.aspx.designer.cs">
       <DependentUpon>From_to_Date_Applications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\SchemeIssueWise_Rep.aspx.cs">
+      <DependentUpon>SchemeIssueWise_Rep.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\SchemeIssueWise_Rep.aspx.designer.cs">
+      <DependentUpon>SchemeIssueWise_Rep.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PGCReports\SchemeIssueWise_Details.aspx.cs">
+      <DependentUpon>SchemeIssueWise_Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PGCReports\SchemeIssueWise_Details.aspx.designer.cs">
+      <DependentUpon>SchemeIssueWise_Details.aspx</DependentUpon>
     </Compile>
     <Compile Include="PGCReports\Notices.aspx.cs">
       <DependentUpon>Notices.aspx</DependentUpon>
