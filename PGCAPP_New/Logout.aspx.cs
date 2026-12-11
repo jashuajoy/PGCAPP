@@ -1,5 +1,6 @@
 using System;
 using System.Web;
+using System.Text;
 using System.Web.UI;
 
 namespace PGCAPP_New
@@ -8,6 +9,11 @@ namespace PGCAPP_New
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Explicitly declare UTF-8 so Kannada text is decoded consistently.
+            Response.ContentType = "text/html";
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+
             // The sign-out page must not be served from an authenticated cache.
             Response.Cache.SetCacheability(HttpCacheability.NoCache);
             Response.Cache.SetNoStore();
