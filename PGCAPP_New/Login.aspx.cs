@@ -423,11 +423,10 @@ namespace PGCAPP_New
                             Session["Officename"] = "";
                         }
 
-                        // District-level ZP logins can have Office_Code = 0.
-                        // In that case Office_Qry may not return the district office.
-                        // Resolve the exact office assigned to the ZP login.
-                        // Do not filter by Taluk_Code: the office master row may
-                        // retain a taluka code even for a district-level login.
+                        // Office_Qry may not return a district-level ZP office
+                        // when its taluka filter does not match the office master row.
+                        // Resolve the login's assigned office by its full geographic
+                        // scope and Office_Code, without imposing a Taluk_Code filter.
                         if (Session["Utype"].ToString() == "8" &&
                             string.IsNullOrWhiteSpace(Convert.ToString(Session["Officename"])))
                         {
@@ -460,7 +459,18 @@ namespace PGCAPP_New
                                     object officeName = fallbackCmd.ExecuteScalar();
 
                                     if (officeName != null && officeName != DBNull.Value)
+                                    {
                                         Session["Officename"] = officeName.ToString();
+                                    }
+                                    else
+                                    {
+                                        System.Diagnostics.Trace.TraceWarning(
+                                            "No office_mast record found for ZP login. " +
+                                            "State=" + Session["Statecode"] +
+                                            ", District=" + Session["Distcode"] +
+                                            ", Department=" + Session["Deptcode"] +
+                                            ", Office=" + officeCode);
+                                    }
                                 }
                             }
                             catch (Exception officeLookupException)
