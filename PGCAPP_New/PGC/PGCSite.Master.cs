@@ -65,7 +65,7 @@ namespace PGCAPP_New.PGC
                 Session.LCID = 2057;
                 Label1.Text = "Department: " + Session["Deptname"].ToString();
                 Label2.Text = "Office: " + Session["Officename"].ToString();
-                Label3.Text = "Last Login Attempt: " + Session["lastlogintime"].ToString();
+                Label3.Text = "Login ID: " + Session["loginid"].ToString();
                 AssignCSRFToken();
             }
             else if (IsPostBack == true) { AssignCSRFToken(); }

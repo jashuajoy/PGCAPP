@@ -103,6 +103,7 @@
     <Content Include="Content\font-awesome.css" />
     <Content Include="Content\font-awesome.min.css" />
     <Content Include="css\CustomStylesheet.css" />
+    <Content Include="PGC\PGCLoginShell.css" />
     <Content Include="ErrorPage.aspx" />
     <Content Include="esign2.aspx" />
     <Content Include="filenotfound1.htm" />

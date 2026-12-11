@@ -39,7 +39,7 @@ namespace PGCAPP_New.PGCDistrictAdm
                 Session["ParentURL"] = Request.Url.Host;
                 Label1.Text = "Department: " + Session["Deptname"].ToString();
                 Label2.Text = "Office: " + Session["Officename"].ToString();
-                Label3.Text = "Last Login Attempt: " + Session["lastlogintime"].ToString();
+                Label3.Text = "Login ID: " + Session["loginid"].ToString();
                 AssignCSRFToken();
             }
             else if (IsPostBack == true) { AssignCSRFToken(); }
