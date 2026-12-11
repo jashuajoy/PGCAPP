@@ -93,6 +93,9 @@
                                     <li>
                                         <a class="dropdown-item" href="~/PGCReports/From_to_Date_Applications.aspx" runat="server">Application Between Dates</a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" href="~/PGCReports/SchemeIssueWise_Rep.aspx" runat="server">Scheme and Issue Wise Report</a>
+                                    </li>
                                     <asp:PlaceHolder ID="phDeptWiseReport" runat="server" Visible="False">
                                         <li>
                                             <a class="dropdown-item" href="~/PGCMonitoring/DeptWise_Rep.aspx" runat="server">Department Wise Reports</a>
