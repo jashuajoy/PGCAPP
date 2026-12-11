@@ -31,6 +31,12 @@ namespace PGCAPP_New.PGCMonitoring
         private const string OverdueReportPage =
             "~/PGCMonitoring/Overdue_Rep.aspx";
 
+        private const string SchemeIssueWiseReportPage =
+            "~/PGCReports/SchemeIssueWise_Rep.aspx";
+
+        private const string SchemeIssueWiseDetailsPage =
+            "~/PGCReports/SchemeIssueWise_Details.aspx";
+
         private const string ChangePasswordPage =
             "~/PGCStateAdm/Password_Change.aspx";
 
@@ -292,6 +298,21 @@ namespace PGCAPP_New.PGCMonitoring
             if (string.Equals(
                     currentPage,
                     OverdueReportPage,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // Both TP and ZP monitoring officers can open the Scheme and Issue
+            // summary and its drill-down page. Each report independently
+            // validates the authenticated geographic scope.
+            if (string.Equals(
+                    currentPage,
+                    SchemeIssueWiseReportPage,
+                    StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(
+                    currentPage,
+                    SchemeIssueWiseDetailsPage,
                     StringComparison.OrdinalIgnoreCase))
             {
                 return true;

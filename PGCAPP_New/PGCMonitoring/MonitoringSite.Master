@@ -93,6 +93,9 @@
                                         <a class="dropdown-item" href="~/PGCMonitoring/OfficeWise_Rep.aspx" runat="server">Office Wise Reports</a>
                                     </li>
                                     <li>
+                                        <a class="dropdown-item" href="~/PGCReports/SchemeIssueWise_Rep.aspx" runat="server">Scheme and Issue Wise Report</a>
+                                    </li>
+                                    <li>
                                         <a class="dropdown-item" href="~/PGCMonitoring/Overdue_Rep.aspx" runat="server">Overdue Grievance Details</a>
                                     </li>
                                 </ul>
@@ -118,6 +121,9 @@
 
         <main id="mainContent" class="pgc-main-content" tabindex="-1">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <%-- Shared report pages use this placeholder; TP/ZP dashboards use MainContent. --%>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
             </asp:ContentPlaceHolder>
         </main>
 
