@@ -12,6 +12,7 @@ namespace PGCAPP_New.PGCReports
     public partial class SchemeIssueWise_Details : Page
     {
         private const string OfficerMasterPage = "~/PGCOfficers/OfficerSite.Master";
+        private const string MonitoringMasterPage = "~/PGCMonitoring/MonitoringSite.Master";
         private const string PgcMasterPage = "~/PGC/PGCSite.Master";
         private const string AllValue = "0";
 
@@ -30,23 +31,33 @@ namespace PGCAPP_New.PGCReports
                 return;
             }
 
-            string expectedMaster =
+            // Login stores the Officer master for PDO/TP/ZP identities,
+            // while the TP/ZP dashboards are rendered through MonitoringSite.Master.
+            string expectedSessionMaster =
                 userType == 3 ? PgcMasterPage :
                 (userType == 2 || userType == 7 || userType == 8)
                     ? OfficerMasterPage
                     : null;
 
-            if (expectedMaster == null ||
+            string pageMaster =
+                userType == 3 ? PgcMasterPage :
+                userType == 2 ? OfficerMasterPage :
+                (userType == 7 || userType == 8)
+                    ? MonitoringMasterPage
+                    : null;
+
+            if (expectedSessionMaster == null ||
+                pageMaster == null ||
                 !string.Equals(
                     Convert.ToString(Session["MasterPage"]),
-                    expectedMaster,
+                    expectedSessionMaster,
                     StringComparison.OrdinalIgnoreCase))
             {
                 RedirectToSessionExpired();
                 return;
             }
 
-            MasterPageFile = expectedMaster;
+            MasterPageFile = pageMaster;
         }
 
         protected void Page_Init(object sender, EventArgs e)
