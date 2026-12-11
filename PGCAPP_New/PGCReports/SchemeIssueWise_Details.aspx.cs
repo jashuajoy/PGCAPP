@@ -63,6 +63,10 @@ namespace PGCAPP_New.PGCReports
                 return;
             }
 
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1));
+
             if (!IsPostBack)
                 BindDetails();
         }
@@ -348,7 +352,8 @@ namespace PGCAPP_New.PGCReports
                 "?schemeId=" + HttpUtility.UrlEncode(schemeId.ToString()) +
                 "&issueId=" + HttpUtility.UrlEncode(issueId.ToString()) +
                 "&taluk=" + HttpUtility.UrlEncode(filterTalukCode) +
-                "&gp=" + HttpUtility.UrlEncode(panchayatKey);
+                "&gp=" + HttpUtility.UrlEncode(panchayatKey) +
+                "&run=1";
         }
 
         private void ShowMessage(string message)
