@@ -66,6 +66,10 @@ namespace PGCAPP_New.PGCReports
                 return;
             }
 
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1));
+
             if (!IsPostBack)
             {
                 BindSchemeList();
@@ -108,7 +112,11 @@ namespace PGCAPP_New.PGCReports
 
                 BindPanchayatList();
                 BindIssueList();
+                RestoreFiltersFromQueryString();
                 AssignCsrfToken();
+
+                if (Request.QueryString["run"] == "1")
+                    LoadReportSafely();
             }
             else if (!ValidateCsrfToken())
             {
@@ -458,6 +466,11 @@ namespace PGCAPP_New.PGCReports
 
         protected void cmdShow_Click(object sender, EventArgs e)
         {
+            LoadReportSafely();
+        }
+
+        private void LoadReportSafely()
+        {
             try
             {
                 int schemeId;
@@ -509,6 +522,46 @@ namespace PGCAPP_New.PGCReports
             {
                 LogReportError(ex);
                 ShowMessage("The report could not be loaded. Please contact the application administrator with the error reference shown in the application log.");
+            }
+        }
+
+        private void RestoreFiltersFromQueryString()
+        {
+            int schemeId;
+            string schemeText = Convert.ToString(Request.QueryString["schemeId"]);
+            if (int.TryParse(schemeText, out schemeId) &&
+                DDL_Scheme.Items.FindByValue(schemeId.ToString()) != null)
+            {
+                DDL_Scheme.SelectedValue = schemeId.ToString();
+            }
+
+            BindIssueList();
+
+            int issueId;
+            string issueText = Convert.ToString(Request.QueryString["issueId"]);
+            if (int.TryParse(issueText, out issueId) &&
+                DDL_Issue.Items.FindByValue(issueId.ToString()) != null)
+            {
+                DDL_Issue.SelectedValue = issueId.ToString();
+            }
+
+            if (CurrentUserType == 3 || CurrentUserType == 8)
+            {
+                string talukCode = Convert.ToString(Request.QueryString["taluk"]);
+                if (!string.IsNullOrWhiteSpace(talukCode) &&
+                    DDL_Taluk.Items.FindByValue(talukCode) != null)
+                {
+                    DDL_Taluk.SelectedValue = talukCode;
+                }
+            }
+
+            BindPanchayatList();
+
+            string panchayatKey = Convert.ToString(Request.QueryString["gp"]);
+            if (!string.IsNullOrWhiteSpace(panchayatKey) &&
+                DDL_Panchayat.Items.FindByValue(panchayatKey) != null)
+            {
+                DDL_Panchayat.SelectedValue = panchayatKey;
             }
         }
 
