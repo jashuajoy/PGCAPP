@@ -339,23 +339,24 @@ namespace PGCAPP_New.PGCMonitoring
             lnkActionTaken.Visible = userType == TpUserType;
             if (lnkActionTaken.Visible)
                 lnkActionTaken.NavigateUrl = ResolveUrl(TpActionPage);
+            lnkActionTaken.Text = "Take Action";
 
             // Display login ID.
-            litLoginId.Text = GetSessionValue("loginid");
+            litLoginId.Text = "Login ID: " + GetSessionValue("loginid");
 
             // Display office name.
-            litOffice.Text = GetSessionValue("Officename");
+            litOffice.Text = "Office: " + GetSessionValue("Officename");
 
             if (userType == TpUserType)
             {
-                litRole.Text = "Taluka Panchayat Monitoring Officer";
+                litRole.Text = "Department: " + GetSessionValue("Deptname");
 
                 lnkDashboard.NavigateUrl = ResolveUrl(TpDashboard);
                 lnkDashboard.Text = "TP Dashboard";
             }
             else if (userType == ZpUserType)
             {
-                litRole.Text = "Zilla Panchayat Monitoring Officer";
+                litRole.Text = "Department: " + GetSessionValue("Deptname");
 
                 lnkDashboard.NavigateUrl = ResolveUrl(ZpDashboard);
                 lnkDashboard.Text = "ZP Dashboard";
