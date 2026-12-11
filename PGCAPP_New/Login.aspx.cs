@@ -451,8 +451,12 @@ namespace PGCAPP_New
                                         Session["Distcode"].ToString();
                                     fallbackCmd.Parameters.Add("@Deptcode", SqlDbType.SmallInt).Value =
                                         Convert.ToInt16(Session["Deptcode"]);
+                                    short officeCode;
+                                    if (!short.TryParse(Convert.ToString(Session["Offcode"]), out officeCode))
+                                        officeCode = 0;
+
                                     fallbackCmd.Parameters.Add("@Officecode", SqlDbType.SmallInt).Value =
-                                        Convert.ToInt16(Session["Offcode"]);
+                                        officeCode;
 
                                     fallbackCon.Open();
                                     object officeName = fallbackCmd.ExecuteScalar();
