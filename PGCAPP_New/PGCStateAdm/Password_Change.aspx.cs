@@ -58,11 +58,20 @@ namespace PGCAPP_New.PGCStateAdm
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
             }
-            //Allowed for all users from 1 to 6
-            if (!(Session["Utype"].ToString() == "1" || Session["Utype"].ToString() == "2" || Session["Utype"].ToString() == "3" || Session["Utype"].ToString() == "4" || Session["Utype"].ToString() == "5" || Session["Utype"].ToString() == "6"))
+            // Password change is available to the portal roles that are
+            // assigned a master page during login, including TP and ZP.
+            string userType = Convert.ToString(Session["Utype"]);
+            bool isAllowedUserType =
+                userType == "1" || userType == "2" ||
+                userType == "3" || userType == "4" ||
+                userType == "7" || userType == "8";
+
+            if (!isAllowedUserType)
             {
                 Session.Clear();
-                Response.Redirect("~/sessionexpires.aspx");
+                Response.Redirect("~/sessionexpires.aspx", false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
             }
 
             //CSRF Checking
@@ -77,6 +86,10 @@ namespace PGCAPP_New.PGCStateAdm
                 Session.Clear();
                 Response.Redirect("~/sessionexpires.aspx");
             }
+
+            // Do not offer a way to bypass a mandatory first-login password change.
+            Cmd_Close.Visible = !string.IsNullOrWhiteSpace(
+                Convert.ToString(Session["MainPage"]));
 
             if (IsPostBack == false)
             {
@@ -138,6 +151,15 @@ namespace PGCAPP_New.PGCStateAdm
                     DataSet dt1 = new DataSet();
                     sda.Fill(dt1);
 
+                    if (dt1.Tables.Count == 0 || dt1.Tables[0].Rows.Count == 0)
+                    {
+                        ScriptManager.RegisterStartupScript(
+                            this, this.GetType(), "alertmessage",
+                            "alert('Unable to verify the current password. Please try again.');",
+                            true);
+                        return;
+                    }
+
                     if (dt1.Tables[0].Rows[0]["password"].ToString() != txt_currentPWD.Text)
                     {
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "alertmessage", "javascript:alert('Please Check Current Password ..');", true);
@@ -170,6 +192,8 @@ namespace PGCAPP_New.PGCStateAdm
                         string strActionOn = "Password Changed of " + Session["loginid"].ToString(); ;
                         gen.LoginActivityInsert(Session["loginid"].ToString(), 10, strActionOn);
                         Response.Redirect("~/Logout.aspx", false);
+                        Context.ApplicationInstance.CompleteRequest();
+                        return;
                     }
                 }
 
@@ -186,7 +210,13 @@ namespace PGCAPP_New.PGCStateAdm
 
         protected void Cmd_Close_Click(object sender, EventArgs e)
         {
-            Response.Redirect(Session["MainPage"].ToString());
+            string mainPage = Convert.ToString(Session["MainPage"]);
+
+            if (string.IsNullOrWhiteSpace(mainPage))
+                return;
+
+            Response.Redirect(mainPage, false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         
