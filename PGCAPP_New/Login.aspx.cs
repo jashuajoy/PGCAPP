@@ -422,6 +422,52 @@ namespace PGCAPP_New
                         {
                             Session["Officename"] = "";
                         }
+
+                        // District-level ZP logins can have Office_Code = 0.
+                        // In that case Office_Qry may not return the district office.
+                        // Resolve the configured ZP office from office_mast using
+                        // the district, department, and district-level Taluk_Code.
+                        if (Session["Utype"].ToString() == "8" &&
+                            string.IsNullOrWhiteSpace(Convert.ToString(Session["Officename"])))
+                        {
+                            try
+                            {
+                                using (SqlConnection fallbackCon = new SqlConnection(
+                                    System.Configuration.ConfigurationManager.ConnectionStrings["PGCCon"].ConnectionString))
+                                using (SqlCommand fallbackCmd = new SqlCommand(@"
+                                    SELECT TOP (1) Office_name_eng
+                                    FROM dbo.office_mast
+                                    WHERE State_code = @Scode
+                                      AND District_code = @Dcode
+                                      AND Dept_code = @Deptcode
+                                      AND Taluk_Code = '0'
+                                    ORDER BY
+                                        CASE WHEN office_code = @Officecode THEN 0 ELSE 1 END,
+                                        office_code;", fallbackCon))
+                                {
+                                    fallbackCmd.Parameters.Add("@Scode", SqlDbType.VarChar, 2).Value =
+                                        Session["Statecode"].ToString();
+                                    fallbackCmd.Parameters.Add("@Dcode", SqlDbType.VarChar, 4).Value =
+                                        Session["Distcode"].ToString();
+                                    fallbackCmd.Parameters.Add("@Deptcode", SqlDbType.SmallInt).Value =
+                                        Convert.ToInt16(Session["Deptcode"]);
+                                    fallbackCmd.Parameters.Add("@Officecode", SqlDbType.SmallInt).Value =
+                                        Convert.ToInt16(Session["Offcode"]);
+
+                                    fallbackCon.Open();
+                                    object officeName = fallbackCmd.ExecuteScalar();
+
+                                    if (officeName != null && officeName != DBNull.Value)
+                                        Session["Officename"] = officeName.ToString();
+                                }
+                            }
+                            catch (Exception officeLookupException)
+                            {
+                                System.Diagnostics.Trace.TraceWarning(
+                                    "Unable to resolve district-level ZP office name: " +
+                                    officeLookupException.Message);
+                            }
+                        }
                         // Response.Write("Officename=" + Session["Officename"].ToString() + "<br>");
                     }
 
