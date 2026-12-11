@@ -1,58 +1,52 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
+using System;
 using System.Web;
+using System.Text;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace PGCAPP_New
 {
     public partial class Logout : System.Web.UI.Page
     {
-
         protected void Page_Load(object sender, EventArgs e)
         {
-            
-            try
+            // Explicitly declare UTF-8 so Kannada text is decoded consistently.
+            Response.ContentType = "text/html";
+            Response.ContentEncoding = Encoding.UTF8;
+            Response.Charset = "utf-8";
+
+            // The sign-out page must not be served from an authenticated cache.
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            Response.Cache.SetExpires(DateTime.UtcNow.AddYears(-1));
+
+            // Remove server-side authentication state.
+            if (Session != null)
             {
                 Session.Clear();
-                Session.Abandon();
                 Session.RemoveAll();
-                if (Request.Cookies["ASP.NET_SessionId"] != null)
-                {
-                    Response.Cookies["ASP.NET_SessionId"].Expires = DateTime.Now.AddMonths(-20);
-                    Response.Cookies["ASP.NET_SessionId"].Value = string.Empty;
-                    Response.Cookies.Add(new System.Web.HttpCookie("ASP.NET_SessionId", string.Empty));
-                }
-                if (Request.Cookies["AuthToken"] != null)
-                {
-                    Response.Cookies["AuthToken"].Value = string.Empty;
-                    Response.Cookies["AuthToken"].Expires = DateTime.Now.AddMonths(-20);
-                    Response.Cookies.Add(new System.Web.HttpCookie("AuthToken", string.Empty));
-                }
-                SHA512 sha = SHA512Managed.Create();
-                string guid2 = Guid.NewGuid().ToString();
-                byte[] hash2 = sha.ComputeHash(Encoding.UTF8.GetBytes(guid2));
-                StringBuilder result2 = new StringBuilder();
-                for (int i = 0; i < hash2.Length; i++)
-                {
-                    result2.Append(hash2[i].ToString("x2"));
-                }
-                Session["AuthToken"] = result2.ToString();
-               
-                Response.Cookies.Add(new HttpCookie("AuthToken", string.Empty));
+                Session.Abandon();
             }
-            catch (Exception ex)
-            {
-                MyErrors err1 = new MyErrors();
-                string a = "USER NAME: NA"  + " FORM NAME: " + Path.GetFileNameWithoutExtension(Request.Path).ToString() + " EXCEPTION DESCRIPTION: " + ex.ToString();
-                string errno = err1.Err_Insert(a);
-                Session["ErrNo"] = errno;
-                Response.Redirect("~/ErrorPage.aspx");
-            }
+
+            // Expire both cookies using the application's path so the browser
+            // removes the same cookies that were issued during login.
+            ExpireCookie("ASP.NET_SessionId");
+            ExpireCookie("AuthToken");
+        }
+
+        private void ExpireCookie(string cookieName)
+        {
+            string cookiePath = Request.ApplicationPath;
+
+            if (string.IsNullOrEmpty(cookiePath))
+                cookiePath = "/";
+
+            HttpCookie expiredCookie = new HttpCookie(cookieName, string.Empty);
+            expiredCookie.Expires = DateTime.UtcNow.AddDays(-1);
+            expiredCookie.Path = cookiePath;
+            expiredCookie.HttpOnly = true;
+            expiredCookie.Secure = Request.IsSecureConnection;
+
+            Response.Cookies.Set(expiredCookie);
         }
     }
 }
