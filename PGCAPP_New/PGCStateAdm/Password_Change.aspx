@@ -328,7 +328,6 @@
                                 <asp:TextBox ID="txt_currentPWD" runat="server"
                                     CssClass="form-control"
                                     TextMode="Password"
-                                    AutoCompleteType="Disabled"
                                     autocomplete="current-password"
                                     ValidationGroup="VGroup3" />
                                 <button type="button" class="password-visibility"
@@ -348,7 +347,6 @@
                                 <asp:TextBox ID="txt_newPWD" runat="server"
                                     CssClass="form-control"
                                     TextMode="Password"
-                                    AutoCompleteType="Disabled"
                                     autocomplete="new-password"
                                     ValidationGroup="VGroup3" />
                                 <button type="button" class="password-visibility"
